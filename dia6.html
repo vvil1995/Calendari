@@ -55,22 +55,21 @@ function localShot(attacker,r,c,target){
  else s.game.turn_id=attacker===me?'cpu':me;
 }
 function chooseCpu(shots){
- const key=(r,c)=>r*10+c,used=new Map(shots.map(a=>[key(a.row_number,a.col_number),a]));
+ const key=(r,c)=>r*10+c,used=new Set(shots.map(a=>key(a.row_number,a.col_number)));
  const sunk=new Set(shots.flatMap(a=>(a.sunk_cells||[]).map(([r,c])=>key(r,c))));
  const hits=new Set(shots.filter(a=>a.hit&&!sunk.has(key(a.row_number,a.col_number))).map(a=>key(a.row_number,a.col_number)));
- const lengths=pieces.filter(p=>!shots.some(a=>a.sunk&&a.ship_name===p[0])).map(p=>p[2]);
- let scores=Array(100).fill(0),target=Array(100).fill(0);
- for(let n of lengths)for(let r=0;r<10;r++)for(let c=0;c<10;c++)for(let v of [false,true]){
-  let cells=Array.from({length:n},(_,i)=>[r+(v?i:0),c+(v?0:i)]);
-  if(cells.some(([a,b])=>a>=10||b>=10||sunk.has(key(a,b))||used.get(key(a,b))?.hit===false))continue;
-  let ids=cells.map(([a,b])=>key(a,b)),h=ids.filter(k=>hits.has(k)).length;
-  for(let k of ids)if(!used.has(k)){scores[k]++;if(h)target[k]+=h*h*10;}
+ const adjacent=new Map();
+ for(let k of hits){
+  let r=Math.floor(k/10),c=k%10;
+  for(let [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   let a=r+dr,b=c+dc;if(a<0||a>=10||b<0||b>=10||used.has(key(a,b)))continue;
+   let x=key(a,b),weight=(r-dr>=0&&r-dr<10&&c-dc>=0&&c-dc<10&&hits.has(key(r-dr,c-dc)))?4:1;
+   adjacent.set(x,(adjacent.get(x)||0)+weight);
+  }
  }
  let opts=Array.from({length:100},(_,i)=>i).filter(i=>!used.has(i));
- let focused=opts.some(i=>target[i]>0);
- let score=i=>focused?target[i]:scores[i];
- let max=Math.max(...opts.map(score)),best=opts.filter(i=>score(i)===max);
- let k=best[Math.floor(Math.random()*best.length)];return [Math.floor(k/10),k%10];
+ if(adjacent.size){let max=Math.max(...adjacent.values());opts=[...adjacent.keys()].filter(k=>adjacent.get(k)===max);}
+ let k=opts[Math.floor(Math.random()*opts.length)];return [Math.floor(k/10),k%10];
 }
 function scheduleCpu(){
  clearTimeout(cpuTimer);
