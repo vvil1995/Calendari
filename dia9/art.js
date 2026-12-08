@@ -414,8 +414,11 @@ export function platform(c,p,theme,left,right) {
 
 export function sign(c,x,y,label,active=false) {
   box(c,x-3,y-53,6,53,'#754956',2);
-  box(c,x-54,y-70,108,25,active?'#317368':'#203b53',6);
-  c.fillStyle='#fff0c8';c.font='bold 11px system-ui';c.textAlign='center';c.fillText(label,x,y-54,102);
+  box(c,x-62,y-72,124,27,active?'#236156':'#193347',5);
+  c.fillStyle='#fff4d8';
+  c.font='bold 13px system-ui';
+  c.textAlign='center';
+  c.fillText(label,x,y-54,114);
 }
 
 export function tableau(c,w,h,t,victory) {

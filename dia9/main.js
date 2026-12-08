@@ -10,16 +10,14 @@ const test=query.get('test')==='1';
 const progressKey=test?'opened-9-test':'opened-9';
 const canvas=$('world'),c=canvas.getContext('2d',{alpha:false});
 const sound=new Sound();
-const scene=document.createElement('canvas');
-const pixels=scene.getContext('2d',{alpha:false});
-const PIXEL_SIZE=2;
+const MAX_CANVAS_PIXELS=5_000_000;
 const screens=['home','help','play','modal','victory','reader'];
 const arrows=new Map([
   ['ArrowLeft','left'],['KeyA','left'],['ArrowRight','right'],['KeyD','right'],
   ['Space','jump'],['ArrowUp','jump'],['KeyW','jump']
 ]);
 const keyboard=new Set(),pointers=new Map();
-const state={screen:'home',game:null,cam:0,jump:false,width:0,height:0,ratio:1,page:0,readerFrom:'home',noticeUntil:0};
+const state={screen:'home',game:null,cam:0,jump:false,width:0,height:0,page:0,readerFrom:'home',noticeUntil:0};
 const mobilePortrait=matchMedia('(pointer:coarse) and (orientation:portrait)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -32,11 +30,9 @@ function unlock(){
 function resize(){
   const {clientWidth:w,clientHeight:h}=$('stage');
   state.width=w;state.height=h;
-  state.ratio=Math.min(devicePixelRatio||1,2);
-  canvas.width=Math.round(w*state.ratio);
-  canvas.height=Math.round(h*state.ratio);
-  scene.width=Math.ceil(w/PIXEL_SIZE);
-  scene.height=Math.ceil(h/PIXEL_SIZE);
+  const ratio=Math.min(devicePixelRatio||1,Math.sqrt(MAX_CANVAS_PIXELS/Math.max(1,w*h)));
+  canvas.width=Math.max(1,Math.floor(w*ratio));
+  canvas.height=Math.max(1,Math.floor(h*ratio));
   orientation();
 }
 function orientation(){
@@ -281,12 +277,13 @@ function frame(now){
     if(now>hudAt){refreshHud();hudAt=now+100;}
   }else accumulator=0;
   sound.tick(active||state.screen==='home');
-  pixels.setTransform(scene.width/state.width,0,0,scene.height/state.height,0,0);
-  const t=reduced.matches?0:now/1000;
-  if(state.game&&['play','modal'].includes(state.screen))drawGame(pixels,state.game,state.width,state.height,reduced.matches?0:state.game.time);
-  else tableau(pixels,state.width,state.height,t,state.screen==='victory');
-  c.imageSmoothingEnabled=false;
-  c.drawImage(scene,0,0,canvas.width,canvas.height);
+  const {width:w,height:h}=state;
+  if(w&&h){
+    c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    const t=reduced.matches?0:now/1000;
+    if(state.game&&['play','modal'].includes(state.screen))drawGame(c,state.game,w,h,reduced.matches?0:state.game.time);
+    else tableau(c,w,h,t,state.screen==='victory');
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
