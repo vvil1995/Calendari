@@ -98,7 +98,7 @@ export class Game {
     if(!input.jump && p.vy < -235)p.vy+=960*dt;
     const oldY=p.y;
     p.vy+=GRAVITY*dt;
-    const belt=p.ground?.kind==='belt'?34:0;
+    const belt=p.ground?.belt ?? 0;
     p.x=clamp(p.x+(p.vx+belt)*dt,PLAYER_W/2,l.width-PLAYER_W/2);
     p.y+=p.vy*dt;
     p.ground=null;
@@ -125,6 +125,13 @@ export class Game {
           break;
         }
       }
+    }
+    const water=l.water.find(pool=>p.y>=pool.y&&touch(p,pool.x,pool.y-1,pool.w,120));
+    if(water){
+      this.sparkle(p.x,water.y,'#8fe9f3',20);
+      this.emit('splash');
+      this.damage(true);
+      return;
     }
     if(p.y>FLOOR+118){this.damage(true);return;}
 

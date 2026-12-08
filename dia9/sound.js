@@ -1,6 +1,6 @@
 const effects={
   jump:[392,587],coin:[880,1320],gift:[524,660,784],heart:[523,784,1047],
-  coffee:[330,494,659],star:[659,784,988,1318],hurt:[225,164],stomp:[295,370],
+  coffee:[330,494,659],star:[659,784,988,1318],hurt:[225,164],splash:[570,295,140],stomp:[295,370],
   finish:[523,659,784,1047],victory:[523,659,784,1047,784,880,1047,1318]
 };
 // Melodia original, amb campanetes i una segona veu suau.

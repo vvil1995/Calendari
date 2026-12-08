@@ -1,4 +1,4 @@
-import { hero,item,enemy,landscape,platform,sign,tableau } from './art.js';
+import { hero,item,enemy,landscape,platform,sign,tableau,drawWater } from './art.js';
 import { Game } from './engine.js';
 import { FLOOR } from './levels.js';
 import { pages } from './story.js';
@@ -10,6 +10,9 @@ const test=query.get('test')==='1';
 const progressKey=test?'opened-9-test':'opened-9';
 const canvas=$('world'),c=canvas.getContext('2d',{alpha:false});
 const sound=new Sound();
+const scene=document.createElement('canvas');
+const pixels=scene.getContext('2d',{alpha:false});
+const PIXEL_SIZE=2;
 const screens=['home','help','play','modal','victory','reader'];
 const arrows=new Map([
   ['ArrowLeft','left'],['KeyA','left'],['ArrowRight','right'],['KeyD','right'],
@@ -32,6 +35,8 @@ function resize(){
   state.ratio=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*state.ratio);
   canvas.height=Math.round(h*state.ratio);
+  scene.width=Math.ceil(w/PIXEL_SIZE);
+  scene.height=Math.ceil(h/PIXEL_SIZE);
   orientation();
 }
 function orientation(){
@@ -81,6 +86,7 @@ function onEvent(name,message){
   const g=state.game;
   sound.play(name);
   if(name==='checkpoint')notice(message,4.2);
+  if(name==='splash')notice('A l’aigua! Has perdut un cor.');
   if(name==='coffee')notice('Cafè! Vuit segons de velocitat extra.');
   if(name==='star')notice('Estrella! Set segons de protecció.');
   if(name==='lost')modal(g.level.title,'Tornem-hi, Supermami!','El Hulk ja està preparat per provar-ho de nou.','Repetir el nivell',()=>start(g.level.id,3,g.initialCoins));
@@ -111,7 +117,7 @@ function controls(){
   state.jump=false;
   return input;
 }
-function drawGame(g,w,h,t){
+function drawGame(c,g,w,h,t){
   const zoom=h/475,view=w/zoom;
   const p=g.player,l=g.level;
   const cameraGoal=Math.max(0,Math.min(l.width-view,p.x-view*.34));
@@ -121,6 +127,7 @@ function drawGame(g,w,h,t){
   const x0=state.cam-65,x1=state.cam+view+65;
   const visible=x=>x>=x0&&x<=x1;
   c.translate(-state.cam,0);
+  for(const pool of l.water)drawWater(c,pool,t,l.id,x0,x1);
   for(const s of l.platforms)platform(c,s,l.id,x0,x1);
   for(const s of l.signs)if(visible(s.x))sign(c,s.x,FLOOR,s.text);
   for(const itemData of l.pickups){
@@ -274,10 +281,12 @@ function frame(now){
     if(now>hudAt){refreshHud();hudAt=now+100;}
   }else accumulator=0;
   sound.tick(active||state.screen==='home');
-  c.setTransform(state.ratio,0,0,state.ratio,0,0);
+  pixels.setTransform(scene.width/state.width,0,0,scene.height/state.height,0,0);
   const t=reduced.matches?0:now/1000;
-  if(state.game&&['play','modal'].includes(state.screen))drawGame(state.game,state.width,state.height,reduced.matches?0:state.game.time);
-  else tableau(c,state.width,state.height,t,state.screen==='victory');
+  if(state.game&&['play','modal'].includes(state.screen))drawGame(pixels,state.game,state.width,state.height,reduced.matches?0:state.game.time);
+  else tableau(pixels,state.width,state.height,t,state.screen==='victory');
+  c.imageSmoothingEnabled=false;
+  c.drawImage(scene,0,0,canvas.width,canvas.height);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
