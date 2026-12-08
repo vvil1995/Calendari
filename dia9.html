@@ -7,7 +7,7 @@
 <title>SUPERMAMI — L’aventura de Nadal</title>
 <link rel="stylesheet" href="dia9/style.css">
 <script type="module" src="dia9/main.js"></script>
-</head>
+<style>#home{background:#10263b url('portada9.webp') center/contain no-repeat;align-items:end;justify-content:center}#home .intro{background:none;box-shadow:none;border:0;padding:0 0 max(12px,env(safe-area-inset-bottom));width:min(100%,520px)}#home .intro>p,#home h1{display:none}#home .actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}#home .play-image{flex-basis:100%;background:none;border:0;box-shadow:none;padding:0;line-height:0}#home .play-image img{width:min(38vw,240px);max-height:23vh;object-fit:contain}#reader .book{display:flex;flex-direction:column;width:min(96vw,1000px);height:94dvh;gap:8px}#reader iframe{flex:1;min-height:0;width:100%;border:0;background:white}#reader .pdf-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}</style></head>
 <body>
 <main id="stage" tabindex="-1">
 <canvas id="world" aria-label="Escenari de Supermami"></canvas>
@@ -19,7 +19,7 @@
 <p class="subtitle">L’aventura de Nadal</p>
 <p class="tagline">Tres mons nevats. Una missió molt especial.</p>
 <div class="actions">
-<button class="primary" data-start="0">Jugar <span aria-hidden="true">▸</span></button>
+<button class="play-image" data-start="0" aria-label="Jugar"><img src="jugar9.webp" alt="Jugar"></button>
 <button id="help-button">Com jugar</button>
 <button id="reopen" hidden>Tornar a obrir el regal</button>
 <a href="index.html">Tornar al calendari</a>
@@ -54,8 +54,8 @@
 <section id="reader" class="screen centered" aria-label="Lector del conte" hidden>
 <div class="book">
 <button id="close-reader">Tancar el conte</button>
-<article id="page"><div id="book-art" aria-hidden="true"></div><div><h2 id="page-title"></h2><p id="page-text"></p></div></article>
-<nav aria-label="Pàgines del conte"><button id="previous" aria-label="Pàgina anterior">←</button><span id="page-number" aria-live="polite"></span><button id="next" aria-label="Pàgina següent">→</button></nav>
+<div class="pdf-actions"><a href="conte9.pdf" target="_blank" rel="noopener">Obrir el conte</a><a href="conte9.pdf" download="El Jan i el secret de la Supermami.pdf">Descarregar PDF</a></div><iframe src="about:blank" data-src="conte9.pdf" title="El Jan i el secret de la Supermami"></iframe><article id="page" style="display:none"><div id="book-art" aria-hidden="true"></div><div><h2 id="page-title"></h2><p id="page-text"></p></div></article>
+<nav style="display:none" aria-label="Pàgines del conte"><button id="previous" aria-label="Pàgina anterior">←</button><span id="page-number" aria-live="polite"></span><button id="next" aria-label="Pàgina següent">→</button></nav>
 </div>
 </section>
 <div id="rotate" hidden><span aria-hidden="true">↻</span><strong>Gira el mòbil</strong><p>Juga amb la pantalla en horitzontal.</p></div>
