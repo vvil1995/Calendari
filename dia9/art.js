@@ -1,3 +1,4 @@
+import { detailedSprite,detailedStar,detailedBackground,detailedPlatform } from './realistic.js';
 const ink = '#202b40';
 
 function shape(c, color, path, outline) {
@@ -177,6 +178,7 @@ function paintHero(c, x, y, size, kind, t, pose = 'idle', facing = 1, holding = 
 }
 
 export function item(c, kind, x, y, t = 0, size = 1) {
+  if(kind==='star'&&detailedStar(c,x,y,size))return;
   c.save(); c.translate(x,y); c.scale(size,size);
   if (kind === 'coin') {
     const w=5+4*Math.abs(Math.cos(t*5));
@@ -270,9 +272,11 @@ function pixelSprite(c,x,y,size,paint){
 }
 
 export function hero(c,x,y,size,kind,t,pose='idle',facing=1,holding=false){
+  if(detailedSprite(c,kind,x,y,size,t,pose,facing))return true;
   pixelSprite(c,x,y,size,pixels=>paintHero(pixels,34,78,1,kind,t,pose,facing,holding));
 }
 export function enemy(c,kind,x,y,t,direction){
+  if(detailedSprite(c,kind,x,y,1,t,'walk',direction))return;
   pixelSprite(c,x,y,1,pixels=>paintEnemy(pixels,34,78,t,direction));
 }
 
@@ -282,15 +286,25 @@ export function drawWater(c,pool,t,theme,left,right){
   const y=pool.y;
   c.save();
   c.beginPath();c.rect(x,y,end-x,100);c.clip();
-  const colors=theme===2?['#214462','#286885','#539bb0','#9bd7d1']:['#173e63','#236992','#4eb4c9','#adf0ec'];
-  c.fillStyle=colors[0];c.fillRect(x,y,end-x,100);
-  c.fillStyle=colors[1];c.fillRect(x,y,end-x,25);
-  for(let row=0;row<5;row++){
-    const shift=Math.floor(t*(row%2?12:19)/4)*4%32;
-    for(let i=pool.x+shift-32;i<end;i+=32){
-      const offset=(Math.floor((i-pool.x)/32)+row)%2===0?0:4;
-      c.fillStyle=colors[row===0?3:2];
-      c.fillRect(i+row*6,y+row*12+offset,row===0?19:11,2+(row%2)*2);
+  const colors=theme===2?['#172c45','#265873','#3891a6','#9bd7d1']:['#142f4d','#1b557f','#3a94a9','#a8e8e8'];
+  const depth=c.createLinearGradient(0,y,0,y+77);
+  depth.addColorStop(0,colors[1]);depth.addColorStop(1,colors[0]);
+  c.fillStyle=depth;
+  c.fillRect(x,y,end-x,100);
+  const phase=Math.floor(t*13);
+  for(let row=0;row<11;row++){
+    const shift=(phase*(row%2?1:2))%27;
+    const start=pool.x+Math.floor((x-pool.x)/27)*27-27;
+    for(let i=start;i<end+27;i+=27){
+      const seed=Math.abs(Math.round(i*13+row*79));
+      const px=i+shift+(seed%7);
+      const py=y+1+row*7+(row===0?0:seed%4);
+      const len=7+seed%11;
+      c.fillStyle=row===0?colors[3]:colors[2];
+      c.globalAlpha=row===0?.85:Math.max(.15,.55-row*.04);
+      c.fillRect(px,py,len,1);
+      c.fillRect(px+len-3,py+1,5,1);
+      c.fillRect(px-2,py+2,3,1);
     }
   }
   c.restore();
@@ -316,6 +330,7 @@ function tree(c,x,y,s,lit,t) {
   c.restore();
 }
 export function landscape(c,w,h,cam,t,theme) {
+  if(detailedBackground(c,w,h,cam,t,theme))return;
   const [top,mid,light,far,near]=palettes[theme];
   const grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,top);grad.addColorStop(.72,mid);grad.addColorStop(1,light);
   c.fillStyle=grad;c.fillRect(0,0,w,h);
@@ -396,20 +411,7 @@ export function landscape(c,w,h,cam,t,theme) {
 export function platform(c,p,theme,left,right) {
   const x=Math.max(left,p.x), end=Math.min(right,p.x+p.w);
   if(end<=x)return;
-  const colors = p.kind==='ice' ? ['#6fb9d2','#cef4ed','#a7dce4'] :
-    p.kind==='belt' || p.kind==='moving' ? ['#57445f','#f3be75','#ad7c80'] :
-    theme===2 ? ['#744f61','#e5ab78','#a77880'] :
-    theme===1 ? ['#765458','#d3e6dc','#9f7472'] : ['#526880','#e5f1e8','#829cb1'];
-  box(c,x,p.y,end-x,p.h,colors[0],5);
-  box(c,x,p.y,end-x,8,colors[1],4);
-  for(let dx=p.x+Math.max(0,Math.floor((x-p.x)/32))*32;dx<end;dx+=32){
-    const dy=p.kind==='belt' ? 17 : 13;
-    if(p.kind==='belt'){
-      const direction=Math.sign(p.belt);
-      poly(c,colors[2],[[0,0],[5,0],[11,4],[5,8],[0,8],[5,4]].map(([ax,ay])=>[dx+10+ax*direction,p.y+dy+ay]));
-    }
-    else box(c,dx+4,p.y+dy,Math.min(17,p.x+p.w-dx-4)>0 ? Math.min(17,p.x+p.w-dx-4) : 0,3,colors[2],1);
-  }
+  detailedPlatform(c,p,theme,x,end);
 }
 
 export function sign(c,x,y,label,active=false) {
@@ -427,21 +429,24 @@ export function tableau(c,w,h,t,victory) {
   const unit=Math.min(w/(portrait?355:660),h/(portrait?470:365));
   const x=w*(portrait?.53:.75), y=h*(portrait?.89:.86);
   c.save();c.translate(x,y);c.scale(unit,unit);
-  oval(c,0,3,154,22,'#1a2e47');
-  oval(c,0,-3,152,16,'#ccdcd4');
-  for(let i=0;i<5;i++){
-    const dx=-130+i*62;
-    if(i%2===0)item(c,'gift',dx,-17,t,1.13);
-    else item(c,'coin',dx,-197+Math.sin(t*3+i)*8,t+i,1.4);
+  const shadow=c.createRadialGradient(0,-6,25,0,-6,150);
+  shadow.addColorStop(0,'#090d18db');shadow.addColorStop(1,'#090d1800');
+  c.save();
+  c.scale(1,.17);
+  oval(c,0,-18,151,108,shadow);
+  c.restore();
+  for(const [dx,dy,size] of [[-111,-133,.59],[103,-161,.7],[120,-87,.37],[-138,-47,.36]]){
+    item(c,'star',dx,dy+Math.sin(t*2+dx)*3,t,size);
   }
   hero(c,54,-8,2.47,'victor',t,'idle',-1);
   if(victory){
     hero(c,8,-6,1.95,'jan',t);
     hero(c,-52,-12,2.64,'patri',t,'win');
   }else{
-    hero(c,36,-61,1.8,'jan',t,'idle',1,true);
-    stroke(c,'#386e99',13,p=>{p.moveTo(78,-66);p.quadraticCurveTo(64,-53,47,-62);});
-    oval(c,43,-63,6,6,'#e7b66e');
+    if(!hero(c,40,-63,1.48,'jan',t,'idle',1,true)){
+      stroke(c,'#386e99',13,p=>{p.moveTo(78,-66);p.quadraticCurveTo(64,-53,47,-62);});
+      oval(c,43,-63,6,6,'#e7b66e');
+    }
     hero(c,-48,-11,2.9,'patri',t,'win');
   }
   hero(c,-98,-5,1.55,'hulk',t);
