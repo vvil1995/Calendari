@@ -114,12 +114,16 @@ function controls(){
   return input;
 }
 function drawGame(c,g,w,h,t){
-  const zoom=h/475,view=w/zoom;
+  const baseZoom=h/475,zoom=baseZoom*1.17,view=w/zoom;
   const p=g.player,l=g.level;
   const cameraGoal=Math.max(0,Math.min(l.width-view,p.x-view*.34));
   if(state.screen==='play')state.cam+=(cameraGoal-state.cam)*.12;
+  c.save();
+  c.scale(baseZoom,baseZoom);
+  landscape(c,w/baseZoom,475,state.cam,t,l.id);
+  c.restore();
+  c.translate(0,FLOOR*(baseZoom-zoom));
   c.scale(zoom,zoom);
-  landscape(c,view,475,state.cam,t,l.id);
   const x0=state.cam-65,x1=state.cam+view+65;
   const visible=x=>x>=x0&&x<=x1;
   c.translate(-state.cam,0);

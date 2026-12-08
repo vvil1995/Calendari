@@ -96,7 +96,7 @@ export class Game {
       this.emit('jump');
     }
     if(!input.jump && p.vy < -235)p.vy+=960*dt;
-    const oldY=p.y;
+    const oldY=p.y,oldX=p.x;
     p.vy+=GRAVITY*dt;
     const belt=p.ground?.belt ?? 0;
     p.x=clamp(p.x+(p.vx+belt)*dt,PLAYER_W/2,l.width-PLAYER_W/2);
@@ -115,13 +115,13 @@ export class Game {
     }else{
       for(const g of l.gifts){
         const bottom=g.y+14;
-        if(oldY-PLAYER_H>=bottom-1&&p.y-PLAYER_H<=bottom&&Math.abs(g.x-p.x)<25){
+        const near=intersects(Math.min(oldX,p.x)-PLAYER_W/2,Math.max(oldX,p.x)+PLAYER_W/2,g.x-16,g.x+16);
+        const reached=oldY-PLAYER_H>=bottom-9&&p.y-PLAYER_H<=bottom;
+        if(!g.open&&near&&reached){
+          g.open=true;
           p.y=bottom+PLAYER_H;p.vy=35;
-          if(!g.open){
-            g.open=true;
-            for(let i=0;i<3;i++)this.take('coin',g.x+(i-1)*8,g.y-13);
-            this.emit('gift');
-          }
+          for(let i=0;i<3;i++)this.take('coin',g.x+(i-1)*8,g.y-13);
+          this.emit('gift');
           break;
         }
       }

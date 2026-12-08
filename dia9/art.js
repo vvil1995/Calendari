@@ -1,4 +1,4 @@
-import { detailedSprite,detailedStar,detailedBackground,detailedPlatform } from './realistic.js';
+import { detailedSprite,detailedStar,detailedBackground,detailedPlatform,detailedProp } from './realistic.js';
 const ink = '#202b40';
 
 function shape(c, color, path, outline) {
@@ -178,9 +178,11 @@ function paintHero(c, x, y, size, kind, t, pose = 'idle', facing = 1, holding = 
 }
 
 export function item(c, kind, x, y, t = 0, size = 1) {
-  if(kind==='star'&&detailedStar(c,x,y,size))return;
+  if((kind==='star'&&detailedStar(c,x,y,size))||detailedProp(c,kind,x,y,size))return;
   c.save(); c.translate(x,y); c.scale(size,size);
-  if (kind === 'coin') {
+  if(kind==='stone'){
+    poly(c,'#7c8e9b',[[-16,8],[-14,-3],[-4,-8],[8,-7],[16,8]],ink);
+  } else if (kind === 'coin') {
     const w=5+4*Math.abs(Math.cos(t*5));
     oval(c,0,0,w,10,'#ed9a42','#713943');
     oval(c,0,-1,w*.76,8,'#ffdb7b');
@@ -195,7 +197,7 @@ export function item(c, kind, x, y, t = 0, size = 1) {
     stroke(c,'#fff1c8',1.7,p=>{p.moveTo(-2,-11);p.quadraticCurveTo(-6,-14,0,-17);});
   } else if (kind === 'star') {
     star(c,0,0,14,'#f5ac51'); star(c,0,-1,10,'#fff1a3');
-  } else if (kind === 'laundry' || kind === 'diaper') {
+  } else if (kind === 'laundry' || kind === 'diaper' || kind === 'cup') {
     if (kind === 'laundry') {
       box(c,-16,-4,33,12,'#765582',5); box(c,-13,-10,28,8,'#c07283',4); box(c,-8,-15,21,7,'#97a9d2');
     } else {

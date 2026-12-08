@@ -11,6 +11,13 @@ const patriPoses = Object.fromEntries(
   ['jump','fall','hurt','win'].map(pose=>[pose,asset('patri-'+pose)])
 );
 const backgrounds = ['poble','bosc','fabrica'].map(asset);
+const props = {
+  stone:{img:asset('pedres'),w:32,bottom:8},
+  cup:{img:asset('tassa'),w:28,bottom:8},
+  gift:{img:asset('regal'),w:32,bottom:14},
+  open:{img:asset('regal-obert'),w:38,bottom:14}
+};
+
 const heights = {patri:68,victor:69,jan:39,hulk:35,green:36,snow:43,parcel:32};
 const ready=img=>img?.complete&&img.naturalWidth>0;
 
@@ -46,6 +53,18 @@ export function detailedStar(c,x,y,size){
   c.save();
   c.imageSmoothingEnabled=false;
   c.drawImage(img,x-w/2,y-h/2,w,h);
+  c.restore();
+  return true;
+}
+
+export function detailedProp(c,kind,x,y,size){
+  const prop=props[kind];
+  if(!ready(prop?.img))return false;
+  const {img,w,bottom}=prop;
+  const width=w*size,height=width*img.naturalHeight/img.naturalWidth;
+  c.save();
+  c.imageSmoothingEnabled=false;
+  c.drawImage(img,Math.round(x-width/2),Math.round(y+bottom*size-height),width,height);
   c.restore();
   return true;
 }
