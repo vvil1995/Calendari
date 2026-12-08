@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10263b">
+<title>SUPERMAMI — L’aventura de Nadal</title>
+<link rel="stylesheet" href="dia9/style.css">
+<script type="module" src="dia9/main.js"></script>
+</head>
+<body>
+<main id="stage" tabindex="-1">
+<canvas id="world" aria-label="Escenari de Supermami"></canvas>
+<button id="sound" class="corner" type="button" aria-pressed="false">♪ So desactivat</button>
+<section id="home" class="screen cover">
+<div class="intro">
+<p class="eyebrow">Calendari d’Advent · Dia 9</p>
+<h1>Supermami</h1>
+<p class="subtitle">L’aventura de Nadal</p>
+<p class="tagline">Tres mons nevats. Una missió molt especial.</p>
+<div class="actions">
+<button class="primary" data-start="0">Jugar <span aria-hidden="true">▸</span></button>
+<button id="help-button">Com jugar</button>
+<button id="reopen" hidden>Tornar a obrir el regal</button>
+<a href="index.html">Tornar al calendari</a>
+</div>
+<nav id="test-links" aria-label="Mode de prova" hidden>
+<button data-start="0">Nivell 1</button><button data-start="1">Nivell 2</button><button data-start="2">Nivell 3</button><button id="test-gift">Premi</button>
+</nav>
+</div>
+</section>
+<section id="help" class="screen centered" hidden>
+<div class="panel"><h2>Com jugar</h2>
+<p>Mou-te amb <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd>. Salta amb <kbd>Espai</kbd>, <kbd>↑</kbd> o <kbd>W</kbd>. Al mòbil, pots mantenir premuts el moviment i el salt alhora.</p>
+<p>Salta sobre els enemics i colpeja els regals per sota. El Hulk també recull monedes. Busca el Víctor per activar un punt de control i rebre ajuda.</p>
+<p>Els cors donen vida, el cafè et fa córrer més de pressa i les estrelles et protegeixen durant uns segons. Pots fer pausa amb <kbd>Esc</kbd> o <kbd>P</kbd>.</p>
+<button class="primary" data-home>Entesos</button></div>
+</section>
+<div id="play" hidden>
+<div id="hud"><span id="lives"></span><span id="score"></span><span id="level"></span><button id="pause" aria-label="Pausa"></button></div>
+<p id="notice" role="status" hidden></p>
+<div id="touch" aria-label="Controls tàctils"><div><button data-control="left" aria-label="Esquerra"><span aria-hidden="true">←</span></button><button data-control="right" aria-label="Dreta"><span aria-hidden="true">→</span></button></div><button data-control="jump" aria-label="Saltar">↑</button></div>
+</div>
+<section id="modal" class="screen centered" hidden><div class="panel">
+<p id="modal-label" class="eyebrow"></p><h2 id="modal-title"></h2><p id="modal-text"></p>
+<div class="actions"><button id="modal-action" class="primary"></button><button data-home>Portada</button></div>
+</div></section>
+<section id="victory" class="screen cover" hidden><div class="intro">
+<p class="eyebrow">Aventura completada</p><h2>El regal del Jan</h2>
+<blockquote>«Mami, cada dia fas coses increïbles per mi. Avui em toca a mi fer-te un regal.»</blockquote>
+<p id="final-score"></p>
+<div class="actions"><button id="gift" class="primary">Obrir el meu regal ❤️</button><button data-home>Portada</button></div>
+</div></section>
+<section id="reader" class="screen centered" aria-label="Lector del conte" hidden>
+<div class="book">
+<button id="close-reader">Tancar el conte</button>
+<article id="page"><div id="book-art" aria-hidden="true"></div><div><h2 id="page-title"></h2><p id="page-text"></p></div></article>
+<nav aria-label="Pàgines del conte"><button id="previous" aria-label="Pàgina anterior">←</button><span id="page-number" aria-live="polite"></span><button id="next" aria-label="Pàgina següent">→</button></nav>
+</div>
+</section>
+<div id="rotate" hidden><span aria-hidden="true">↻</span><strong>Gira el mòbil</strong><p>Juga amb la pantalla en horitzontal.</p></div>
+</main>
+</body>
+</html>
