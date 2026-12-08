@@ -189,6 +189,7 @@ $('pause').onclick=pause;
 $('gift').onclick=openReader;
 $('reopen').onclick=openReader;
 $('test-links').hidden=!test;
+if(test)document.querySelector('#home a').href='index.html?test=1&day=9';
 $('test-gift').onclick=openReader;
 $('close-reader').onclick=()=>screen(state.readerFrom);
 $('previous').onclick=()=>pageDelta(-1);
