@@ -184,7 +184,7 @@ function pageDelta(delta){
   state.page=Math.max(0,Math.min(pages.length-1,state.page+delta));showPage();
 }
 function openReader(){
-  state.readerFrom=state.screen;state.page=0;showPage();screen('reader');
+  state.readerFrom=state.screen;const pdf=document.querySelector('#reader iframe');if(pdf.getAttribute('src')==='about:blank')pdf.src=pdf.dataset.src;screen('reader');
 }
 
 for(const button of document.querySelectorAll('[data-start]')){
@@ -238,7 +238,6 @@ for(const button of document.querySelectorAll('[data-control]')){
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(state.screen==='reader'){
-    if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();pageDelta(e.code==='ArrowRight'?1:-1);}
     if(e.code==='Escape')screen(state.readerFrom);
     return;
   }
