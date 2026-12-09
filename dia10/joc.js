@@ -223,6 +223,11 @@ async function initialize() {
   playImage.src = 'jugar10.webp';
   optionalImage('reward-image', 'premi10.webp');
   updateReward();
+  if (testMode && new URLSearchParams(location.search).get('premi') === '1') {
+    rewardUnlocked = true;
+    updateReward();
+    showReward('intro');
+  }
 
   try {
     const response = await fetch('dia10/preguntes.json');
