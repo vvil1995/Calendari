@@ -12,7 +12,7 @@ const testMode = new URLSearchParams(location.search).get('test') === '1';
 const rewardKey = testMode ? 'opened-10-test' : 'opened-10';
 const deckKey = testMode ? 'dia10-deck-test' : 'dia10-deck';
 const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
-const available = testMode || date >= '2026-12-10';
+const available = testMode || date >= '2026-12-09';
 
 let bank = [];
 let deck = [];
