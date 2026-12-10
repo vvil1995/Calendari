@@ -12,7 +12,6 @@ const soundKey = 'dia11-so' + suffix;
 const startTime = Date.parse('2026-12-11T00:00:00+01:00');
 const allowed = test || Date.now() >= startTime;
 const rewardMessage = 'Has recuperat totes les boles, però encara en falten algunes al nostre arbre de casa... Demana-li al Víctor!';
-const passwordDigest = 'f051755e672849028895eb190107a661a2566d0c10fa51daf9e3edc27121fe6f';
 const canvas = $('maze');
 const context = canvas.getContext('2d');
 const tree = $('tree-art');
@@ -31,8 +30,6 @@ let lastNotice;
 let previousFrame = 0;
 let pointer = null;
 let sessionWon = false;
-let sessionOpened = false;
-let unlockPending = false;
 
 function read(key) {
   try {
@@ -154,13 +151,11 @@ function decorate() {
 function showEnding() {
   mode = 'victory';
   phaseTime = 0;
-  const completed = sessionOpened || read(opened) === '1';
+  const completed = sessionWon || read(opened) === '1';
   $('tree-title').textContent = 'Has salvat el Nadal!';
   $('tree-message').textContent = rewardMessage;
   tree.setAttribute('aria-label', 'Arbre decorat amb JAN i un cor. La Patri i el Hulk celebren la victòria i el Grinch queda derrotat.');
-  $('lock').hidden = completed;
-  $('lock-status').textContent = '';
-  $('code').value = '';
+  $('lock').hidden = false;
   $('complete').hidden = !completed;
   $('next').hidden = true;
   $('replay').hidden = false;
@@ -179,7 +174,7 @@ function processEvents(events) {
     } else if (event === 'level') {
       if (level === 2) {
         sessionWon = true;
-        write(ending, '1');
+        write(opened, '1');
       }
       decorate();
     }
@@ -289,31 +284,6 @@ $('pause').addEventListener('click', togglePause);
 $('resume').addEventListener('click', togglePause);
 $('next').addEventListener('click', () => beginLevel(level + 1, round.lives));
 $('saved').addEventListener('click', showEnding);
-$('lock').addEventListener('submit', async event => {
-  event.preventDefault();
-  if (mode !== 'victory' || unlockPending) return;
-  unlockPending = true;
-  try {
-    const code = new TextEncoder().encode('dia11:' + $('code').value);
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', code));
-    const hex = [...digest].map(x => x.toString(16).padStart(2, '0')).join('');
-    if (hex === passwordDigest) {
-      write(opened, '1');
-      sessionOpened = true;
-      $('lock').hidden = true;
-      $('complete').hidden = false;
-    } else {
-      $('code').value = '';
-      $('lock-status').textContent = 'El cadenat no s’ha obert. Torna-ho a provar.';
-      $('code').focus();
-    }
-  } catch {
-    $('lock-status').textContent = 'No s’ha pogut comprovar el codi. Recarrega la pàgina i torna-ho a provar.';
-  } finally {
-    unlockPending = false;
-  }
-});
-
 async function initialize() {
   if (test) $('back').href = 'index.html?test=1';
   if (!allowed) {
@@ -334,7 +304,9 @@ async function initialize() {
   displaySound();
   $('start').disabled = false;
   $('load').hidden = true;
-  $('saved').hidden = !(sessionWon || read(ending) === '1' || read(opened) === '1');
+  // Preserve victories recorded before the in-game keypad was removed.
+  if (read(ending) === '1' && read(opened) !== '1') write(opened, '1');
+  $('saved').hidden = read(opened) !== '1';
   if (test && query.get('premi') === '1') showEnding();
   requestAnimationFrame(frame);
 }

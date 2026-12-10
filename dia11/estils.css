@@ -93,11 +93,8 @@ body.playing .top { flex: 0 0 auto; }
 #tree h2, #lost h2 { font-size: clamp(1.7rem, 7vw, 2.45rem); margin: 0 0 8px; }
 #tree-message { margin: 0 0 12px; }
 #lock { border-top: 1px dashed #aa8b65; padding-top: 12px; margin: 13px auto 8px; max-width: 300px; }
-#lock label { display: block; font-weight: 750; margin-bottom: 5px; }
-.lock-row { display: flex; justify-content: center; gap: 7px; }
-#code { min-width: 0; width: 120px; min-height: 44px; border: 1px solid #8b765d; border-radius: 10px; padding: 4px 8px; text-align: center; color: var(--ink); background: #fffdf5; }
-#lock-status { margin: 5px 0 0; color: #813132; }
-#lock-status:empty { display: none; }
+#lock > span { display: block; font-weight: 750; }
+#code { display: block; font: bold 2.4rem/1.2 Georgia, serif; letter-spacing: .16em; color: var(--red); }
 #complete { font-weight: 750; margin: 9px 0; }
 @media (max-height: 595px) {
   body.playing .top { min-height: 44px; }
