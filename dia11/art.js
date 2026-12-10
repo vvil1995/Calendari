@@ -37,7 +37,7 @@ export function loadSprites() {
     const image = new Image();
     image.onload = () => { sprites[name] = image; resolve(); };
     image.onerror = () => reject(new Error(name));
-    image.src = 'dia11/' + name + '.webp';
+    image.src = 'dia11/' + name + '.webp' + (name.startsWith('grinch-') ? '?v=3' : '');
   })));
 }
 
@@ -61,7 +61,7 @@ function patri(c, x, y, dir, stride, scale = 1) {
 }
 
 function grinch(c, x, y, dir, scared, stride, scale = 1) {
-  character(c, scared ? 'grinch-espantat' : 'grinch-' + dir, x, y, stride, scale, 1.04, .91, .46);
+  character(c, scared ? 'grinch-espantat' : 'grinch-' + dir, x, y, stride, scale, 1.26, 1.08, .52);
 }
 
 function dog(c, x, y, dir, stride, scale = 1) {
@@ -165,6 +165,13 @@ export function drawMaze(c, side, round, level, time) {
   }
   const p = position(maze, round.patri);
   const g = position(maze, round.grinch);
+  c.save();
+  c.strokeStyle = protection ? '#c1e7f2' : '#f6bc72';
+  c.lineWidth = .037;
+  c.beginPath();
+  c.ellipse(g.x, g.y + .43, .42, .14, 0, 0, Math.PI * 2);
+  c.stroke();
+  c.restore();
   grinch(c, g.x, g.y, round.grinch.dir, protection > 0, round.grinch.steps);
   if (protection > 0) {
     const halo = c.createRadialGradient(p.x, p.y, .18, p.x, p.y, .85);
@@ -232,7 +239,7 @@ export function drawTree(c, width, height, stage, time, final) {
     c.save();
     c.translate(9.43,9.1);
     c.rotate(.37);
-    grinch(c,0,0,'down',true,0,1.55);
+    grinch(c,0,0,'down',true,0,1.7);
     c.restore();
     for (let i = 0; i < 32; i++) {
       c.save();
