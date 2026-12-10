@@ -7,6 +7,23 @@ const settings = [
   { rooms: 6, seed: 5093, braid: 17, speed: 3.6, error: .16, look: 1 },
   { rooms: 7, seed: 1837, braid: 19, speed: 4.1, error: .04, look: 3 },
 ];
+export const levelCount = 100;
+export const rewardLevel = 3;
+
+function levelSettings(level) {
+  if (level < settings.length) return settings[level];
+  const rooms = level < 25 ? 7 : level < 70 ? 8 : 9;
+  return {
+    rooms,
+    seed: 1837 + Math.imul(level, 0x9e3779b1),
+    braid: rooms * 2 + 5,
+    speed: 4.1 + (level - 2) * 1.15 / 97,
+    error: Math.max(0, .04 - (level - 2) * .0004),
+    look: 3 + Math.floor(level / 34),
+    double: level >= 50,
+  };
+}
+
 export const specials = ['J', 'A', 'N', '♥'];
 export const protectionTime = 8;
 
@@ -35,7 +52,7 @@ export function distances(maze, from) {
 }
 
 export function createMaze(level) {
-  const config = settings[level];
+  const config = levelSettings(level);
   const random = generator(config.seed);
   const size = config.rooms * 2 + 1;
   const start = size + 1;
@@ -90,10 +107,18 @@ export function createMaze(level) {
   const away = distances(maze, start);
   maze.grinchStart = [...open].sort((a, b) => away.get(b) - away.get(a))[0];
 
+  maze.enemyStarts = [maze.grinchStart];
+  if (config.double) {
+    const separation = distances(maze, maze.grinchStart);
+    const second = [...open].filter(tile => away.get(tile) >= 12 && separation.get(tile) >= 8)
+      .sort((a, b) => away.get(b) + separation.get(b) - away.get(a) - separation.get(a))[0];
+    maze.enemyStarts.push(second);
+  }
+
   const right = size - 2;
   const targets = [[right, 2], [2, right], [right, right], [Math.floor(size / 2), Math.floor(size / 2)]];
   maze.prizes = new Map();
-  const candidates = [...open].filter(tile => tile !== maze.grinchStart && away.get(tile) >= 5);
+  const candidates = [...open].filter(tile => !maze.enemyStarts.includes(tile) && away.get(tile) >= 5);
   for (const [i, [x, y]] of targets.entries()) {
     const ranking = tile => Math.abs(tile % size - x) + Math.abs(Math.floor(tile / size) - y);
     const closest = candidates.filter(tile => !maze.prizes.has(tile)).sort((a, b) => ranking(a) - ranking(b))[0];
@@ -128,7 +153,7 @@ export class Round {
 
   resetActors() {
     this.patri = actor(this.maze.start);
-    this.grinch = actor(this.maze.grinchStart);
+    this.enemies = this.maze.enemyStarts.map(actor);
     this.requested = null;
     this.protection = 0;
     this.grace = 1.6;
@@ -166,13 +191,13 @@ export class Round {
     }
   }
 
-  enemyDirection() {
-    const { maze, grinch, patri, protection } = this;
+  enemyDirection(grinch, look) {
+    const { maze, patri, protection } = this;
     const turns = maze.links.get(grinch.tile);
     const playerTile = patri.next ?? patri.tile;
     let target = playerTile;
     if (!protection) {
-      for (let i = 0; i < maze.config.look; i++) {
+      for (let i = 0; i < look; i++) {
         const ahead = maze.links.get(target)[patri.dir];
         if (ahead === undefined) break;
         target = ahead;
@@ -210,11 +235,19 @@ export class Round {
 
     if (this.balls.size === 0) return [...events, 'level'];
     const speed = this.maze.config.speed * (this.protection ? .83 : 1);
-    if (!this.grace) this.move(this.grinch, dt * speed, () => this.enemyDirection());
+    if (!this.grace) {
+      for (const [i, enemy] of this.enemies.entries()) {
+        this.move(enemy, dt * speed * (i ? .89 : 1), () =>
+          this.enemyDirection(enemy, i ? 0 : this.maze.config.look)
+        );
+      }
+    }
     if (!this.protection && !this.grace) {
       const player = position(this.maze, this.patri);
-      const enemy = position(this.maze, this.grinch);
-      if (Math.hypot(player.x - enemy.x, player.y - enemy.y) < .57) {
+      if (this.enemies.some(unit => {
+        const enemy = position(this.maze, unit);
+        return Math.hypot(player.x - enemy.x, player.y - enemy.y) < .57;
+      })) {
         this.lives--;
         events.push(this.lives ? 'caught' : 'lost');
       }

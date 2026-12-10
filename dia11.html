@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172727">
   <title>El Grinch lladre de Nadal · Dia 11</title>
-  <link rel="stylesheet" href="dia11/estils.css?v=5">
+  <link rel="stylesheet" href="dia11/estils.css?v=6">
   <script type="module" src="dia11/joc.js?v=6"></script>
 </head>
 <body>
@@ -23,8 +23,13 @@
       </div>
       <div class="intro-body">
         <p>El Grinch ha robat totes les boles de l’arbre. Patri, recupera-les amb l’ajuda del Hulk!</p>
-        <p>Tens tres vides per completar tres laberints. Cada bola de <strong>JAN ♥</strong> crida el Hulk durant 8 segons.</p>
+        <p>Tens tres vides per nivell. Supera els tres primers per salvar el Nadal i continua fins al nivell 100. Cada bola de <strong>JAN ♥</strong> crida el Hulk durant 8 segons.</p>
         <p class="controls-help">Llisca pel laberint o fes servir les fletxes.</p>
+        <div id="level-picker" hidden>
+          <label for="level-select">Tria un nivell</label>
+          <select id="level-select" aria-describedby="level-progress"></select>
+          <p id="level-progress"></p>
+        </div>
         <button id="start" class="action" disabled><span>Juga</span><img alt="Juga" hidden></button>
         <p id="load" role="status">Preparant el laberint…</p>
         <button id="saved" class="secondary" hidden>Veure el final</button>
@@ -55,6 +60,7 @@
             <p id="message" aria-live="polite"></p>
             <strong id="countdown" aria-hidden="true"></strong>
             <button id="resume" class="action" hidden>Continua</button>
+            <button id="pause-levels" class="secondary" hidden>Tria un nivell</button>
           </div>
         </div>
       </div>
@@ -78,14 +84,15 @@
           <strong id="code">1905</strong>
         </div>
         <p id="complete" role="status" hidden>🔓 Dia 11 completat.</p>
-        <button id="replay" class="secondary" hidden>Torna a jugar</button>
+        <button id="replay" class="secondary" hidden>Tria un nivell</button>
       </div>
     </section>
 
     <section id="lost" class="card defeat" hidden>
       <h2 id="lost-title" tabindex="-1">El Grinch t’ha atrapat!</h2>
-      <p>T’has quedat sense vides. Torna a començar el viatge amb tres vides.</p>
-      <button id="retry" class="action">Torna a jugar</button>
+      <p>T’has quedat sense vides. Pots repetir aquest nivell amb tres vides.</p>
+      <button id="retry" class="action">Repeteix el nivell</button>
+      <button id="lost-levels" class="secondary">Tria un nivell</button>
     </section>
   </main>
 </body>

@@ -1,5 +1,5 @@
-import { Round, directions, specials } from './laberint.js';
-import { drawMaze, drawTree, loadSprites } from './art.js?v=4';
+import { Round, directions, specials, levelCount, rewardLevel } from './laberint.js?v=6';
+import { drawMaze, drawTree, loadSprites } from './art.js?v=6';
 import { AudioGame } from './so.js';
 
 const $ = id => document.getElementById(id);
@@ -8,6 +8,7 @@ const test = query.get('test') === '1';
 const suffix = test ? '-test' : '';
 const opened = 'opened-11' + suffix;
 const ending = 'dia11-final' + suffix;
+const levelKey = 'dia11-nivells' + suffix;
 const soundKey = 'dia11-so' + suffix;
 const startTime = Date.parse('2026-12-10T00:00:00+01:00');
 const allowed = test || Date.now() >= startTime;
@@ -30,6 +31,7 @@ let lastNotice;
 let previousFrame = 0;
 let pointer = null;
 let sessionWon = false;
+let cleared = 0;
 
 function read(key) {
   try {
@@ -65,7 +67,7 @@ function resizeBoard() {
 new ResizeObserver(resizeBoard).observe($('arena'));
 
 function updateHud() {
-  $('level').textContent = 'Nivell ' + (level + 1) + '/3';
+  $('level').textContent = 'Nivell ' + (level + 1) + '/' + levelCount;
   $('count').textContent = 'Boles ' + (round.total - round.balls.size) + '/' + round.total;
   $('lives').textContent = '♥'.repeat(round.lives) + '♡'.repeat(3 - round.lives);
   $('lives').setAttribute('aria-label', round.lives + ' vides');
@@ -86,7 +88,7 @@ function countdown(seconds, message) {
   lastNotice = message;
   $('message').textContent = message;
   $('countdown').textContent = lastSecond;
-  $('resume').hidden = true;
+  $('resume').hidden = $('pause-levels').hidden = true;
   $('overlay').hidden = false;
   updateHud();
 }
@@ -102,15 +104,43 @@ function beginLevel(nextLevel, lives) {
   audio.effect('tick');
 }
 
+function syncProgress() {
+  const stored = Number(read(levelKey));
+  if (Number.isInteger(stored) && stored >= 0 && stored <= levelCount) cleared = Math.max(cleared, stored);
+  if (read(opened) === '1') cleared = Math.max(cleared, rewardLevel);
+}
+
+function showMenu() {
+  syncProgress();
+  mode = 'intro';
+  const selector = $('level-select');
+  const latest = Math.min(cleared, levelCount - 1);
+  selector.replaceChildren();
+  for (let i = 0; i < levelCount; i++) {
+    const suffix = i < cleared ? ' · superat' : i > latest ? ' · bloquejat' : '';
+    const option = new Option('Nivell ' + (i + 1) + suffix, i);
+    option.disabled = i > latest;
+    selector.add(option);
+  }
+  selector.value = String(latest);
+  $('level-progress').textContent = cleared + '/' + levelCount + ' nivells superats';
+  $('level-picker').hidden = false;
+  $('saved').hidden = !(sessionWon || read(opened) === '1');
+  show('intro');
+}
+
 function start() {
   audio.unlock();
-  beginLevel(0, 3);
+  const selected = Number($('level-select').value);
+  if (Number.isInteger(selected) && selected >= 0 && selected <= Math.min(cleared, levelCount - 1)) {
+    beginLevel(selected, 3);
+  }
 }
 
 function togglePause() {
   if (mode === 'paused') {
     mode = beforePause;
-    $('resume').hidden = true;
+    $('resume').hidden = $('pause-levels').hidden = true;
     $('overlay').hidden = mode === 'active';
     if (mode === 'countdown') {
       $('message').textContent = lastNotice;
@@ -123,7 +153,7 @@ function togglePause() {
     mode = 'paused';
     $('message').textContent = 'Partida en pausa';
     $('countdown').textContent = '';
-    $('resume').hidden = false;
+    $('resume').hidden = $('pause-levels').hidden = false;
     $('overlay').hidden = false;
     $('pause').setAttribute('aria-label', 'Continua la partida');
     $('resume').focus({ preventScroll: true });
@@ -143,12 +173,14 @@ function decorate() {
   $('tree-title').textContent = 'Nivell ' + (level + 1) + ' superat!';
   $('tree-message').textContent = 'Les boles recuperades tornen a l’arbre.';
   tree.setAttribute('aria-label', 'L’arbre es decora amb les boles del nivell ' + (level + 1));
-  $('lock').hidden = $('replay').hidden = $('complete').hidden = true;
+  $('lock').hidden = $('complete').hidden = true;
+  $('replay').hidden = false;
+  $('next').textContent = 'Juga al nivell ' + (level + 2);
   $('next').hidden = true;
   show('tree', 'tree-title');
 }
 
-function showEnding() {
+function showEnding(continueCampaign = false) {
   mode = 'victory';
   phaseTime = 0;
   const completed = sessionWon || read(opened) === '1';
@@ -157,7 +189,8 @@ function showEnding() {
   tree.setAttribute('aria-label', 'Arbre decorat amb JAN i un cor. La Patri i el Hulk celebren la victòria i el Grinch queda derrotat.');
   $('lock').hidden = false;
   $('complete').hidden = !completed;
-  $('next').hidden = true;
+  $('next').textContent = 'Juga al nivell ' + (rewardLevel + 1);
+  $('next').hidden = !continueCampaign;
   $('replay').hidden = false;
   show('tree', 'tree-title');
 }
@@ -172,7 +205,10 @@ function processEvents(events) {
       mode = 'lost';
       show('lost', 'lost-title');
     } else if (event === 'level') {
-      if (level === 2) {
+      syncProgress();
+      cleared = Math.max(cleared, level + 1);
+      write(levelKey, String(cleared));
+      if (level + 1 === rewardLevel) {
         sessionWon = true;
         write(opened, '1');
       }
@@ -207,11 +243,16 @@ function frame(timestamp) {
   if (mode === 'decoration' || mode === 'victory') {
     phaseTime += elapsed;
     const final = mode === 'victory';
-    drawTree(treeContext, tree.width, tree.height, final ? 3 : level + 1,
+    drawTree(treeContext, tree.width, tree.height, final ? rewardLevel : Math.min(rewardLevel, level + 1),
       reducedMotion.matches ? final ? 0 : 2 : phaseTime, final);
     if (!final && phaseTime >= (reducedMotion.matches ? .15 : 1.17)) {
-      if (level === 2) {
-        showEnding();
+      if (level + 1 === rewardLevel) {
+        showEnding(true);
+        audio.effect('win');
+      } else if (level + 1 === levelCount) {
+        mode = 'victory';
+        $('tree-title').textContent = 'Has superat els 100 nivells!';
+        $('tree-message').textContent = 'La Patri i el Hulk han recuperat fins a l’última bola.';
         audio.effect('win');
       } else $('next').hidden = false;
     }
@@ -278,12 +319,13 @@ $('sound').addEventListener('click', () => {
   displaySound();
 });
 $('start').addEventListener('click', start);
-$('retry').addEventListener('click', start);
-$('replay').addEventListener('click', start);
+$('retry').addEventListener('click', () => beginLevel(level, 3));
+for (const id of ['replay', 'pause-levels', 'lost-levels']) $(id).addEventListener('click', showMenu);
+
 $('pause').addEventListener('click', togglePause);
 $('resume').addEventListener('click', togglePause);
-$('next').addEventListener('click', () => beginLevel(level + 1, round.lives));
-$('saved').addEventListener('click', showEnding);
+$('next').addEventListener('click', () => beginLevel(level + 1, 3));
+$('saved').addEventListener('click', () => showEnding());
 async function initialize() {
   if (test) $('back').href = 'index.html?test=1';
   if (!allowed) {
@@ -306,7 +348,7 @@ async function initialize() {
   $('load').hidden = true;
   // Preserve victories recorded before the in-game keypad was removed.
   if (read(ending) === '1' && read(opened) !== '1') write(opened, '1');
-  $('saved').hidden = read(opened) !== '1';
+  showMenu();
   if (test && query.get('premi') === '1') showEnding();
   requestAnimationFrame(frame);
 }

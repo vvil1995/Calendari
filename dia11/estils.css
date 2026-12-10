@@ -104,3 +104,8 @@ body.playing .top { flex: 0 0 auto; }
   .arrow.down { grid-column: 3; grid-row: 1; }
   .arrow.right { grid-column: 4; grid-row: 1; }
 }
+#level-picker { margin: 14px auto; max-width: 240px; }
+#level-picker label { display: block; font-weight: 750; margin-bottom: 5px; }
+#level-select { width: 100%; min-height: 44px; padding: 6px 10px; font: inherit; border: 1px solid #8e7554; border-radius: 9px; color: var(--ink); background: #fffaf0; }
+#level-progress { margin: 6px 0 0; font-size: .88rem; }
+#pause-levels { pointer-events: auto; margin: 10px auto 0; display: block; color: var(--cream); border-color: var(--gold); }

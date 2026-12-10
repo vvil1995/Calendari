@@ -1,4 +1,4 @@
-import { directions, position, specials } from './laberint.js';
+import { directions, position, specials } from './laberint.js?v=6';
 
 function ellipse(c, x, y, rx, ry, fill) {
   c.fillStyle = fill;
@@ -124,7 +124,7 @@ function background(maze, level) {
   mazeBackground.width = mazeBackground.height = maze.size * 48;
   const c = mazeBackground.getContext('2d');
   c.scale(48, 48);
-  const [floor, wall, edge] = wallPalettes[level];
+  const [floor, wall, edge] = wallPalettes[level % wallPalettes.length];
   c.fillStyle = floor;
   c.fillRect(0, 0, maze.size, maze.size);
   for (let tile = 0; tile < maze.size ** 2; tile++) {
@@ -164,15 +164,17 @@ export function drawMaze(c, side, round, level, time) {
       letter ? .28 + Math.sin(time * 4 + tile) * .02 : .16, (tile + Math.floor(tile / maze.size)) % 3 === 0, letter);
   }
   const p = position(maze, round.patri);
-  const g = position(maze, round.grinch);
-  c.save();
-  c.strokeStyle = protection ? '#c1e7f2' : '#f6bc72';
-  c.lineWidth = .037;
-  c.beginPath();
-  c.ellipse(g.x, g.y + .43, .42, .14, 0, 0, Math.PI * 2);
-  c.stroke();
-  c.restore();
-  grinch(c, g.x, g.y, round.grinch.dir, protection > 0, round.grinch.steps);
+  for (const enemy of round.enemies) {
+    const g = position(maze, enemy);
+    c.save();
+    c.strokeStyle = protection ? '#c1e7f2' : '#f6bc72';
+    c.lineWidth = .037;
+    c.beginPath();
+    c.ellipse(g.x, g.y + .43, .42, .14, 0, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+    grinch(c, g.x, g.y, enemy.dir, protection > 0, enemy.steps);
+  }
   if (protection > 0) {
     const halo = c.createRadialGradient(p.x, p.y, .18, p.x, p.y, .85);
     halo.addColorStop(0, '#ffeb9950');
