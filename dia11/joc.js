@@ -9,7 +9,7 @@ const suffix = test ? '-test' : '';
 const opened = 'opened-11' + suffix;
 const ending = 'dia11-final' + suffix;
 const soundKey = 'dia11-so' + suffix;
-const startTime = Date.parse('2026-12-11T00:00:00+01:00');
+const startTime = Date.parse('2026-12-10T00:00:00+01:00');
 const allowed = test || Date.now() >= startTime;
 const rewardMessage = 'Has recuperat totes les boles, però encara en falten algunes al nostre arbre de casa... Demana-li al Víctor!';
 const canvas = $('maze');
