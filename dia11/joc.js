@@ -1,5 +1,5 @@
 import { Round, directions, specials } from './laberint.js';
-import { drawMaze, drawTree, loadSprites } from './art.js';
+import { drawMaze, drawTree, loadSprites } from './art.js?v=2';
 import { AudioGame } from './so.js';
 
 const $ = id => document.getElementById(id);
