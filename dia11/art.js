@@ -37,7 +37,7 @@ export function loadSprites() {
     const image = new Image();
     image.onload = () => { sprites[name] = image; resolve(); };
     image.onerror = () => reject(new Error(name));
-    image.src = 'dia11/' + name + '.webp' + (name.startsWith('grinch-') ? '?v=3' : '');
+    image.src = 'dia11/' + name + '.webp' + (name.startsWith('grinch-') ? '?v=4' : '');
   })));
 }
 
