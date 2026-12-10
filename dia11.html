@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172727">
+  <title>El Grinch lladre de Nadal · Dia 11</title>
+  <link rel="stylesheet" href="dia11/estils.css">
+  <script type="module" src="dia11/joc.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a id="back" href="index.html">← Calendari</a>
+      <span>24 dies junts <span class="star" aria-hidden="true">✦</span> Dia 11</span>
+      <button id="sound" class="icon" aria-label="So" aria-pressed="true" hidden>♪</button>
+    </header>
+
+    <section id="intro" class="card">
+      <div class="intro-art">
+        <h1>El Grinch<br>lladre de Nadal</h1>
+        <img id="cover" alt="" hidden>
+      </div>
+      <div class="intro-body">
+        <p>El Grinch ha robat totes les boles de l’arbre. Patri, recupera-les amb l’ajuda del Hulk!</p>
+        <p>Tens tres vides per completar tres laberints. Cada bola de <strong>JAN ♥</strong> crida el Hulk durant 8 segons.</p>
+        <p class="controls-help">Llisca pel laberint o fes servir les fletxes.</p>
+        <button id="start" class="action" disabled><span>Juga</span><img alt="Juga" hidden></button>
+        <p id="load" role="status">Preparant el laberint…</p>
+        <button id="saved" class="secondary" hidden>Veure el final</button>
+      </div>
+    </section>
+
+    <section id="game" aria-label="Partida" hidden>
+      <div class="hud">
+        <div class="counters">
+          <span id="level"></span><span id="count"></span><span id="lives"></span>
+          <button id="pause" class="icon" aria-label="Pausa"><span aria-hidden="true"></span></button>
+        </div>
+        <div class="powers">
+          <div id="letters" aria-label="Boles especials">
+            <span>J</span><span>A</span><span>N</span><span>♥</span>
+          </div>
+          <div class="meter" id="protection" aria-label="Protecció del Hulk" hidden>
+            <span id="timer"></span>
+            <progress id="power-bar" max="8" value="0" aria-label="Temps de protecció restant"></progress>
+          </div>
+        </div>
+      </div>
+
+      <div id="arena">
+        <canvas id="maze" aria-label="Laberint del Grinch"></canvas>
+        <div id="overlay" class="overlay" hidden>
+          <div>
+            <p id="message" aria-live="polite"></p>
+            <strong id="countdown" aria-hidden="true"></strong>
+            <button id="resume" class="action" hidden>Continua</button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="controls" aria-label="Fletxes direccionals">
+        <button class="arrow up" data-dir="up" aria-label="Amunt">↑</button>
+        <button class="arrow left" data-dir="left" aria-label="Esquerra">←</button>
+        <button class="arrow down" data-dir="down" aria-label="Avall">↓</button>
+        <button class="arrow right" data-dir="right" aria-label="Dreta">→</button>
+      </nav>
+    </section>
+
+    <section id="tree" class="card celebration" hidden>
+      <canvas id="tree-art" width="660" height="600" role="img"></canvas>
+      <div class="celebration-body">
+        <h2 id="tree-title" tabindex="-1"></h2>
+        <p id="tree-message"></p>
+        <button id="next" class="action" hidden>Següent laberint</button>
+        <form id="lock" hidden>
+          <label for="code">Cadenat</label>
+          <div class="lock-row">
+            <input id="code" type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off" enterkeyhint="done">
+            <button class="action" type="submit">Obre</button>
+          </div>
+          <p id="lock-status" role="status"></p>
+        </form>
+        <p id="complete" role="status" hidden>🔓 Dia 11 completat.</p>
+        <button id="replay" class="secondary" hidden>Torna a jugar</button>
+      </div>
+    </section>
+
+    <section id="lost" class="card defeat" hidden>
+      <h2 id="lost-title" tabindex="-1">El Grinch t’ha atrapat!</h2>
+      <p>T’has quedat sense vides. Torna a començar el viatge amb tres vides.</p>
+      <button id="retry" class="action">Torna a jugar</button>
+    </section>
+  </main>
+</body>
+</html>
