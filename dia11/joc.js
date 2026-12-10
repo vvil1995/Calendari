@@ -1,5 +1,5 @@
 import { Round, directions, specials } from './laberint.js';
-import { drawMaze, drawTree, loadPatri } from './art.js';
+import { drawMaze, drawTree, loadSprites } from './art.js';
 import { AudioGame } from './so.js';
 
 const $ = id => document.getElementById(id);
@@ -324,7 +324,12 @@ async function initialize() {
   optionalArt($('start').querySelector('img'), 'jugar11.webp', () => {
     $('start').querySelector('span').hidden = true;
   });
-  await loadPatri();
+  try {
+    await loadSprites();
+  } catch {
+    $('load').textContent = 'No s’han carregat els personatges. Recarrega la pàgina per tornar-ho a provar.';
+    return;
+  }
   $('sound').hidden = false;
   displaySound();
   $('start').disabled = false;

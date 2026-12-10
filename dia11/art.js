@@ -27,109 +27,45 @@ function rounded(c, x, y, w, h, r, color) {
   c.fill();
 }
 
-const directionImages = {};
-export function loadPatri() {
-  return Promise.all(Object.keys(directions).map(dir => new Promise(resolve => {
+const sprites = {};
+export function loadSprites() {
+  const names = ['patri', 'hulk', 'grinch'].flatMap(character =>
+    Object.keys(directions).map(dir => character + '-' + dir)
+  );
+  names.push('grinch-espantat');
+  return Promise.all(names.map(name => new Promise((resolve, reject) => {
     const image = new Image();
-    image.onload = () => { directionImages[dir] = image; resolve(); };
-    image.onerror = resolve;
-    image.src = 'dia11/patri-' + dir + '.webp';
+    image.onload = () => { sprites[name] = image; resolve(); };
+    image.onerror = () => reject(new Error(name));
+    image.src = 'dia11/' + name + '.webp';
   })));
 }
 
-function patri(c, x, y, dir, stride, scale = 1) {
-  const img = directionImages[dir] ?? directionImages.down;
-  if (!img) return;
+function character(c, name, x, y, stride, scale, size, widthLimit, baseline) {
+  const img = sprites[name];
   c.save();
   c.translate(x, y);
   c.scale(scale, scale);
-  ellipse(c, 0, .39, .25, .075, '#0f171656');
-  const sway = Math.sin(stride * 10);
-  c.translate(sway * .028, -Math.abs(sway) * .06);
-  c.rotate(sway * .075);
-  const height = 1.09;
+  ellipse(c, 0, baseline - .035, widthLimit * .28, .072, '#0f171656');
+  const sway = Math.sin(stride * 11);
+  const height = Math.min(size, widthLimit * img.height / img.width);
   const width = height * img.width / img.height;
-  c.drawImage(img, -width / 2, .47 - height, width, height);
+  c.translate(sway * .023, -Math.abs(sway) * .065);
+  c.rotate(sway * .055);
+  c.drawImage(img, -width / 2, baseline - height, width, height);
   c.restore();
+}
+
+function patri(c, x, y, dir, stride, scale = 1) {
+  character(c, 'patri-' + dir, x, y, stride, scale, 1.09, .88, .47);
 }
 
 function grinch(c, x, y, dir, scared, stride, scale = 1) {
-  c.save();
-  c.translate(x, y);
-  c.scale(scale, scale);
-  ellipse(c, 0, .38, .32, .09, '#151c155e');
-  if (dir === 'left') c.scale(-1, 1);
-  const side = dir === 'left' || dir === 'right';
-  const face = side ? .13 : 0;
-  const bounce = Math.sin(stride * 9) * .037;
-  c.translate(0, bounce);
-  ellipse(c, -.17, .32 + bounce, .12, .13, '#365722');
-  ellipse(c, .16, .32 - bounce, .12, .13, '#365722');
-  ellipse(c, 0, .17, .28, .24, '#8e292b');
-  rounded(c, -.27, .16, .54, .073, .03, '#f6dfbd');
-  ellipse(c, 0, -.075, .32, .29, scared ? '#a7c463' : '#81a946');
-  polygon(c, [[-.21,-.19],[-.37,-.29],[-.29,-.06]], '#83a949', '#426432');
-  polygon(c, [[.24,-.19],[.38,-.31],[.29,-.05]], '#83a949', '#426432');
-  polygon(c, [[-.32,-.24],[-.23,-.52],[.04,-.56],[.31,-.34],[.24,-.23]], '#b63737', '#70292b');
-  rounded(c, -.33, -.29, .63, .098, .04, '#fff0d3');
-  ellipse(c, .05, -.55, .094, .087, '#fff0d3');
-  if (dir !== 'up') {
-    for (const i of (side ? [face] : [-.105,.105])) {
-      ellipse(c, i, -.093, scared ? .082 : .071, scared ? .09 : .055, '#fff4aa');
-      ellipse(c, i + (side ? .023 : .012), -.088, .026, .035, '#442a26');
-      if (!scared) polygon(c, [[i-.09,-.18],[i+.075,-.145],[i+.065,-.123]], '#34542d');
-    }
-    ellipse(c, face, -.008, .076, .042, '#567c33');
-    c.strokeStyle = '#3e4627';
-    c.lineWidth = .027;
-    c.beginPath();
-    if (scared) c.ellipse(face, .087, .054, .068, 0, 0, Math.PI * 2);
-    else {
-      c.moveTo(face - .11, .069);
-      c.quadraticCurveTo(face + .04, .18, face + .14, .053);
-    }
-    c.stroke();
-  }
-  c.restore();
+  character(c, scared ? 'grinch-espantat' : 'grinch-' + dir, x, y, stride, scale, 1.04, .91, .46);
 }
 
 function dog(c, x, y, dir, stride, scale = 1) {
-  c.save();
-  c.translate(x, y);
-  c.scale(scale, scale);
-  if (dir === 'left') c.scale(-1, 1);
-  const side = dir === 'left' || dir === 'right';
-  const back = dir === 'up';
-  const bounce = Math.sin(stride * 12) * .066;
-  ellipse(c, 0, .27, .29, .052, '#0c141464');
-  ellipse(c, 0, .075, side ? .27 : .19, .16, '#29282b');
-  const hx = side ? .18 : 0;
-  c.strokeStyle = '#2c292b';
-  c.lineWidth = .085;
-  c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(side ? -.2 : 0, .035);
-  c.quadraticCurveTo(side ? -.34 : .09, -.07, side ? -.32 : .2, -.15);
-  c.stroke();
-  for (const [i, foot] of [-.16,.145].entries()) {
-    rounded(c, foot, .11 + bounce * (i ? 1 : -1), .083, .17, .04, '#a35f3f');
-  }
-  for (const ear of [-1,1]) {
-    const ex = hx + ear * .095;
-    polygon(c, [[ex-.075,-.11],[ex+ear*.088,-.43],[ex+.079,-.12]], '#29282b', '#15171a');
-    polygon(c, [[ex-.035,-.14],[ex+ear*.063,-.33],[ex+.039,-.14]], '#a76056');
-  }
-  ellipse(c, hx, -.09, .167, .146, '#2b292a');
-  rounded(c, hx-.115, .022, .23, .046, .016, '#ab3736');
-  if (!back) {
-    ellipse(c, hx + (side ? .075 : 0), -.005, .113, .067, '#ad6842');
-    ellipse(c, hx + (side ? .148 : 0), -.025, .049, .035, '#1a1b1d');
-    for (const eye of side ? [.022] : [-.064,.064]) {
-      ellipse(c, hx+eye, -.127, .043, .025, '#b8764f');
-      ellipse(c, hx+eye, -.089, .024, .023, '#f9e1b5');
-    }
-  }
-  c.restore();
+  character(c, 'hulk-' + dir, x, y, stride, scale, .88, 1.02, .38);
 }
 
 export function bauble(c, x, y, r, white, letter = '') {
