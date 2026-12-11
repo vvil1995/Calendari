@@ -70,7 +70,7 @@ function inventory() {
     const badge=document.createElement('span');
     badge.className=found?'found':'';
     const img=new Image();
-    img.src='dia13/roba-'+i+'.webp';img.alt='';
+    img.src='dia13/roba-'+i+'.webp?v=2';img.alt='';
     badge.append(img,name);
     badge.setAttribute('aria-label',name+(found?' aconseguit':' pendent'));
     return badge;
@@ -95,7 +95,7 @@ function start(i) {
       cell.setAttribute('aria-label',at===level.start?'Entrada':'Sortida');
     }
     const item=level.itemAt.get(at);
-    if(item!==undefined){const img=new Image();img.src='dia13/roba-'+item+'.webp';img.alt=gear[item];cell.append(img);}
+    if(item!==undefined){const img=new Image();img.src='dia13/roba-'+item+'.webp?v=2';img.alt=gear[item];cell.append(img);}
     return cell;
   });
   actor=new Image();actor.className='patri';actor.alt='Patri';
