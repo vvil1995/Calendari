@@ -1,0 +1,317 @@
+[
+  {
+    "id": 1,
+    "name": "Primer lliscament",
+    "note": "Llisca amb el dit. Sobre el gel, la Patri només s’atura davant d’un obstacle o al límit.",
+    "width": 12,
+    "height": 12,
+    "start": 137,
+    "exit": 47,
+    "items": [],
+    "scene": 0,
+    "mechanics": [
+      "ice"
+    ],
+    "tiles": [
+      "............",
+      ".......#..#.",
+      "..........#.",
+      "..........#.",
+      ".....#......",
+      "............",
+      "....T...#..#",
+      "............",
+      ".T.T........",
+      "............",
+      "........#...",
+      "..........T."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "El passeig nevat",
+    "note": "Busca un altre punt de parada per arribar a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 131,
+    "exit": 5,
+    "items": [],
+    "scene": 1,
+    "mechanics": [
+      "ice"
+    ],
+    "tiles": [
+      ".........#..",
+      ".T...#......",
+      "......#.#...",
+      "....T..#...T",
+      "..#......#..",
+      "......##.#..",
+      ".....#....#.",
+      "..........TT",
+      "..#......T..",
+      "........#...",
+      "T...........",
+      "T#.........."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "El gorro perdut",
+    "note": "Passa per sobre del gorro i porta’l fins a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 60,
+    "exit": 11,
+    "items": [
+      {
+        "at": 15,
+        "gear": 0
+      }
+    ],
+    "scene": 2,
+    "mechanics": [
+      "ice"
+    ],
+    "tiles": [
+      ".........T..",
+      "...........T",
+      ".T#....T#...",
+      ".....T.##.T.",
+      "........#.#.",
+      "....###T....",
+      "..#.........",
+      "..#...#...#.",
+      "T..........#",
+      "...........#",
+      "....##..T...",
+      "............"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Neu a la Ciutadella",
+    "note": "La neu acumulada atura la Patri en sec.",
+    "width": 12,
+    "height": 12,
+    "start": 133,
+    "exit": 12,
+    "items": [],
+    "scene": 3,
+    "mechanics": [
+      "ice",
+      "snow"
+    ],
+    "tiles": [
+      ".....#.T....",
+      ".T..#...#...",
+      "T.....#.#.#.",
+      "..#.#..#....",
+      "T.#.........",
+      ".T.#.T..#S..",
+      "#T..........",
+      "......#.....",
+      ".S.#...S....",
+      "..#.T.......",
+      "........T#T.",
+      "...#........"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Guants al parc",
+    "note": "Recull els guants abans de sortir.",
+    "width": 12,
+    "height": 12,
+    "start": 59,
+    "exit": 137,
+    "items": [
+      {
+        "at": 100,
+        "gear": 1
+      }
+    ],
+    "scene": 0,
+    "mechanics": [
+      "ice",
+      "snow"
+    ],
+    "tiles": [
+      "T.......T...",
+      "..##....#...",
+      ".#.#........",
+      "....T....##.",
+      ".T##T..T.#..",
+      ".S.........#",
+      "......#..#..",
+      "....#T..S...",
+      "...S....#...",
+      ".TT.#.....#.",
+      "..#.......T.",
+      ".#.#........"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "El vent de l’Arc",
+    "note": "Les fletxes fan girar la Patri mentre rellisca.",
+    "width": 12,
+    "height": 12,
+    "start": 12,
+    "exit": 133,
+    "items": [],
+    "scene": 1,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows"
+    ],
+    "tiles": [
+      ".#....T.....",
+      ".TT..>..S...",
+      "..#.....#>.T",
+      ".....#.T.#..",
+      "#....S......",
+      ".....T..#...",
+      ".......#..#.",
+      "......T.T...",
+      "##.S.T.#..<#",
+      "##.v.T......",
+      "..........##",
+      "#..T.#.....#"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "La bufanda errant",
+    "note": "Recull la bufanda i arriba a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 140,
+    "exit": 139,
+    "items": [
+      {
+        "at": 19,
+        "gear": 2
+      }
+    ],
+    "scene": 2,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows"
+    ],
+    "tiles": [
+      ".....#..#.##",
+      "......#.#..#",
+      "...........T",
+      "..T..T......",
+      ".....S..#<T.",
+      "...#.#...TS.",
+      ".#...#S..T..",
+      "....T.^>.T..",
+      ".T...#.T....",
+      "T#...#.#.#^#",
+      "....T.#....#",
+      ".#.#........"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "El llac esquerdat",
+    "note": "El gel fràgil s’esquerda al primer pas. Si el trepitges de nou, el nivell torna a començar.",
+    "width": 12,
+    "height": 12,
+    "start": 72,
+    "exit": 23,
+    "items": [],
+    "scene": 3,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "tiles": [
+      "..TT.#......",
+      "#.v.#.#...~.",
+      ".#.#..T.#.#.",
+      "......S~#...",
+      ".#.....T..T#",
+      ".#.....S...T",
+      ".#..#...~T..",
+      "...S..~...#.",
+      ".##....~....",
+      ".T..........",
+      ".....^^#T^.#",
+      "...#.T#..T.."
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Barcelona sota el gel",
+    "note": "Combina les parades de neu, els girs i el gel fràgil.",
+    "width": 12,
+    "height": 12,
+    "start": 3,
+    "exit": 120,
+    "items": [],
+    "scene": 0,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "tiles": [
+      ".#T..#..#.#T",
+      "....^...#...",
+      ".....#S.....",
+      ".........TS.",
+      "T.~..T##.~.T",
+      ".#<##>..##..",
+      "..~##.T.#..T",
+      "#..#..~S..#.",
+      ".#.....~T...",
+      "..<.T...#...",
+      ".....#T...T.",
+      ".#.....#...."
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Els mitjons calentons",
+    "note": "Recull els mitjons i troba la sortida amb tots els complements.",
+    "width": 12,
+    "height": 12,
+    "start": 134,
+    "exit": 141,
+    "items": [
+      {
+        "at": 123,
+        "gear": 3
+      }
+    ],
+    "scene": 1,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "tiles": [
+      ".T...#......",
+      "T#.T...#....",
+      "T~..ST..#...",
+      "..T.v.v..T~.",
+      ".#..#.S.#T.#",
+      ".#.vS~.T....",
+      ".#...#<.....",
+      "T.~.###.~...",
+      ".T.###......",
+      ".#...#.#.T.#",
+      ".#.........#",
+      ".......T..#."
+    ]
+  }
+]

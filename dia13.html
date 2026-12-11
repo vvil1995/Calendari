@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122e43">
+  <title>Patri sota zero · Dia 13</title>
+  <link rel="stylesheet" href="dia13/estils.css">
+  <script type="module" src="dia13/joc.js"></script>
+</head>
+<body>
+  <main>
+    <header><a id="back" href="index.html">← Calendari</a><span>24 dies junts · Dia 13</span><button id="sound" aria-label="So" aria-pressed="true" hidden>♪</button></header>
+    <section id="intro" class="panel">
+      <h1 class="sr">Patri sota zero</h1>
+      <img class="cover" src="portada13.webp" alt="La Patri rellisca a la Barcelona nevada">
+      <div class="body">
+        <p>Recupera el gorro, els guants, la bufanda i els mitjons perquè la Patri pugui sortir a passejar amb el Jan, el Víctor i el Hulk.</p>
+        <p>Llisca amb el dit o amb les fletxes. Recull les peces i arriba a la sortida de cada laberint.</p>
+        <p id="locked" role="status">El dia 13 s’obre el 13 de desembre.</p>
+        <div id="menu" hidden>
+          <label for="levels">Tria un nivell</label>
+          <select id="levels"></select>
+          <p id="progress"></p>
+          <button id="start" aria-label="Jugar"><img src="jugar13.webp" alt=""></button>
+          <button id="saved" hidden>Veure el premi</button>
+        </div>
+      </div>
+    </section>
+    <section id="game" hidden>
+      <div class="gamebar"><button id="return">← Nivells</button><span id="level"></span><button id="reset">Reinicia</button></div>
+      <div id="inventory" aria-label="Complements aconseguits"></div>
+      <div id="board" aria-label="Tauler de gel de 12 per 12"></div>
+      <div id="notice" role="status"></div>
+      <button id="next" hidden>Següent nivell</button>
+    </section>
+    <section id="ending" class="panel ending" hidden>
+      <div id="snow" aria-hidden="true"></div>
+      <img class="cover" src="premi13.webp" alt="La Patri ben abrigada passeja amb el Víctor, el Jan i el Hulk per Barcelona">
+      <div class="body">
+        <h1>Missió completada!</h1>
+        <p>Ja tens tot el que necessites per sobreviure als passejos polars amb el Jan i el Hulk.</p>
+        <p>Ara ja no tens excusa per dir que fa massa fred!</p>
+        <p><strong>Demana-li el teu regal al Víctor.</strong></p>
+        <button id="replay">Torna als nivells</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
