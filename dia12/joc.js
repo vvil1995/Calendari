@@ -9,7 +9,7 @@ const suffix = test ? '-test' : '';
 const key = 'dia12-partida' + suffix;
 const opened = 'opened-12' + suffix;
 const soundKey = 'dia12-so' + suffix;
-const fundDigest = '5b1fe950cc2118f04d0a3823e04d5da80f9a6e6749d8e871a12c428f4b7dd1e2';
+const victorDigest = '5b1fe950cc2118f04d0a3823e04d5da80f9a6e6749d8e871a12c428f4b7dd1e2';
 const view = $('view');
 const format = new Intl.NumberFormat('ca-ES');
 const coins = n => format.format(n);
@@ -416,6 +416,12 @@ $('fund-amount-form').addEventListener('submit', event => {
   $('fund-code-form').hidden = false;
   $('fund-code').focus();
 });
+async function validVictorCode(code) {
+  const data = new TextEncoder().encode('royal-casino-dia12:' + code);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return [...digest].map(byte => byte.toString(16).padStart(2, '0')).join('') === victorDigest;
+}
+
 $('fund-code-form').addEventListener('submit', async event => {
   event.preventDefault();
   if (checkingCode) return;
@@ -424,11 +430,9 @@ $('fund-code-form').addEventListener('submit', async event => {
   const input = $('fund-code');
   const amount = fundAmount;
   try {
-    const data = new TextEncoder().encode('royal-casino-dia12:' + input.value);
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
-    const hex = [...digest].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    const authorized = await validVictorCode(input.value);
     if (!dialog.open || $('fund-code-form').hidden) return;
-    if (hex === fundDigest) {
+    if (authorized) {
       dialog.close();
       await play({type:'fund', amount});
     } else {
@@ -443,6 +447,46 @@ $('fund-code-form').addEventListener('submit', async event => {
   }
 });
 $('fund').addEventListener('close', () => $('fund-code').value = '');
+$('reset-cancel').addEventListener('click', () => $('reset-real').close());
+$('reset-real').addEventListener('close', () => $('reset-code').value = '');
+$('reset-real-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const dialog = $('reset-real');
+  if (test || query.get('reinicia') !== '1' || !dialog.open || checkingCode) return;
+  checkingCode = true;
+  const input = $('reset-code');
+  const error = $('reset-error');
+  error.textContent = '';
+  try {
+    const authorized = await validVictorCode(input.value);
+    if (!dialog.open) return;
+    if (!authorized) {
+      input.value = '';
+      error.textContent = 'La contrasenya no és correcta.';
+      input.focus();
+      return;
+    }
+    await transaction(() => {
+      if (!dialog.open) return;
+      try {
+        persist(initialState());
+        localStorage.removeItem(opened);
+      } catch {
+        error.textContent = 'No s’ha pogut reiniciar la partida en aquest navegador.';
+        return;
+      }
+      const url = new URL(location.href);
+      url.searchParams.delete('reinicia');
+      window.history.replaceState(null, '', url);
+      dialog.close();
+      $('start').focus();
+    });
+  } catch {
+    error.textContent = 'No s’ha pogut comprovar la contrasenya. Torna-ho a provar.';
+  } finally {
+    checkingCode = false;
+  }
+});
 $('sound').addEventListener('click', () => {
   muted = !muted;
   try { localStorage.setItem(soundKey, muted ? 'off' : 'on'); } catch { /* Optional preference. */ }
@@ -480,6 +524,7 @@ function initialize() {
     // The start button remains available to retry storage access.
   }
   $('start').hidden = false;
+  if (!test && query.get('reinicia') === '1') $('reset-real').showModal();
   if (test) {
     $('test-tools').hidden = false;
     $('test-prize').append(...products.map(p => new Option(p.name, p.id)));

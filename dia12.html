@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#142e25">
   <title>Royal Casino Nadalenc · Dia 12</title>
   <link rel="stylesheet" href="dia12/estils.css?v=6">
-  <script type="module" src="dia12/joc.js?v=9"></script>
+  <script type="module" src="dia12/joc.js?v=10"></script>
 </head>
 <body>
   <main>
@@ -67,6 +67,19 @@
         <div class="actions">
           <button type="button" class="secondary" data-fund-cancel>Cancel·lar</button>
           <button type="submit" class="primary">Donar diners</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="reset-real" aria-labelledby="reset-real-title" aria-describedby="reset-real-description">
+      <h2 id="reset-real-title">Reiniciar el dia 12</h2>
+      <p id="reset-real-description">S’esborrarà la partida i el regal del casino desats en aquest navegador. La Patri podrà tornar a començar amb 500 monedes i 50 rondes.</p>
+      <form id="reset-real-form">
+        <label for="reset-code">Contrasenya del Víctor</label>
+        <input id="reset-code" type="password" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="off" required>
+        <p id="reset-error" role="alert"></p>
+        <div class="actions">
+          <button id="reset-cancel" class="secondary" type="button">Cancel·lar</button>
+          <button class="primary" type="submit">Reiniciar partida</button>
         </div>
       </form>
     </dialog>
