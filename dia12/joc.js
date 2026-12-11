@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=6';
+  rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=7';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -127,7 +127,7 @@ function hub() {
       <div class="games">${Object.entries(names).map(([id, name]) =>
         `<button data-do="game:${id}" type="button" ${exhausted(state) ? 'disabled' : ''}>${symbol(icons[id])}<span>${name}</span></button>`).join('')}</div>
       <div class="body">
-        ${exhausted(state) ? '<p class="notice">S’han acabat les rondes. Tria el teu regal a la botiga.</p>' : ''}
+        ${exhausted(state) ? '<p class="notice">S’han acabat les rondes. Tria el teu regal o demana un préstec al Víctor per obtenir 100 rondes més.</p>' : ''}
         ${button('shop', 'Entra a la botiga del Víctor', 'primary wide')}
         ${history()}
       </div>
@@ -294,7 +294,7 @@ function render() {
   // Do not reveal a payout through the counter before the animation finishes.
   $('balance').textContent = coins(state.balance - (moving ? p.payout : 0));
   $('turns').textContent = state.turns;
-  $('loan').hidden = Boolean(previewPrize) || exhausted(state) || screen === 'shop' || !canFund(state);
+  $('loan').hidden = Boolean(previewPrize) || screen === 'shop' || !canFund(state);
   if (previewPrize) view.innerHTML = prize(previewPrize, true);
   else if (state.prize) view.innerHTML = prize(state.prize, false);
   else if (p) view.innerHTML = renderGame(p, moving);
