@@ -107,6 +107,9 @@ function play(action) {
       sound(latest.pending.payout > latest.pending.bet ? 'win' : latest.pending.payout < latest.pending.bet ? 'loss' : 'click');
     } else sound('click');
     render();
+    if (action.type === 'close') {
+      focusTitle();
+    }
   });
 }
 
@@ -335,6 +338,15 @@ function showFund(title) {
 }
 $('loan').addEventListener('click', () => showFund('Demanar préstec'));
 
+function focusTitle() {
+  const title = view.querySelector('h1');
+  if (title) {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
+  window.scrollTo(0, 0);
+}
+
 view.addEventListener('click', event => {
   const control = event.target.closest('[data-do]');
   if (!control || control.disabled || writing) return;
@@ -364,12 +376,7 @@ view.addEventListener('click', event => {
       }
     }
     render();
-    const title = view.querySelector('h1');
-    if (title) {
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-    }
-    window.scrollTo(0, 0);
+    focusTitle();
   }
 });
 view.addEventListener('submit', event => {
