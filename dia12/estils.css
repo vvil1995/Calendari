@@ -34,6 +34,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible { 
 .masthead, .scene img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #482c27; }
 .intro-body,.body { padding: .9rem clamp(.8rem, 3vw, 1.25rem) 1.15rem; }
 .intro-body,.prize .body,.help .body { text-align: center; }
+.intro-body h2 { color: var(--gold); font-size: clamp(1.35rem, 5vw, 1.8rem); margin: .2rem 0 .55rem; }
+.intro-body > p { max-width: 35ch; margin-inline: auto; }
 .muted { color: var(--muted); font-size: .94rem; }
 #start { border: 0; padding: 0; background: none; }
 #start img { display: block; width: 136px; height: auto; }

@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds, fundLimit, canFund } from './regles.js?v=5';
+  rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=5';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -427,9 +427,10 @@ $('start').addEventListener('click', () => transaction(latest => {
   persist(latest);
   sound('click');
   render();
+  window.scrollTo(0, 0);
 }));
 window.addEventListener('storage', event => {
-  if (!allow || event.key !== key || !event.newValue) return;
+  if (!allow || $('casino').hidden || event.key !== key || !event.newValue) return;
   state = readState();
   $('confirm').close();
   $('fund').close();
@@ -438,9 +439,6 @@ window.addEventListener('storage', event => {
 
 function initialize() {
   $('round-limit').textContent = roundLimit;
-  $('intro-limits').textContent = 'Aposta fins a ' + stakeLimit +
-    ' monedes per ronda. Les opcions amb multiplicadors alts tenen un límit més baix, perquè cap tirada retorni més de ' +
-    returnLimit + ' monedes.';
   if (test) $('back').href = 'index.html?test=1';
   if (!allow) {
     $('locked').hidden = false;
@@ -451,13 +449,11 @@ function initialize() {
     muted = localStorage.getItem(soundKey) === 'off';
     $('sound').setAttribute('aria-pressed', String(!muted));
     state = readState();
-    if (state) {
-      if (state.prize) localStorage.setItem(opened, '1');
-      render();
-    } else $('start').hidden = false;
+    if (state?.prize) localStorage.setItem(opened, '1');
   } catch {
-    $('start').hidden = false;
+    // The start button remains available to retry storage access.
   }
+  $('start').hidden = false;
   if (test) {
     $('test-tools').hidden = false;
     $('test-prize').append(...products.map(p => new Option(p.name, p.id)));
