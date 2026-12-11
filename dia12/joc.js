@@ -309,8 +309,8 @@ view.addEventListener('click', event => {
   const [action, detail] = control.dataset.do.split(':');
   if (action === 'buy') {
     const product = products.find(p => p.id === detail);
-    confirmation('Endur-te el regal?', product.name + ' · ' + coins(product.price) +
-      ' monedes. La compra acaba la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
+    confirmation('Estàs segura que vols escollir aquest regal?', product.name + ' · ' + coins(product.price) +
+      ' monedes. Només pots escollir un regal. Si confirmes, s’acabarà la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
   } else if (action === 'gift') {
     confirmation('Et quedes la samarreta?', 'És gratuïta i en acceptar-la acabarà la partida.', {type:'consolation'});
   } else if (['box','hit','stand','close','chance'].includes(action)) {
