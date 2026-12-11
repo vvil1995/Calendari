@@ -36,7 +36,7 @@ export function extendRounds(state) {
 
 export const exhausted = state => state.balance === 0 || state.turns === 0;
 export const needsHelp = state => exhausted(state) && state.balance < products[0].price;
-export const canFund = state => !state.prize && !state.pending && (!exhausted(state) || needsHelp(state));
+export const canFund = state => !state.prize && !state.pending;
 
 export function initialState() {
   return { balance: 500, turns: roundLimit, roundLimit, pending: null, history: [], prize: null };
