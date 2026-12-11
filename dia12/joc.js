@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds } from './regles.js?v=2';
+  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds, fundLimit } from './regles.js?v=4';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -9,6 +9,7 @@ const suffix = test ? '-test' : '';
 const key = 'dia12-partida' + suffix;
 const opened = 'opened-12' + suffix;
 const soundKey = 'dia12-so' + suffix;
+const fundDigest = '5b1fe950cc2118f04d0a3823e04d5da80f9a6e6749d8e871a12c428f4b7dd1e2';
 const view = $('view');
 const format = new Intl.NumberFormat('ca-ES');
 const coins = n => format.format(n);
@@ -25,6 +26,8 @@ let screen = 'hub';
 let game = 'slots';
 let previewPrize = null;
 let confirmAction;
+let fundAmount;
+let checkingCode = false;
 let writing = false;
 let timer;
 let audio;
@@ -91,7 +94,7 @@ function play(action) {
       return;
     }
     persist(latest);
-    if (action.type === 'close' || action.type === 'chance') screen = 'hub';
+    if (action.type === 'close' || action.type === 'fund') screen = 'hub';
     if (action.type === 'bet') sound('bet');
     else if (latest.prize) sound('jackpot');
     else if (latest.pending?.phase === 'result' && !animating(latest.pending)) {
@@ -152,11 +155,11 @@ function prize(id, preview) {
 }
 
 function help() {
-  if (state.second) return '';
-  return `<section class="panel help"><div class="scene">${image('casino', '')}<h1>Una segona oportunitat</h1></div>
+  const title = state.balance ? 'Se t’han acabat les rondes' : 'Ups, t’has quedat sense diners!';
+  return `<section class="panel help"><div class="scene">${image('casino', '')}<h1>${title}</h1></div>
     <div class="body">
-    <p>El Jan et proposa quedar-te la samarreta de màniga llarga o tornar-ho a provar amb 200 monedes i ${roundLimit} rondes noves.</p>
-    <div class="actions">${button('gift', 'Em quedo la samarreta')}${button('chance', 'Torna-ho a provar', 'primary')}</div>
+    <p>Vols més diners? Negocia amb el Víctor quantes monedes pots aconseguir.</p>
+    ${button('fund', 'Donar diners', 'primary')}
     </div></section>`;
 }
 
@@ -311,9 +314,16 @@ view.addEventListener('click', event => {
     const product = products.find(p => p.id === detail);
     confirmation('Estàs segura que vols escollir aquest regal?', product.name + ' · ' + coins(product.price) +
       ' monedes. Només pots escollir un regal. Si confirmes, s’acabarà la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
-  } else if (action === 'gift') {
-    confirmation('Et quedes la samarreta?', 'És gratuïta i en acceptar-la acabarà la partida.', {type:'consolation'});
-  } else if (['box','hit','stand','close','chance'].includes(action)) {
+  } else if (action === 'fund') {
+    $('fund-amount-form').reset();
+    $('fund-code-form').reset();
+    $('fund-amount').max = fundLimit(state.balance);
+    $('fund-error').textContent = '';
+    $('fund-amount-form').hidden = false;
+    $('fund-code-form').hidden = true;
+    $('fund').showModal();
+    $('fund-amount').focus();
+  } else if (['box','hit','stand','close'].includes(action)) {
     play({type:action,index:Number(detail)});
   } else if (action === 'max') {
     const input = $('bet-form').elements.bet;
@@ -361,6 +371,44 @@ $('confirm-yes').addEventListener('click', () => {
     });
   } else if (action) play(action);
 });
+for (const button of document.querySelectorAll('[data-fund-cancel]')) {
+  button.addEventListener('click', () => $('fund').close());
+}
+$('fund-amount-form').addEventListener('submit', event => {
+  event.preventDefault();
+  fundAmount = $('fund-amount').valueAsNumber;
+  $('fund-summary').textContent = 'El Víctor dona ' + coins(fundAmount) + ' monedes.';
+  $('fund-amount-form').hidden = true;
+  $('fund-code-form').hidden = false;
+  $('fund-code').focus();
+});
+$('fund-code-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (checkingCode) return;
+  checkingCode = true;
+  const dialog = $('fund');
+  const input = $('fund-code');
+  const amount = fundAmount;
+  try {
+    const data = new TextEncoder().encode('royal-casino-dia12:' + input.value);
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+    const hex = [...digest].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    if (!dialog.open || $('fund-code-form').hidden) return;
+    if (hex === fundDigest) {
+      dialog.close();
+      await play({type:'fund', amount});
+    } else {
+      input.value = '';
+      $('fund-error').textContent = 'La contrasenya no és correcta.';
+      input.focus();
+    }
+  } catch {
+    $('fund-error').textContent = 'No s’ha pogut comprovar la contrasenya. Torna-ho a provar.';
+  } finally {
+    checkingCode = false;
+  }
+});
+$('fund').addEventListener('close', () => $('fund-code').value = '');
 $('sound').addEventListener('click', () => {
   muted = !muted;
   try { localStorage.setItem(soundKey, muted ? 'off' : 'on'); } catch { /* Optional preference. */ }
@@ -376,6 +424,7 @@ window.addEventListener('storage', event => {
   if (!allow || event.key !== key || !event.newValue) return;
   state = readState();
   $('confirm').close();
+  $('fund').close();
   render();
 });
 
@@ -394,10 +443,7 @@ function initialize() {
     muted = localStorage.getItem(soundKey) === 'off';
     $('sound').setAttribute('aria-pressed', String(!muted));
     state = readState();
-    if (state && needsHelp(state) && state.second && !state.pending && !state.prize) {
-      // Also recover an interrupted award when opening a previously saved game.
-      play({type:'consolation'});
-    } else if (state) {
+    if (state) {
       if (state.prize) localStorage.setItem(opened, '1');
       render();
     } else $('start').hidden = false;

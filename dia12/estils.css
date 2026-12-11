@@ -124,3 +124,6 @@ dialog::backdrop { background:#04110bd4; }
   .games button { flex-direction:column; text-align:center; justify-content:center; padding:6px 3px; }
   .games img { width:30px; height:30px; }
 }
+#fund label { display: block; font-weight: 720; margin-bottom: .35rem; }
+#fund-error { color: #ffada5; margin: .45rem 0 0; }
+#fund-error:empty { display: none; }

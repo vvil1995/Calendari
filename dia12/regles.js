@@ -16,6 +16,7 @@ export const colorOf = n => !n ? 'verd' : n % 2 ? 'vermell' : 'negre';
 export const roundLimit = 50;
 export const stakeLimit = 175;
 export const returnLimit = 800;
+export const fundLimit = balance => Number.MAX_SAFE_INTEGER - roundLimit * returnLimit - balance;
 const topFactors = { slots: 10, blackjack: 2.5, raffle: 2 };
 const rouletteTop = { color: 2, group: 3, number: 12 };
 
@@ -37,7 +38,7 @@ export const exhausted = state => state.balance === 0 || state.turns === 0;
 export const needsHelp = state => exhausted(state) && state.balance < products[0].price;
 
 export function initialState() {
-  return { balance: 500, turns: roundLimit, roundLimit, second: false, pending: null, history: [], prize: null };
+  return { balance: 500, turns: roundLimit, roundLimit, pending: null, history: [], prize: null };
 }
 
 function shuffle(items, random) {
@@ -148,10 +149,6 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
     if (p.phase === 'result') {
       if (action.type !== 'close' || p.revealAt > now) return false;
       state.pending = null;
-      if (needsHelp(state) && state.second) {
-        state.prize = products[0].id;
-        state.turns = 0;
-      }
       return true;
     }
     if (p.game === 'raffle' && action.type === 'box' && Number.isInteger(action.index) && action.index >= 0 && action.index < 6) {
@@ -169,10 +166,11 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
     }
     return true;
   }
-  if (action.type === 'chance' && needsHelp(state) && !state.second) {
-    state.second = true;
-    state.balance = 200;
-    state.turns = roundLimit;
+  if (action.type === 'fund' && needsHelp(state)) {
+    const { amount } = action;
+    if (!Number.isSafeInteger(amount) || amount < 1 || amount > fundLimit(state.balance)) return false;
+    state.balance += amount;
+    if (state.turns === 0) state.turns = roundLimit;
     return true;
   }
   if (action.type === 'purchase') {
@@ -180,11 +178,6 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
     if (!product || product.price > state.balance) return false;
     state.balance -= product.price;
     state.prize = product.id;
-    state.turns = 0;
-    return true;
-  }
-  if (action.type === 'consolation' && needsHelp(state)) {
-    state.prize = products[0].id;
     state.turns = 0;
     return true;
   }
