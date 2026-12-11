@@ -40,7 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible { 
 #locked { color: var(--gold); font-weight: 750; }
 .hud { position: sticky; top: 0; z-index: 4; display:flex; justify-content: space-between; gap:8px; align-items:center; background:#742b34; color:var(--cream); padding:.48rem .7rem; border:1px solid #ac7c4c; border-radius:10px; margin-bottom:8px; font-size:.86rem; box-shadow: 0 6px 12px #11211c77; }
 .hud span:first-child { padding-left: 24px; background: url('moneda.webp') left center / 20px no-repeat; overflow-wrap: anywhere; }
-.hud span:last-child { white-space: nowrap; }
+.hud > span:nth-child(2) { white-space: nowrap; }
 .hud b { color:#ffe1a0; font-size:1.04rem; }
 .scene { position:relative; isolation:isolate; }
 .scene::after { content:''; position:absolute; inset:34% 0 0; background:linear-gradient(transparent,#071b13df); pointer-events:none; }
@@ -127,3 +127,8 @@ dialog::backdrop { background:#04110bd4; }
 #fund label { display: block; font-weight: 720; margin-bottom: .35rem; }
 #fund-error { color: #ffada5; margin: .45rem 0 0; }
 #fund-error:empty { display: none; }
+#loan { flex: 0 0 auto; padding: 3px 7px; color: var(--cream); background: #52252c; font-size: .79rem; }
+@media (max-width: 355px) {
+  .hud { flex-wrap: wrap; }
+  #loan { margin-inline-start: auto; }
+}

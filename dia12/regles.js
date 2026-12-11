@@ -36,6 +36,7 @@ export function extendRounds(state) {
 
 export const exhausted = state => state.balance === 0 || state.turns === 0;
 export const needsHelp = state => exhausted(state) && state.balance < products[0].price;
+export const canFund = state => !state.prize && !state.pending && (!exhausted(state) || needsHelp(state));
 
 export function initialState() {
   return { balance: 500, turns: roundLimit, roundLimit, pending: null, history: [], prize: null };
@@ -166,7 +167,7 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
     }
     return true;
   }
-  if (action.type === 'fund' && needsHelp(state)) {
+  if (action.type === 'fund' && canFund(state)) {
     const { amount } = action;
     if (!Number.isSafeInteger(amount) || amount < 1 || amount > fundLimit(state.balance)) return false;
     state.balance += amount;

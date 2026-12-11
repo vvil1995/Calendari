@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds, fundLimit } from './regles.js?v=4';
+  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds, fundLimit, canFund } from './regles.js?v=5';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -94,7 +94,7 @@ function play(action) {
       return;
     }
     persist(latest);
-    if (action.type === 'close' || action.type === 'fund') screen = 'hub';
+    if (action.type === 'close') screen = 'hub';
     if (action.type === 'bet') sound('bet');
     else if (latest.prize) sound('jackpot');
     else if (latest.pending?.phase === 'result' && !animating(latest.pending)) {
@@ -158,7 +158,7 @@ function help() {
   const title = state.balance ? 'Se t’han acabat les rondes' : 'Ups, t’has quedat sense diners!';
   return `<section class="panel help"><div class="scene">${image('casino', '')}<h1>${title}</h1></div>
     <div class="body">
-    <p>Vols més diners? Negocia amb el Víctor quantes monedes pots aconseguir.</p>
+    <p>Vols més diners? Negocia amb el Víctor per aconseguir-ne més.</p>
     ${button('fund', 'Donar diners', 'primary')}
     </div></section>`;
 }
@@ -282,6 +282,7 @@ function render() {
   // Do not reveal a payout through the counter before the animation finishes.
   $('balance').textContent = coins(state.balance - (moving ? p.payout : 0));
   $('turns').textContent = state.turns;
+  $('loan').hidden = Boolean(previewPrize) || exhausted(state) || screen === 'shop' || !canFund(state);
   if (previewPrize) view.innerHTML = prize(previewPrize, true);
   else if (state.prize) view.innerHTML = prize(state.prize, false);
   else if (p) view.innerHTML = renderGame(p, moving);
@@ -306,6 +307,20 @@ function confirmation(title, message, action) {
   $('confirm-no').focus();
 }
 
+function showFund(title) {
+  if (writing || !canFund(state) || $('fund').open) return;
+  $('fund-title').textContent = title;
+  $('fund-amount-form').reset();
+  $('fund-code-form').reset();
+  $('fund-amount').max = fundLimit(state.balance);
+  $('fund-error').textContent = '';
+  $('fund-amount-form').hidden = false;
+  $('fund-code-form').hidden = true;
+  $('fund').showModal();
+  $('fund-amount').focus();
+}
+$('loan').addEventListener('click', () => showFund('Demanar préstec'));
+
 view.addEventListener('click', event => {
   const control = event.target.closest('[data-do]');
   if (!control || control.disabled || writing) return;
@@ -315,14 +330,7 @@ view.addEventListener('click', event => {
     confirmation('Estàs segura que vols escollir aquest regal?', product.name + ' · ' + coins(product.price) +
       ' monedes. Només pots escollir un regal. Si confirmes, s’acabarà la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
   } else if (action === 'fund') {
-    $('fund-amount-form').reset();
-    $('fund-code-form').reset();
-    $('fund-amount').max = fundLimit(state.balance);
-    $('fund-error').textContent = '';
-    $('fund-amount-form').hidden = false;
-    $('fund-code-form').hidden = true;
-    $('fund').showModal();
-    $('fund-amount').focus();
+    showFund('Donar diners');
   } else if (['box','hit','stand','close'].includes(action)) {
     play({type:action,index:Number(detail)});
   } else if (action === 'max') {
