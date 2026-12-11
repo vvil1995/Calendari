@@ -313,5 +313,5516 @@
       ".#.........#",
       ".......T..#."
     ]
+  },
+  {
+    "id": 11,
+    "name": "La travessa · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 119,
+    "exit": 24,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 125,
+        "kind": "cristall"
+      },
+      {
+        "at": 61,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "#..........#",
+      "..S#..T.....",
+      ".##..T.<...#",
+      "Tv..##......",
+      "......#^#..#",
+      "...<#.^S.~..",
+      "T...........",
+      "..~......T..",
+      ".S...#...##.",
+      "T......#....",
+      "....S.~T..##",
+      "...T.......T"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "L’anella · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 137,
+    "exit": 11,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 56,
+        "kind": "cristall"
+      },
+      {
+        "at": 125,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "T..#.#......",
+      "#.....S..~T.",
+      ".v...T..#...",
+      ".#....TT.#.T",
+      "...S#.......",
+      "....#..#....",
+      "..#..TS.^...",
+      ".v#S>......#",
+      ".#v.T..#.~#.",
+      "......T#..#.",
+      ".......T.~..",
+      ".#..#......."
+    ]
+  },
+  {
+    "id": 13,
+    "name": "El revolt · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 138,
+    "exit": 139,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 10,
+        "kind": "cristall"
+      },
+      {
+        "at": 79,
+        "kind": "cristall"
+      },
+      {
+        "at": 8,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "#...#.#.....",
+      ".T##.T.S...T",
+      "........#...",
+      "#..T...#.<..",
+      "##....#.....",
+      ".T.v......#.",
+      "#...T....#v.",
+      "TS.....>....",
+      "..S...S.#.~#",
+      "T..#....T~..",
+      ".#T#>...~#..",
+      "...........T"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "La fondalada · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 107,
+    "exit": 137,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 67,
+        "kind": "cristall"
+      },
+      {
+        "at": 10,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "..#T........",
+      ".v.S...T..~#",
+      ".T>....#....",
+      "##..T^...#..",
+      "#.#.....S...",
+      "...S.....T#.",
+      "..T~..T#T^..",
+      "......<....#",
+      "#.#..#......",
+      "..#..#S#~T..",
+      "...#.#....#.",
+      "#..#...T...T"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "La drecera · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 6,
+    "exit": 2,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 97,
+        "kind": "cristall"
+      },
+      {
+        "at": 57,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "....TT....#.",
+      ".#.#.~..#...",
+      ".Tv...v#.S..",
+      ".......#....",
+      "..T..#.<....",
+      ".#.S.....T..",
+      "...#..#.T>.#",
+      "..S..##..#..",
+      "#..~....#.S.",
+      "..........#.",
+      ".#^.....~...",
+      "T......T.T.."
+    ]
+  },
+  {
+    "id": 16,
+    "name": "La cruïlla · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 119,
+    "exit": 36,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 43,
+        "kind": "cristall"
+      },
+      {
+        "at": 11,
+        "kind": "cristall"
+      },
+      {
+        "at": 141,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "..TT........",
+      "....>.....T.",
+      "........T...",
+      "....~......#",
+      ".#.....T~...",
+      ".>........~.",
+      ".SS.T#...T.#",
+      ".....###..#.",
+      ".S..<.......",
+      "#.T.T#..#...",
+      "T##v#S#v.##.",
+      "#......#...."
+    ]
+  },
+  {
+    "id": 17,
+    "name": "El pas estret · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 12,
+    "exit": 139,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 69,
+        "kind": "cristall"
+      },
+      {
+        "at": 25,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "....#.......",
+      "......TT...T",
+      "............",
+      "...#...#....",
+      ".S.<..#.....",
+      "...#.<T.#...",
+      ".~<S.#.#T~T#",
+      "#..##..#...T",
+      "#..#.^...TT.",
+      "...#^~SS#.T#",
+      "...#........",
+      "......T...#."
+    ]
+  },
+  {
+    "id": 18,
+    "name": "La volta · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 72,
+    "exit": 133,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 134,
+        "kind": "cristall"
+      },
+      {
+        "at": 117,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "#........#..",
+      ".#.....#....",
+      ".T..~.#S#...",
+      "...#..#...~.",
+      "....<#...##.",
+      "..#..T...#..",
+      "..#T#.#T...#",
+      "..TST~.vST.T",
+      "T.....v##>..",
+      "....S.....^.",
+      ".#.....T.##.",
+      "........T..."
+    ]
+  },
+  {
+    "id": 19,
+    "name": "La cambra · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 23,
+    "exit": 3,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 72,
+        "kind": "cristall"
+      },
+      {
+        "at": 81,
+        "kind": "cristall"
+      },
+      {
+        "at": 104,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "#....#....#.",
+      "........T#..",
+      "#.........ST",
+      "........S^#.",
+      "..........<.",
+      "..S.#.T#S...",
+      ".T..........",
+      ".~..T.....~.",
+      "..#.#....<T.",
+      "...~....#...",
+      "...#.#<<#T#.",
+      ".#T.#.....#T"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "El laberint · Domini del gel",
+    "note": "Recull els cristalls i aprofita totes les parades del gel.",
+    "width": 12,
+    "height": 12,
+    "start": 120,
+    "exit": 24,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile"
+    ],
+    "items": [
+      {
+        "at": 129,
+        "kind": "cristall"
+      },
+      {
+        "at": 38,
+        "kind": "cristall"
+      }
+    ],
+    "tiles": [
+      "....#....#..",
+      "TT......S.#.",
+      "...TT.#S.^.T",
+      ".~.S....v.#T",
+      "....#...~.#.",
+      ".#T...~...>.",
+      "...T..#.....",
+      "..>#.S......",
+      ".#...#.....T",
+      "...#....##..",
+      "...#.#.<#..#",
+      "........T..."
+    ]
+  },
+  {
+    "id": 21,
+    "name": "La travessa · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 24,
+    "exit": 12,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 38,
+        "kind": "cristall"
+      },
+      {
+        "at": 108,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      26
+    ],
+    "tiles": [
+      ".....#.#....",
+      ".........~..",
+      ".T.#<v..#S..",
+      "...T..>.~T..",
+      "...T....S.#.",
+      "..#v#.T.TT..",
+      "#..T..#.#.#.",
+      "..~<.#.S....",
+      "....T##.....",
+      "....T...#S#.",
+      ".......#.#..",
+      "............"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "L’anella · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 3,
+    "exit": 60,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 27,
+        "kind": "cristall"
+      },
+      {
+        "at": 17,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      106
+    ],
+    "tiles": [
+      "#T...T#...#T",
+      "#..#........",
+      ".....#.#...#",
+      ".SvS...T.T#.",
+      "#..#.S..<T..",
+      ".#...#......",
+      "..~#S.....T.",
+      "...v..~...T.",
+      ".~..<.T.....",
+      "..#..<.....T",
+      "#........#..",
+      "..#.#......#"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "El revolt · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 11,
+    "exit": 119,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 101,
+        "kind": "cristall"
+      },
+      {
+        "at": 21,
+        "kind": "cristall"
+      },
+      {
+        "at": 125,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      30
+    ],
+    "tiles": [
+      ".#..##......",
+      ".T.S......~.",
+      "..#S........",
+      "#.#.<.T...#.",
+      ".##..^..#..#",
+      "...T.......#",
+      "..TT.#..#^..",
+      ".~#.S.#.#...",
+      ".T#.........",
+      "..S..v.TT.~.",
+      "T...#...T^.#",
+      "....#T......"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "La fondalada · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 138,
+    "exit": 142,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 143,
+        "kind": "cristall"
+      },
+      {
+        "at": 17,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      91
+    ],
+    "tiles": [
+      ".....#...##.",
+      "...S...~..T#",
+      "........T...",
+      "....#..#..S.",
+      "..#..#.#.#..",
+      "TT.#........",
+      "#..#....##^.",
+      ".#.T..~..T..",
+      "#..#T<.S..~T",
+      "..T.S.....#.",
+      "...Tv<.^..#.",
+      "..T.##..T..."
+    ]
+  },
+  {
+    "id": 25,
+    "name": "La drecera · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 138,
+    "exit": 135,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 89,
+        "kind": "cristall"
+      },
+      {
+        "at": 92,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      51
+    ],
+    "tiles": [
+      ".#..#.#..##.",
+      ".#.......TS.",
+      ".#.ST#T....T",
+      ".T..T.#.#...",
+      "#......~S...",
+      "....#...v~..",
+      ".#...Sv.....",
+      "#T.~........",
+      "..^......#..",
+      ".......^#...",
+      "...#...<..T.",
+      "T.#.......T."
+    ]
+  },
+  {
+    "id": 26,
+    "name": "La cruïlla · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 135,
+    "exit": 72,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 130,
+        "kind": "cristall"
+      },
+      {
+        "at": 128,
+        "kind": "cristall"
+      },
+      {
+        "at": 52,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      70
+    ],
+    "tiles": [
+      "...#..#.T...",
+      "...S...T....",
+      ".T...~......",
+      ".#....T....#",
+      "..T.......#.",
+      "..v.#.......",
+      ".....#v.~#.#",
+      "..S^..#~.#S.",
+      "..<<TT...T.T",
+      "..#..##.#...",
+      "T....S...#.#",
+      "##.......#.."
+    ]
+  },
+  {
+    "id": 27,
+    "name": "El pas estret · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 142,
+    "exit": 83,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 80,
+        "kind": "cristall"
+      },
+      {
+        "at": 33,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      88
+    ],
+    "tiles": [
+      "...#..T.....",
+      "...<T......#",
+      "TT...~....##",
+      "Tv.....#....",
+      "#ST...#..#S.",
+      "..##...#.S.#",
+      "#..S..T.....",
+      "#.....T....#",
+      ".T...#.#T.#T",
+      "...#...^^<..",
+      "..#.....~~..",
+      "#..........."
+    ]
+  },
+  {
+    "id": 28,
+    "name": "La volta · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 12,
+    "exit": 95,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 11,
+        "kind": "cristall"
+      },
+      {
+        "at": 113,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      114
+    ],
+    "tiles": [
+      ".....#.#....",
+      "..........^.",
+      "#...#T....~.",
+      ".S~T..#T..T.",
+      "T.....T#S.#.",
+      "#...#.^.....",
+      ".S.~.#.....#",
+      "...####.....",
+      "....T^#.##T#",
+      "...v^...T.#T",
+      "#.S...T..T..",
+      "...#........"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "La cambra · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 131,
+    "exit": 5,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 43,
+        "kind": "cristall"
+      },
+      {
+        "at": 66,
+        "kind": "cristall"
+      },
+      {
+        "at": 86,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      29
+    ],
+    "tiles": [
+      "TT.....#..T.",
+      "..S...T.#>..",
+      "T...#.....>#",
+      "..#.........",
+      "#..#........",
+      ".........T..",
+      "T...S..~.#..",
+      ".T.<.##.#...",
+      "......##....",
+      ".<......#.S#",
+      "...<#~S.T.~.",
+      ".#.....#..T."
+    ]
+  },
+  {
+    "id": 30,
+    "name": "El laberint · Ninots de neu",
+    "note": "Empeny el ninot si té espai al darrere. La Patri s’atura després d’empènyer-lo.",
+    "width": 12,
+    "height": 12,
+    "start": 141,
+    "exit": 136,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen"
+    ],
+    "items": [
+      {
+        "at": 45,
+        "kind": "cristall"
+      },
+      {
+        "at": 108,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      43
+    ],
+    "tiles": [
+      ".#.....##...",
+      "..v#......#.",
+      ".T.#.##.T..T",
+      "..>.........",
+      ".T....S.#...",
+      ".~.T.#....#.",
+      "......T.....",
+      "#...#.~T>.S#",
+      "..#.^.......",
+      "..S#..^T~#..",
+      "........#S..",
+      "#T...#....T."
+    ]
+  },
+  {
+    "id": 31,
+    "name": "La travessa · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 48,
+    "exit": 10,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 66,
+        "kind": "cristall"
+      },
+      {
+        "at": 34,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 38,
+        "b": 76,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      ".#......T...",
+      "...>...#...#",
+      "..~....T....",
+      "....#v<.....",
+      "..TT.T.TS.S.",
+      "...#S..>..^.",
+      "T#...#...S..",
+      "........#T..",
+      ".....~..#...",
+      "...###.#....",
+      "......TT~.##",
+      "##..#..#...."
+    ]
+  },
+  {
+    "id": 32,
+    "name": "L’anella · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 23,
+    "exit": 143,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 55,
+        "kind": "cristall"
+      },
+      {
+        "at": 21,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 63,
+        "b": 82,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "..#....#..T#",
+      ".T.#>.T.....",
+      ".....TT#....",
+      "...~...#...T",
+      ".T.T..S.##..",
+      "T...^.#..^..",
+      "...##.^.....",
+      ".>#.#..S#...",
+      ".#.~SSTT..~.",
+      "..........#.",
+      ".....##.#...",
+      "..#........."
+    ]
+  },
+  {
+    "id": 33,
+    "name": "El revolt · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 140,
+    "exit": 36,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 122,
+        "kind": "cristall"
+      },
+      {
+        "at": 24,
+        "kind": "cristall"
+      },
+      {
+        "at": 11,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 33,
+        "b": 91,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "##.T....#...",
+      ".#T..#....#.",
+      "....T^....~.",
+      "......#T.#>.",
+      "....#.S.S...",
+      ".........#..",
+      "......T<.T.T",
+      "##.TT...~~..",
+      ".#...#>##v.#",
+      ".....##TT...",
+      ".....S.S....",
+      "#...#....#.."
+    ]
+  },
+  {
+    "id": 34,
+    "name": "La fondalada · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 1,
+    "exit": 11,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 67,
+        "kind": "cristall"
+      },
+      {
+        "at": 108,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 109,
+        "b": 85,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "...#..T.....",
+      "...#SS~.....",
+      "........#^##",
+      ".#~#T.#.##.#",
+      "..S#.##.TTT.",
+      "#T....#.T..T",
+      "#.#v..#..<..",
+      "...~..#S.TT.",
+      "....<...#<..",
+      ".....T......",
+      "............",
+      ".T...#...#.."
+    ]
+  },
+  {
+    "id": 35,
+    "name": "La drecera · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 83,
+    "exit": 141,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 98,
+        "kind": "cristall"
+      },
+      {
+        "at": 84,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 110,
+        "b": 121,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "......T.....",
+      ".#...S..T...",
+      "....#...<..#",
+      "..#.#...TT..",
+      ".#~...>..#T.",
+      "..#...#..#..",
+      "T..#.^...#..",
+      "..T#S.v.T...",
+      "...~S..#....",
+      "....>.#...T.",
+      "#.~..T#..S..",
+      ".......##..."
+    ]
+  },
+  {
+    "id": 36,
+    "name": "La cruïlla · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 132,
+    "exit": 95,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 66,
+        "kind": "cristall"
+      },
+      {
+        "at": 26,
+        "kind": "cristall"
+      },
+      {
+        "at": 34,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 25,
+        "b": 106,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "#......#....",
+      "..ST.#.>#.>.",
+      ".....T#....#",
+      "T>S.......T.",
+      "#...#.T..^.#",
+      "#.T....#....",
+      ".S.#.....~.T",
+      "#..#..T...~.",
+      "............",
+      "#>#....#....",
+      "..S~...T###.",
+      "......TT...."
+    ]
+  },
+  {
+    "id": 37,
+    "name": "El pas estret · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 72,
+    "exit": 3,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 110,
+        "kind": "cristall"
+      },
+      {
+        "at": 100,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 94,
+        "b": 30,
+        "color": 0
+      },
+      {
+        "a": 97,
+        "b": 55,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "....#...##..",
+      "##...vTS.#..",
+      "T~#..T.#S...",
+      "....~.#T....",
+      "..##....#..T",
+      "#T.~...S.T..",
+      ".#.^v.....#.",
+      "....#TT.^...",
+      "...S....<#..",
+      "#...#.......",
+      "......#..T..",
+      ".....T...##."
+    ]
+  },
+  {
+    "id": 38,
+    "name": "La volta · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 141,
+    "exit": 24,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 117,
+        "kind": "cristall"
+      },
+      {
+        "at": 108,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 111,
+        "b": 128,
+        "color": 1
+      },
+      {
+        "a": 78,
+        "b": 93,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "..#..#......",
+      "T..#.T#T~#.T",
+      "......S#.#..",
+      "#.S...#....T",
+      ".#.....#T..#",
+      ".....<<#....",
+      "...~...#....",
+      "...T.^.#v...",
+      "..S...#.##.T",
+      "..T.v..~#...",
+      "..#......S.#",
+      "T...T..#T.#."
+    ]
+  },
+  {
+    "id": 39,
+    "name": "La cambra · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 35,
+    "exit": 139,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 132,
+        "kind": "cristall"
+      },
+      {
+        "at": 48,
+        "kind": "cristall"
+      },
+      {
+        "at": 90,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 78,
+        "b": 15,
+        "color": 0
+      },
+      {
+        "a": 112,
+        "b": 87,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "..##..#..##.",
+      "....~#.....T",
+      "...#v#.#....",
+      ".T.T....~...",
+      "...S~..S..T.",
+      "...T...T.^#.",
+      ".T..##.....T",
+      ".....S......",
+      ".T.#T...#...",
+      ".#....>.#<..",
+      "..S.....<...",
+      ".#....#.#..."
+    ]
+  },
+  {
+    "id": 40,
+    "name": "El laberint · Portals congelats",
+    "note": "Els portals del mateix color estan connectats. El lliscament continua en la mateixa direcció.",
+    "width": 12,
+    "height": 12,
+    "start": 36,
+    "exit": 1,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "portals"
+    ],
+    "items": [
+      {
+        "at": 118,
+        "kind": "cristall"
+      },
+      {
+        "at": 52,
+        "kind": "cristall"
+      }
+    ],
+    "portals": [
+      {
+        "a": 58,
+        "b": 125,
+        "color": 1
+      },
+      {
+        "a": 109,
+        "b": 19,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "......#...T.",
+      "#...........",
+      ".S.#.T#..S..",
+      "...T...~S.T.",
+      ".#...#..#...",
+      ".~..#vT.^...",
+      ".#T<..#.#...",
+      ".....^..#.S.",
+      "...>..#.#...",
+      "...~....T..#",
+      ".#.....T.###",
+      "#TT.......T."
+    ]
+  },
+  {
+    "id": 41,
+    "name": "La travessa · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 5,
+    "exit": 142,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 129,
+        "kind": "cristall"
+      },
+      {
+        "at": 46,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 37,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 93,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "#.......#..#",
+      "..^...T.<..T",
+      "..........^#",
+      "..TTT.......",
+      ".S.~S..T~#T.",
+      ".T..........",
+      ".T#..S##....",
+      "..#..##~..S#",
+      "....#..##...",
+      ".T...#......",
+      "..#^<..#....",
+      ".#.....#...."
+    ]
+  },
+  {
+    "id": 42,
+    "name": "L’anella · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 35,
+    "exit": 4,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 117,
+        "kind": "cristall"
+      },
+      {
+        "at": 74,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 71,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 16,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "#.#..#.#....",
+      "...~.T......",
+      "..S#...TT...",
+      "...~....SS.T",
+      "..#>.#..T..#",
+      "#.v.......#.",
+      "........#...",
+      "..T..~...#..",
+      ".#.T.....T.#",
+      "..#..#.#..S#",
+      "T..v..##vv..",
+      "T....T.#...."
+    ]
+  },
+  {
+    "id": 43,
+    "name": "El revolt · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 11,
+    "exit": 120,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 117,
+        "kind": "cristall"
+      },
+      {
+        "at": 12,
+        "kind": "cristall"
+      },
+      {
+        "at": 79,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 35,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 14,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      "...#T##.....",
+      "....~v.#..#.",
+      "....T.TS#...",
+      "#....>.TT...",
+      "#^...#..#...",
+      "..#.T.T....T",
+      "...SS.T.T...",
+      ".#v#~S..<...",
+      ".......#..#T",
+      "#...........",
+      ".~...#..##..",
+      "......T#..##"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "La fondalada · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 72,
+    "exit": 135,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 121,
+        "kind": "cristall"
+      },
+      {
+        "at": 88,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 66,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 113,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      ".....#..#T..",
+      "....T>...S..",
+      "#.>.T..#T...",
+      "..^#.#..T..#",
+      ".#T.##......",
+      "T.>.#.......",
+      ".....~#.##..",
+      "...S..##....",
+      ".~.v.T#T.S..",
+      "#S......~.#.",
+      "#...#....#T.",
+      "....T#T...#."
+    ]
+  },
+  {
+    "id": 45,
+    "name": "La drecera · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 11,
+    "exit": 83,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 112,
+        "kind": "cristall"
+      },
+      {
+        "at": 7,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 24,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 65,
+        "color": 0
+      }
+    ],
+    "tiles": [
+      ".T...T#.....",
+      "..T.#....vT.",
+      ".<..#..#....",
+      ".......T>..#",
+      "..........#T",
+      ".~....##.S..",
+      ".<....S.....",
+      ".S.#.....#..",
+      "#..T#.>.....",
+      "..#S...#.~..",
+      "..#...T#~#..",
+      "..#T.#.#.T.."
+    ]
+  },
+  {
+    "id": 46,
+    "name": "La cruïlla · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 0,
+    "exit": 136,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 25,
+        "kind": "cristall"
+      },
+      {
+        "at": 56,
+        "kind": "cristall"
+      },
+      {
+        "at": 119,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 31,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 54,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      ".#T.....#T.T",
+      ".T.#>S...#~#",
+      "..S..#...#..",
+      ".....#~.....",
+      ".T.....#.#..",
+      "...T.T#...T#",
+      "...S.T.T#.<#",
+      "#.v......T..",
+      "..~.#.......",
+      "..#..vS#....",
+      "......#.<...",
+      ".#........#."
+    ]
+  },
+  {
+    "id": 47,
+    "name": "El pas estret · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 72,
+    "exit": 24,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 89,
+        "kind": "cristall"
+      },
+      {
+        "at": 47,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 45,
+        "color": 0
+      },
+      {
+        "at": 64,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 12,
+        "color": 0
+      },
+      {
+        "at": 90,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "TT.#......#.",
+      "...#.##.#..#",
+      "...vv#..S^..",
+      "......~.....",
+      "T.#...TT...#",
+      ".T....#T#.<.",
+      ".......S#...",
+      "...#........",
+      "T.#....S..##",
+      ".TT..#......",
+      "..~S.T>#..~.",
+      "#..#...T..#."
+    ]
+  },
+  {
+    "id": 48,
+    "name": "La volta · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 1,
+    "exit": 72,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 3,
+        "kind": "cristall"
+      },
+      {
+        "at": 116,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 36,
+        "color": 0
+      },
+      {
+        "at": 75,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 126,
+        "color": 0
+      },
+      {
+        "at": 89,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      ".....#..#..T",
+      ".#v....T.#.#",
+      "....#v.S...#",
+      "...#.T.T...#",
+      "#...T..#T.#.",
+      "..T.v.#....#",
+      "..S.#.#.>..#",
+      "..##...~.S..",
+      "T.#T.^#..#S.",
+      "..#.........",
+      "..T~.....~..",
+      "T....T.....#"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "La cambra · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 3,
+    "exit": 48,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 26,
+        "kind": "cristall"
+      },
+      {
+        "at": 42,
+        "kind": "cristall"
+      },
+      {
+        "at": 84,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 79,
+        "color": 0
+      },
+      {
+        "at": 81,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 83,
+        "color": 0
+      },
+      {
+        "at": 69,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      "..#.......##",
+      ".##~.S.~.#T.",
+      "........S.v.",
+      "...#.......T",
+      "..v..##...T.",
+      "#.vS..#.....",
+      "..#.........",
+      ".T......~...",
+      "T.#...##.ST.",
+      "#...>..>..TT",
+      ".........##T",
+      "..T....#...#"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "El laberint · Claus i portes",
+    "note": "Recull la clau del color de la porta per obrir el pas.",
+    "width": 12,
+    "height": 12,
+    "start": 47,
+    "exit": 138,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "keys"
+    ],
+    "items": [
+      {
+        "at": 1,
+        "kind": "cristall"
+      },
+      {
+        "at": 24,
+        "kind": "cristall"
+      }
+    ],
+    "keys": [
+      {
+        "at": 126,
+        "color": 0
+      },
+      {
+        "at": 76,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 43,
+        "color": 0
+      },
+      {
+        "at": 55,
+        "color": 1
+      }
+    ],
+    "tiles": [
+      ".........#..",
+      "...^...>.T..",
+      "....T.....T.",
+      "...T.##..T#.",
+      ".#..S...###.",
+      ".~>#...#....",
+      ".......#.~#.",
+      "...T......T.",
+      "T.#...SS..<.",
+      ".v.#T#...#..",
+      "....#...~#S.",
+      "T...T...#.##"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "La travessa · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 137,
+    "exit": 132,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 119,
+        "kind": "cristall"
+      },
+      {
+        "at": 27,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 63,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 83,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "....##.T#TT.",
+      "...S.~^#~T..",
+      "##...#..^#T.",
+      "..#.........",
+      "..T#..T.^...",
+      "..........#.",
+      ".....S....^.",
+      "T..#.#......",
+      "#....#..#v..",
+      "..T..#..SST.",
+      "T....~.#....",
+      "......##...."
+    ]
+  },
+  {
+    "id": 52,
+    "name": "L’anella · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 47,
+    "exit": 59,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 95,
+        "kind": "cristall"
+      },
+      {
+        "at": 129,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 100,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 93,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "..###....#.T",
+      "...S..~..#..",
+      "#.T.S.<#..#T",
+      ".#...T.T....",
+      "...#..>S##..",
+      ".#...v......",
+      "..~..~..S.#.",
+      "T...<T......",
+      "#..........T",
+      "...#..#....#",
+      ".T....#<T..#",
+      "..#..T.....#"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "El revolt · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 142,
+    "exit": 59,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 38,
+        "kind": "cristall"
+      },
+      {
+        "at": 140,
+        "kind": "cristall"
+      },
+      {
+        "at": 43,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 54,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 118,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "..#..#...#..",
+      ".#..T..##.T.",
+      "#TS.#T..#.S.",
+      "...#..T.#..#",
+      "....T.......",
+      "...v<<......",
+      ".#T#<~#..#..",
+      "..~.<#..S...",
+      ".#T.T.....##",
+      "......S.#~..",
+      "#....T....T.",
+      ".#T........."
+    ]
+  },
+  {
+    "id": 54,
+    "name": "La fondalada · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 131,
+    "exit": 11,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 86,
+        "kind": "cristall"
+      },
+      {
+        "at": 71,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 75,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 43,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".......#....",
+      "T#TT.#T.<...",
+      "...#....<.T.",
+      "......~..##.",
+      "..T#T..~..S.",
+      "..~....#....",
+      ".....#....<#",
+      "T..#>#<.....",
+      "#T..#......#",
+      "T..T.T.S#...",
+      "##..#S.##.S.",
+      "##....#T...."
+    ]
+  },
+  {
+    "id": 55,
+    "name": "La drecera · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 7,
+    "exit": 1,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 119,
+        "kind": "cristall"
+      },
+      {
+        "at": 120,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 77,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 59,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "...#........",
+      "T~..ST.##...",
+      "...T~..#.#..",
+      ".v.#.#<.....",
+      "...#.....S>.",
+      "##.T.S.v.#..",
+      "##.....##.#.",
+      "....T....#..",
+      "T~...T...>T.",
+      "..S....T....",
+      "....##......",
+      ".#......T.T."
+    ]
+  },
+  {
+    "id": 56,
+    "name": "La cruïlla · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 24,
+    "exit": 83,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 40,
+        "kind": "cristall"
+      },
+      {
+        "at": 110,
+        "kind": "cristall"
+      },
+      {
+        "at": 11,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 38,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 129,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "........TT..",
+      ".>...###...T",
+      "....SS.T#S..",
+      "........#T..",
+      "...#.#T~.##.",
+      "...#...T....",
+      "..v#...#....",
+      ".......T<T..",
+      ".#T#.~..#...",
+      "...^..#~....",
+      "#.v#...S....",
+      ".#..##..T#.."
+    ]
+  },
+  {
+    "id": 57,
+    "name": "El pas estret · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 139,
+    "exit": 120,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 55,
+        "kind": "cristall"
+      },
+      {
+        "at": 32,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 51,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 117,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".#.....##...",
+      "T...#.#...T.",
+      "..#.........",
+      "TS>#.T.....#",
+      "#<~..v...T.#",
+      "....~...^T#.",
+      "#T#.....^...",
+      "TS........#.",
+      "..S..#....TT",
+      "#.#.......S.",
+      ".T..#..~##..",
+      "....##..#.T."
+    ]
+  },
+  {
+    "id": 58,
+    "name": "La volta · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 107,
+    "exit": 108,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 21,
+        "kind": "cristall"
+      },
+      {
+        "at": 71,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 128,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 83,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".#..TT#...#.",
+      ".v.....#..^.",
+      ".#.T....>.#T",
+      "...~##.^....",
+      ".........#..",
+      "...#T#...#..",
+      "#.T..TT..ST.",
+      "##TS.~....T.",
+      "..S...#.T##.",
+      ".S.T#~...#..",
+      "..#......#<.",
+      "#......#...."
+    ]
+  },
+  {
+    "id": 59,
+    "name": "La cambra · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 59,
+    "exit": 96,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 54,
+        "kind": "cristall"
+      },
+      {
+        "at": 121,
+        "kind": "cristall"
+      },
+      {
+        "at": 118,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 116,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 41,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "#..T.......#",
+      "#...T.~.....",
+      "T<...#.....T",
+      "#S.......#>#",
+      "..#T#....#..",
+      ".~....#S.#..",
+      "...v...#..T.",
+      "#...#....##.",
+      ".#..S.T>.T..",
+      ".T..S.......",
+      "....T....^~T",
+      "..#...#....."
+    ]
+  },
+  {
+    "id": 60,
+    "name": "El laberint · Interruptors",
+    "note": "Passa sobre l’interruptor per obrir o tancar les reixes del seu circuit.",
+    "width": 12,
+    "height": 12,
+    "start": 136,
+    "exit": 48,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 53,
+        "kind": "cristall"
+      },
+      {
+        "at": 21,
+        "kind": "cristall"
+      }
+    ],
+    "switches": [
+      {
+        "at": 85,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 59,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".....#....##",
+      "TT^....##...",
+      "..~T#<S.....",
+      "..S.#..S..>.",
+      "..T#........",
+      ".#.....#...T",
+      "...>.~.T....",
+      "T..~....T...",
+      "T.#.#..#.TT.",
+      ".S#.......##",
+      "#...<.##.#..",
+      "#..........#"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "La travessa · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 59,
+    "exit": 139,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 121,
+        "kind": "cristall"
+      },
+      {
+        "at": 93,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        91,
+        79
+      ]
+    ],
+    "tiles": [
+      ".TT.........",
+      ".....##S.###",
+      "T.S...T.#.T.",
+      "..v##....#..",
+      "..T..#.v.#~.",
+      "..S..#..#...",
+      "..~.....#TT.",
+      ".^^.........",
+      "..T.#.#.....",
+      ".#~....S....",
+      "..#.....<#.#",
+      "..TT....#..."
+    ]
+  },
+  {
+    "id": 62,
+    "name": "L’anella · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 0,
+    "exit": 59,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 66,
+        "kind": "cristall"
+      },
+      {
+        "at": 117,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        43,
+        31
+      ]
+    ],
+    "tiles": [
+      ".#.#...#TT..",
+      ".#.T.....#..",
+      ".T..#.#.....",
+      "............",
+      ".T..^.....~.",
+      "..Sv...TS.#.",
+      "....#.......",
+      "..T.#..#.S##",
+      ".<S##.T....#",
+      "..T#^..~..#.",
+      "#.~.^.....#T",
+      "......T#..#T"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "El revolt · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 0,
+    "exit": 36,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 112,
+        "kind": "cristall"
+      },
+      {
+        "at": 98,
+        "kind": "cristall"
+      },
+      {
+        "at": 133,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        86,
+        74
+      ]
+    ],
+    "tiles": [
+      "...##.#..##.",
+      ".#<#........",
+      "#.S..S.^..T.",
+      "...T#.S.~<..",
+      "##.#..#..#<.",
+      "..>T.....T..",
+      ".T...~.....T",
+      ".T....S##...",
+      ".T..#...T#T.",
+      ".T.#....#...",
+      ".~.#.....#..",
+      "......T#..#."
+    ]
+  },
+  {
+    "id": 64,
+    "name": "La fondalada · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 134,
+    "exit": 120,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 44,
+        "kind": "cristall"
+      },
+      {
+        "at": 0,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        52,
+        64
+      ]
+    ],
+    "tiles": [
+      "...T.#.#.#.#",
+      "TS.T#...T...",
+      "..#.#.#..<#.",
+      "....>.#<.T..",
+      "#....~...#..",
+      "..S.......##",
+      "..#...#.....",
+      "#~...T#.S#.T",
+      ".v.#..##..T.",
+      "...~>.T.T#..",
+      "......S.TT..",
+      "....T...#.#."
+    ]
+  },
+  {
+    "id": 65,
+    "name": "La drecera · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 36,
+    "exit": 108,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 79,
+        "kind": "cristall"
+      },
+      {
+        "at": 44,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        51,
+        50
+      ]
+    ],
+    "tiles": [
+      "#T...##.#..T",
+      "..#.....#.#.",
+      "..<.#.T...#.",
+      "...~#..>....",
+      "....#.......",
+      ".~^..#.T...T",
+      ".TST......##",
+      "#<#.......<.",
+      ".......#..T#",
+      ".S.....T..~.",
+      "..SS..##....",
+      "....T..T.#.."
+    ]
+  },
+  {
+    "id": 66,
+    "name": "La cruïlla · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 4,
+    "exit": 7,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 132,
+        "kind": "cristall"
+      },
+      {
+        "at": 143,
+        "kind": "cristall"
+      },
+      {
+        "at": 110,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        109,
+        97
+      ]
+    ],
+    "tiles": [
+      ".#.#.##..#.T",
+      "T<#.........",
+      ".>.~.T^.#T^.",
+      "....S...#...",
+      ".T#....#..#.",
+      "...TS...T..#",
+      ".T.........#",
+      "..~....~T.T#",
+      "#..#.S#..#..",
+      "....#..ST.T.",
+      "....#.v....#",
+      ".........#.."
+    ]
+  },
+  {
+    "id": 67,
+    "name": "El pas estret · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 137,
+    "exit": 47,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 115,
+        "kind": "cristall"
+      },
+      {
+        "at": 61,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        69,
+        57
+      ]
+    ],
+    "tiles": [
+      ".#....#.....",
+      "....~.T#...#",
+      "#.......#.S#",
+      "##.T..Tv....",
+      "......T.T.#.",
+      "...T#.....S.",
+      "T##..#....~.",
+      ".#...<#S.T#.",
+      ".^..#.....^.",
+      "..TT##....#.",
+      "T..#...TS~v.",
+      "......#..#.."
+    ]
+  },
+  {
+    "id": 68,
+    "name": "La volta · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 142,
+    "exit": 132,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 86,
+        "kind": "cristall"
+      },
+      {
+        "at": 10,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        121,
+        109
+      ]
+    ],
+    "tiles": [
+      "#.#..T......",
+      "#........S#.",
+      "..S.>#~TT.#.",
+      ".^.......#..",
+      "##TT..#...#.",
+      ".>...T#.T...",
+      "#T.S#T<...~.",
+      "T.....~T<..#",
+      "#.#....T.S..",
+      "...T.##.##..",
+      "....#...###.",
+      "............"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "La cambra · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 10,
+    "exit": 142,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 14,
+        "kind": "cristall"
+      },
+      {
+        "at": 97,
+        "kind": "cristall"
+      },
+      {
+        "at": 19,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        50,
+        38
+      ]
+    ],
+    "tiles": [
+      ".....#.#T...",
+      ".#.T..S.#T..",
+      "....~.#.^...",
+      "...T.S..S..#",
+      "#...#......T",
+      ".......##...",
+      ".......~..##",
+      "T...#.......",
+      "..~T.##..<T.",
+      ".T##>......#",
+      "T.<>S..T...#",
+      ".#......#..."
+    ]
+  },
+  {
+    "id": 70,
+    "name": "El laberint · Obstacles mòbils",
+    "note": "Els blocs de gel avancen un pas després de cada lliscament. Si el pas està ocupat, esperen.",
+    "width": 12,
+    "height": 12,
+    "start": 71,
+    "exit": 2,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 28,
+        "kind": "cristall"
+      },
+      {
+        "at": 116,
+        "kind": "cristall"
+      }
+    ],
+    "movers": [
+      [
+        112,
+        100
+      ]
+    ],
+    "tiles": [
+      ".#.....T.#..",
+      "T.#T.>.S....",
+      ".....#.>S.#.",
+      "#...T...S..#",
+      ".S.T##.....#",
+      "....^.......",
+      "#...T#.##...",
+      ".#..v#.#T...",
+      "#....T~.....",
+      "#....~...#..",
+      "...T..^.T.~#",
+      "T...T..#...."
+    ]
+  },
+  {
+    "id": 71,
+    "name": "La travessa · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 0,
+    "exit": 84,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 83,
+        "kind": "cristall"
+      },
+      {
+        "at": 28,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      14
+    ],
+    "portals": [
+      {
+        "a": 26,
+        "b": 44,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 121,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 133,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 56,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 140,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".....##.#...",
+      ".S.#.<#.....",
+      "...#.T.SvT..",
+      "...>T#.#..>.",
+      "..##...v..#.",
+      "..T.......T.",
+      ".~.T.~.S....",
+      "....#...S..#",
+      ".....##.T#..",
+      "#.T.~T...#.#",
+      "T........T..",
+      ".....#....#."
+    ]
+  },
+  {
+    "id": 72,
+    "name": "L’anella · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 140,
+    "exit": 141,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 2,
+        "kind": "cristall"
+      },
+      {
+        "at": 31,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      68
+    ],
+    "portals": [
+      {
+        "a": 74,
+        "b": 115,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 96,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 134,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 93,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 63,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "............",
+      ".##.....T..#",
+      ".#....#.#T..",
+      ".....##...##",
+      "T.T~.....T.T",
+      "....>..#....",
+      "#....<#.SS.T",
+      ".#ST~~.S....",
+      ".v..#...T...",
+      "##...#T..<..",
+      "#...#>...T..",
+      "....T#.#...."
+    ]
+  },
+  {
+    "id": 73,
+    "name": "El revolt · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 1,
+    "exit": 135,
+    "scene": 5,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 70,
+        "kind": "cristall"
+      },
+      {
+        "at": 116,
+        "kind": "cristall"
+      },
+      {
+        "at": 0,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      66
+    ],
+    "portals": [
+      {
+        "a": 64,
+        "b": 21,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 31,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 32,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 81,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 121,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "...#.T.##..#",
+      ".....##Tv...",
+      ".S#T#>......",
+      ".#.#.......T",
+      "..#.T.#.....",
+      "#v.T........",
+      ".#ST~#......",
+      "...~#.#S.#<.",
+      "#.....T....#",
+      "#..v.....T.#",
+      "#...S....T~.",
+      "..#..TT....."
+    ]
+  },
+  {
+    "id": 74,
+    "name": "La fondalada · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 83,
+    "exit": 140,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 51,
+        "kind": "cristall"
+      },
+      {
+        "at": 1,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      86
+    ],
+    "portals": [
+      {
+        "a": 42,
+        "b": 99,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 48,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 90,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 74,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 130,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "........TT..",
+      ".....##...v.",
+      "##T.T.#..##.",
+      ".T..#...#...",
+      "..#.v.T#..#.",
+      "..#......~<#",
+      ".#......S#..",
+      "...#T...S~T#",
+      "#.S..S...#..",
+      "T.##T.#T.>..",
+      "#T......v~..",
+      ".....#.T...."
+    ]
+  },
+  {
+    "id": 75,
+    "name": "La drecera · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 24,
+    "exit": 1,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 51,
+        "kind": "cristall"
+      },
+      {
+        "at": 69,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      13
+    ],
+    "portals": [
+      {
+        "a": 44,
+        "b": 113,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 19,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 110,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 114,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 46,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "......T#....",
+      "...#..#.....",
+      ".T#v..#v.T.T",
+      ".##T#....#.#",
+      "..S..#S..S~.",
+      "#.##..#...~.",
+      "TTv..~..#..#",
+      "............",
+      ".....#..#..T",
+      "............",
+      "..T>.<..ST#.",
+      ".......T...#"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "La cruïlla · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 120,
+    "exit": 8,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 7,
+        "kind": "cristall"
+      },
+      {
+        "at": 13,
+        "kind": "cristall"
+      },
+      {
+        "at": 135,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      42
+    ],
+    "portals": [
+      {
+        "a": 51,
+        "b": 43,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 125,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 124,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 87,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 63,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "..T.........",
+      "..<.S##....#",
+      "#v...#..#...",
+      "...TT...##.#",
+      ".......TS.#.",
+      "T.~..T.S....",
+      "..T....#..#.",
+      "T...~.T.#v..",
+      "..S.#..>#T##",
+      "....v~......",
+      ".#.........T",
+      ".##..#.T#..."
+    ]
+  },
+  {
+    "id": 77,
+    "name": "El pas estret · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 139,
+    "exit": 3,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 136,
+        "kind": "cristall"
+      },
+      {
+        "at": 37,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      34
+    ],
+    "portals": [
+      {
+        "a": 70,
+        "b": 41,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 135,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 50,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 39,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 13,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "T#T.......#.",
+      "...T...T.T..",
+      "#...#T##^...",
+      "..#...T#.#..",
+      "....<~#..S..",
+      "..T..#~.....",
+      "##......S...",
+      "#.S..#..#.v.",
+      ".T.......~#.",
+      ".....S<.T.T.",
+      "..##T....>#.",
+      "#.....#...##"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "La volta · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 1,
+    "exit": 0,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 88,
+        "kind": "cristall"
+      },
+      {
+        "at": 91,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      14
+    ],
+    "portals": [
+      {
+        "a": 129,
+        "b": 124,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 107,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 27,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 68,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 115,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "...........#",
+      ".....^.TT..#",
+      "..S.......##",
+      ".##.<#...TT.",
+      "#..#.T.~...T",
+      "....S.##....",
+      ".#.#TS#..<..",
+      "..S#.....T#.",
+      ".....#....~.",
+      ".#...~...##.",
+      ".TT#.T#>..^.",
+      "T#...#..#T.."
+    ]
+  },
+  {
+    "id": 79,
+    "name": "La cambra · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 10,
+    "exit": 134,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 46,
+        "kind": "cristall"
+      },
+      {
+        "at": 132,
+        "kind": "cristall"
+      },
+      {
+        "at": 30,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      102
+    ],
+    "portals": [
+      {
+        "a": 127,
+        "b": 67,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 58,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 76,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 90,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 77,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      "...TT.#.....",
+      "....^.#.TST.",
+      "##.......^#.",
+      ".~...#...#..",
+      "#.T..T<#.#..",
+      ".S#..>T.....",
+      ".......#.#~.",
+      ".......T.S..",
+      ".....S.....#",
+      "...T..###~..",
+      "...#<...##TT",
+      ".#.........."
+    ]
+  },
+  {
+    "id": 80,
+    "name": "El laberint · Combinacions avançades",
+    "note": "Combina els portals, les claus, els interruptors i els ninots de neu.",
+    "width": 12,
+    "height": 12,
+    "start": 134,
+    "exit": 139,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches"
+    ],
+    "items": [
+      {
+        "at": 22,
+        "kind": "cristall"
+      },
+      {
+        "at": 19,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      74
+    ],
+    "portals": [
+      {
+        "a": 50,
+        "b": 88,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 137,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 55,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 122,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 91,
+        "group": 0
+      }
+    ],
+    "tiles": [
+      ".##.........",
+      "....#.#.T...",
+      "..S.T...S#..",
+      ".....TS...#T",
+      ".#..>.....T.",
+      "....TS#..#..",
+      "#...<#<..#..",
+      ".....~..#..T",
+      "T..T..~.#..#",
+      "..T.#^....##",
+      "...T.>#T~...",
+      ".#.#.......#"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "La travessa · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 133,
+    "exit": 72,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 38,
+        "kind": "cristall"
+      },
+      {
+        "at": 21,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      106
+    ],
+    "portals": [
+      {
+        "a": 30,
+        "b": 29,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 128,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 129,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 41,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 16,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        93,
+        92
+      ]
+    ],
+    "tiles": [
+      "..#.....TTT.",
+      "..T..##.....",
+      "...#........",
+      "....#.>T....",
+      "T.....T...#.",
+      "...#..v...#.",
+      ".~...###.#.#",
+      "..#^<~#...TT",
+      "..#S....~...",
+      ".T..#S......",
+      "T^..#.S...S.",
+      "#..#.......#"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "L’anella · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 23,
+    "exit": 108,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 53,
+        "kind": "cristall"
+      },
+      {
+        "at": 63,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      30
+    ],
+    "portals": [
+      {
+        "a": 116,
+        "b": 101,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 105,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 50,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 121,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 88,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        65,
+        77
+      ]
+    ],
+    "tiles": [
+      ".....##..#..",
+      ".T.....S.#..",
+      "..#.#...T#..",
+      "...T..v..T..",
+      "....^.T..~S#",
+      "..#....T#v..",
+      "......T...T.",
+      "#..#.~S.^.S.",
+      ".~.#..T.....",
+      ".T.T..#>.#.#",
+      "......#.#T..",
+      "#....#.#.#.."
+    ]
+  },
+  {
+    "id": 83,
+    "name": "El revolt · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 120,
+    "exit": 108,
+    "scene": 6,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 107,
+        "kind": "cristall"
+      },
+      {
+        "at": 10,
+        "kind": "cristall"
+      },
+      {
+        "at": 116,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      58
+    ],
+    "portals": [
+      {
+        "a": 54,
+        "b": 82,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 135,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 22,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 124,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 75,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        118,
+        130
+      ]
+    ],
+    "tiles": [
+      "..#.....#...",
+      "..#..##.....",
+      "..T.....##<#",
+      ".T>..#..#...",
+      "...#~S......",
+      "...~.>T#.S..",
+      "##....T....T",
+      "#SvT##..#..#",
+      "Tv.....T....",
+      ".T#TST......",
+      ".....T.~....",
+      ".#.......###"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "La fondalada · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 2,
+    "exit": 140,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 33,
+        "kind": "cristall"
+      },
+      {
+        "at": 13,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      38
+    ],
+    "portals": [
+      {
+        "a": 86,
+        "b": 67,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 4,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 132,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 79,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 65,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        42,
+        30
+      ]
+    ],
+    "tiles": [
+      "......#.#..T",
+      "..#...#T##T.",
+      "T#.S~#..T..#",
+      "....v.......",
+      ".#....#....#",
+      "..TS..#..#..",
+      "...v.S#..~.T",
+      ".<.....#....",
+      "T.#..##...T.",
+      ".#<>~#.TS#..",
+      "..#.....T...",
+      "..T.T##....."
+    ]
+  },
+  {
+    "id": 85,
+    "name": "La drecera · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 3,
+    "exit": 11,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 86,
+        "kind": "cristall"
+      },
+      {
+        "at": 13,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      105
+    ],
+    "portals": [
+      {
+        "a": 87,
+        "b": 14,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 39,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 43,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 31,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 66,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        58,
+        70
+      ]
+    ],
+    "tiles": [
+      "#.....T.#...",
+      "....#...~#.T",
+      "T.T..#.....T",
+      "T##.....S.#.",
+      "..ST.v.S...T",
+      "#.v>....##.#",
+      "..#<.^....##",
+      ".T..........",
+      "...ST.......",
+      ".....#~T..##",
+      "........##~.",
+      "...........#"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "La cruïlla · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 35,
+    "exit": 0,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 16,
+        "kind": "cristall"
+      },
+      {
+        "at": 139,
+        "kind": "cristall"
+      },
+      {
+        "at": 134,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      57
+    ],
+    "portals": [
+      {
+        "a": 89,
+        "b": 14,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 30,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 121,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 49,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 54,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        42,
+        41
+      ]
+    ],
+    "tiles": [
+      "....#.......",
+      ".#.~..#.....",
+      ".T.....###..",
+      ".<.##...#.<.",
+      ".....T....<.",
+      "....<...>T.#",
+      "..#.TT...#T#",
+      "..T.S..#T...",
+      ".S......T##.",
+      "#.#..#...S~.",
+      "...T..T~.S..",
+      "##....#..T.."
+    ]
+  },
+  {
+    "id": 87,
+    "name": "El pas estret · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 134,
+    "exit": 84,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 106,
+        "kind": "cristall"
+      },
+      {
+        "at": 126,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      41
+    ],
+    "portals": [
+      {
+        "a": 112,
+        "b": 29,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 27,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 9,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 82,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 74,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        34,
+        46
+      ]
+    ],
+    "tiles": [
+      ".#..T.T.....",
+      "......#..#..",
+      "..T.T....^..",
+      ".^.#..T.....",
+      ".#.##~#.T..#",
+      ".~S.^.S..#..",
+      "#...#...SS.#",
+      "..#.>#T.~...",
+      ".#T#........",
+      "..##.T....##",
+      "..>..#..T#..",
+      "....#...T..T"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "La volta · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 6,
+    "exit": 139,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 27,
+        "kind": "cristall"
+      },
+      {
+        "at": 141,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      81
+    ],
+    "portals": [
+      {
+        "a": 112,
+        "b": 73,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 18,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 99,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 127,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 66,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        37,
+        38
+      ]
+    ],
+    "tiles": [
+      "T#......T.T.",
+      ".S.T#..T^...",
+      "..#..~#...~.",
+      "...#.#..#.S.",
+      "..#v..S...#.",
+      ".T.......TT.",
+      "...S.#.#<...",
+      "..#....>#~##",
+      "T...#T#.....",
+      ".#.....##.T.",
+      "#T...^....##",
+      "..T...#...#."
+    ]
+  },
+  {
+    "id": 89,
+    "name": "La cambra · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 35,
+    "exit": 141,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 36,
+        "kind": "cristall"
+      },
+      {
+        "at": 82,
+        "kind": "cristall"
+      },
+      {
+        "at": 143,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      58
+    ],
+    "portals": [
+      {
+        "a": 77,
+        "b": 101,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 79,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 117,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 126,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 39,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        90,
+        78
+      ]
+    ],
+    "tiles": [
+      "T##......TT#",
+      "#...##..ST..",
+      "#.#.#..S.v..",
+      ".....#~TS#ST",
+      ".....#...>..",
+      ".~..........",
+      "....#....T.#",
+      ".##T........",
+      ".#..T..^....",
+      "#.>.>##~....",
+      ".....T.#....",
+      "T..........."
+    ]
+  },
+  {
+    "id": 90,
+    "name": "El laberint · Experta del gel",
+    "note": "Recull els cristalls abans de dirigir-te a la sortida.",
+    "width": 12,
+    "height": 12,
+    "start": 143,
+    "exit": 141,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 137,
+        "kind": "cristall"
+      },
+      {
+        "at": 3,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      31
+    ],
+    "portals": [
+      {
+        "a": 44,
+        "b": 128,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 24,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 114,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 63,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 61,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        15,
+        16
+      ]
+    ],
+    "tiles": [
+      ".....T#..#..",
+      ".....S.v..S.",
+      "..T.~.>..T..",
+      ".T##T~...~#.",
+      ".........S..",
+      "......S>#<.T",
+      "..T....>.T..",
+      ".T##........",
+      "..#.##..##..",
+      "...#.#.##.#.",
+      "#....T.T.#..",
+      "..T.#..#...."
+    ]
+  },
+  {
+    "id": 91,
+    "name": "La travessa · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 143,
+    "exit": 1,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 84,
+        "kind": "cristall"
+      },
+      {
+        "at": 103,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      127
+    ],
+    "portals": [
+      {
+        "a": 128,
+        "b": 34,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 111,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 140,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 110,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 68,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        121,
+        109
+      ]
+    ],
+    "tiles": [
+      "#.#...#T....",
+      "..T#..#...#.",
+      "...TSS.^#...",
+      ".#....TT..~T",
+      "..T.....>.S.",
+      ".~..S.......",
+      "....#.#...#.",
+      "..#.TT.....#",
+      "#....~..>...",
+      ".......##T<.",
+      "#...#.....>#",
+      "T....##....."
+    ]
+  },
+  {
+    "id": 92,
+    "name": "L’anella · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 141,
+    "exit": 7,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 88,
+        "kind": "cristall"
+      },
+      {
+        "at": 126,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      56
+    ],
+    "portals": [
+      {
+        "a": 53,
+        "b": 99,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 44,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 66,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 87,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 118,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        75,
+        76
+      ]
+    ],
+    "tiles": [
+      "##.T..T.#...",
+      ".#...T..#...",
+      "#<#.#..~..S.",
+      "..........^.",
+      "T#..#..#.T..",
+      ".#...#....#.",
+      ".....~v.....",
+      "#.......T...",
+      ".#<..#^#....",
+      "T~...S.S....",
+      "#S.T...T.#..",
+      "T.#TT......#"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "El revolt · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 8,
+    "exit": 72,
+    "scene": 7,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 69,
+        "kind": "cristall"
+      },
+      {
+        "at": 94,
+        "kind": "cristall"
+      },
+      {
+        "at": 38,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      116
+    ],
+    "portals": [
+      {
+        "a": 40,
+        "b": 30,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 7,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 95,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 91,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 24,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        112,
+        124
+      ]
+    ],
+    "tiles": [
+      "T#...##...T.",
+      "#..##...#...",
+      ".#...#....#.",
+      ".....^>.~T..",
+      "T~.....#.#T.",
+      ".STTT.T....#",
+      ".S#.v~.....#",
+      "#.#.........",
+      ".<.#....#...",
+      "......vS.T..",
+      "T..S..#.##..",
+      "#.......#.T."
+    ]
+  },
+  {
+    "id": 94,
+    "name": "La fondalada · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 7,
+    "exit": 95,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 35,
+        "kind": "cristall"
+      },
+      {
+        "at": 11,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      75
+    ],
+    "portals": [
+      {
+        "a": 113,
+        "b": 78,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 108,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 82,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 22,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 77,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        30,
+        29
+      ]
+    ],
+    "tiles": [
+      ".........T..",
+      ".#.v..v.....",
+      "TS.#...#T.S.",
+      "...^...T.##.",
+      "#.....##.#T#",
+      "..##.T..#.T.",
+      "..#....^TT..",
+      ".##.~..^T.~.",
+      "..#T.T.##S.#",
+      ".#.S...#.#..",
+      ".#T..~......",
+      "........#..."
+    ]
+  },
+  {
+    "id": 95,
+    "name": "La drecera · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 35,
+    "exit": 36,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 95,
+        "kind": "cristall"
+      },
+      {
+        "at": 124,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      79
+    ],
+    "portals": [
+      {
+        "a": 27,
+        "b": 121,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 23,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 3,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 85,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 86,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        74,
+        75
+      ]
+    ],
+    "tiles": [
+      ".#..........",
+      ".T>#<..S~.#.",
+      ".....T...T..",
+      "..S...#....#",
+      ".T.S.#.#T..#",
+      "..T....#..#.",
+      "....Tv...#..",
+      "#..~.T.#....",
+      ".#.#....^T.T",
+      "..<.#...#T..",
+      "...~.S#....#",
+      "....#....#.."
+    ]
+  },
+  {
+    "id": 96,
+    "name": "La cruïlla · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 10,
+    "exit": 4,
+    "scene": 8,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 118,
+        "kind": "cristall"
+      },
+      {
+        "at": 40,
+        "kind": "cristall"
+      },
+      {
+        "at": 100,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      129
+    ],
+    "portals": [
+      {
+        "a": 98,
+        "b": 90,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 72,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 41,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 58,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 121,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        124,
+        123
+      ]
+    ],
+    "tiles": [
+      "..T..#.T#...",
+      "..#......#>.",
+      ".....#....S.",
+      ".#....#.^S.T",
+      ".#..##.>T..#",
+      "T..S~..#..>#",
+      ".#^...~..TT.",
+      "............",
+      "TT.T...#..#.",
+      "T....#~.#...",
+      "......#S#...",
+      "...T......##"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "El pas estret · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 131,
+    "exit": 9,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 136,
+        "kind": "cristall"
+      },
+      {
+        "at": 67,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      37
+    ],
+    "portals": [
+      {
+        "a": 54,
+        "b": 127,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 6,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 11,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 130,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 91,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        112,
+        100
+      ]
+    ],
+    "tiles": [
+      ".#......T.#.",
+      "#..#...T.>#.",
+      "....S.#..#v.",
+      "T..T..#.<.S.",
+      ".TS.....TT#.",
+      "...^~.#.#T..",
+      "#..T#T.~#.T.",
+      "..#>.....#..",
+      "..#...~T....",
+      "......#S....",
+      ".#....#.#...",
+      "...#..#...#."
+    ]
+  },
+  {
+    "id": 98,
+    "name": "La volta · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 138,
+    "exit": 108,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 65,
+        "kind": "cristall"
+      },
+      {
+        "at": 113,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      125
+    ],
+    "portals": [
+      {
+        "a": 81,
+        "b": 82,
+        "color": 1
+      }
+    ],
+    "keys": [
+      {
+        "at": 131,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 21,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 94,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 101,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        16,
+        17
+      ]
+    ],
+    "tiles": [
+      "#....###..T.",
+      "........S..T",
+      "#.......#~..",
+      "..#..#TT>.#.",
+      ".###.#.<..##",
+      ".T>.#.T.#...",
+      "...~...T....",
+      "#T....S.T~.#",
+      ".T#........#",
+      ".>.<..TS..#.",
+      "T......#TS..",
+      "........#.#."
+    ]
+  },
+  {
+    "id": 99,
+    "name": "La cambra · Gran repte polar",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 134,
+    "exit": 131,
+    "scene": 4,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 51,
+        "kind": "cristall"
+      },
+      {
+        "at": 95,
+        "kind": "cristall"
+      },
+      {
+        "at": 140,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      67
+    ],
+    "portals": [
+      {
+        "a": 88,
+        "b": 102,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 125,
+        "color": 0
+      }
+    ],
+    "doors": [
+      {
+        "at": 13,
+        "color": 0
+      }
+    ],
+    "switches": [
+      {
+        "at": 92,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 106,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        26,
+        14
+      ]
+    ],
+    "tiles": [
+      "...........#",
+      "....v.~T...#",
+      ".#.T..T..#..",
+      "....T~#.vT..",
+      "#....TS.#...",
+      "#.>#T.....#.",
+      "....S.....T.",
+      "...#.S.#....",
+      "#.~#...#....",
+      "..#S<...^..T",
+      "...##...#T..",
+      "....##....T."
+    ]
+  },
+  {
+    "id": 100,
+    "name": "La llegenda del gel",
+    "note": "Tots els elements del gel es troben al mateix laberint.",
+    "width": 12,
+    "height": 12,
+    "start": 135,
+    "exit": 11,
+    "scene": 9,
+    "mechanics": [
+      "ice",
+      "snow",
+      "arrows",
+      "fragile",
+      "snowmen",
+      "portals",
+      "keys",
+      "switches",
+      "movers"
+    ],
+    "items": [
+      {
+        "at": 72,
+        "kind": "cristall"
+      },
+      {
+        "at": 41,
+        "kind": "cristall"
+      },
+      {
+        "at": 90,
+        "kind": "cristall"
+      },
+      {
+        "at": 55,
+        "kind": "cristall"
+      }
+    ],
+    "snowmen": [
+      14
+    ],
+    "portals": [
+      {
+        "a": 100,
+        "b": 125,
+        "color": 1
+      },
+      {
+        "a": 70,
+        "b": 111,
+        "color": 0
+      }
+    ],
+    "keys": [
+      {
+        "at": 52,
+        "color": 0
+      },
+      {
+        "at": 40,
+        "color": 1
+      }
+    ],
+    "doors": [
+      {
+        "at": 104,
+        "color": 0
+      },
+      {
+        "at": 114,
+        "color": 1
+      }
+    ],
+    "switches": [
+      {
+        "at": 30,
+        "group": 0
+      }
+    ],
+    "gates": [
+      {
+        "at": 123,
+        "group": 0
+      }
+    ],
+    "movers": [
+      [
+        99,
+        87
+      ]
+    ],
+    "tiles": [
+      "....#...#...",
+      "...>#....T..",
+      ".#...S..T^..",
+      ".#.T....vT>.",
+      ".....T#.~...",
+      ".#.^T...#..#",
+      "...#.T#.~~#.",
+      "..T.T....##T",
+      "##.....S...T",
+      "#...#T..S...",
+      "#.....#.S...",
+      "#.........#."
+    ]
   }
 ]

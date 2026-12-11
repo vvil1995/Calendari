@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#122e43">
   <title>Patri sota zero · Dia 13</title>
-  <link rel="stylesheet" href="dia13/estils.css?v=2">
-  <script type="module" src="dia13/joc.js?v=2"></script>
+  <link rel="stylesheet" href="dia13/estils.css?v=3">
+  <script type="module" src="dia13/joc.js?v=3"></script>
 </head>
 <body>
   <main>
@@ -19,13 +19,15 @@
         <p>Llisca amb el dit o amb les fletxes. Recull les peces i arriba a la sortida de cada laberint.</p>
         <p id="locked" role="status">El dia 13 s’obre el 13 de desembre.</p>
         <div id="menu" hidden>
-          <label for="levels">Tria un nivell</label>
-          <select id="levels"></select>
-          <p id="progress"></p>
           <button id="start" aria-label="Jugar"><img src="jugar13.webp" alt=""></button>
-          <button id="saved" hidden>Veure el premi</button>
         </div>
       </div>
+    </section>
+    <section id="selector" class="panel body" hidden>
+      <h1>Tria un nivell</h1>
+      <p id="progress"></p>
+      <div class="level-actions"><button id="continue">Continuar</button><button id="saved" hidden>Veure el premi i el codi</button></div>
+      <div id="levels"></div>
     </section>
     <section id="game" hidden>
       <div class="gamebar"><button id="return">← Nivells</button><span id="level"></span><button id="reset">Reinicia</button></div>
@@ -43,7 +45,16 @@
         <p>Ara ja no tens excusa per dir que fa massa fred!</p>
         <p><strong>Demana-li el teu regal al Víctor.</strong></p>
         <p class="reward-code">Codi del cadenat <strong>1410</strong></p>
-        <button id="replay">Torna als nivells</button>
+        <div class="level-actions"><button id="reward-continue">Continuar jugant</button><a id="reward-back" class="level-link" href="index.html">Tornar al calendari</a></div>
+      </div>
+    </section>
+    <section id="milestone" class="panel ending" hidden>
+      <img id="milestone-art" class="cover" alt="">
+      <div id="milestone-snow" aria-hidden="true"></div>
+      <div class="body">
+        <h1 id="milestone-title"></h1>
+        <p id="milestone-text"></p>
+        <div class="level-actions"><button id="milestone-continue">Continuar jugant</button><button id="replay">Torna als nivells</button></div>
       </div>
     </section>
   </main>

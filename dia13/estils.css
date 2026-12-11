@@ -35,3 +35,28 @@ h1{font:700 clamp(1.7rem,7vw,2.4rem) Georgia,serif;color:var(--gold);margin:7px 
 @media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;transition:none!important}}
 
 .reward-code{color:var(--gold);font-weight:750}.reward-code strong{display:block;font:700 2rem Georgia,serif;letter-spacing:.13em}
+.level-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto}
+.level-link{border:1px solid #90b8cf;border-radius:10px;padding:9px;color:inherit;background:#234b63;text-decoration:none}
+#levels details{text-align:left;margin:8px 0;border:1px solid #668fa8;border-radius:8px;background:#102e43}
+#levels summary{padding:9px;cursor:pointer;font-weight:700}
+#levels summary small{display:block;color:#b9dce9;font-weight:400;padding-left:1.04em}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px}
+.level-grid button{padding:4px;min-height:44px}
+.level-grid .done{border:2px solid #87d2a4;background:#245542}
+.level-grid .current{outline:2px solid #ffdc80;outline-offset:-3px}
+.level-grid button:disabled{opacity:.54;cursor:default}
+.cell .feature{position:absolute;inset:10%;width:80%;height:80%}
+.cell.track{box-shadow:inset 0 0 0 2px #55a5cf}
+.board .teleport,.patri.teleport{transition:none}
+#board.polar .cell{background-image:url('gel-polar.webp')}
+#board.polar .cell.neu{background-image:url('neu-polar.webp')}
+#board.polar .cell.arbre{background-image:url('arbre.webp?v=2'),url('gel-polar.webp')}
+#board.polar .cell.roca{background-image:url('roca.webp?v=2'),url('gel-polar.webp')}
+#board.polar .cell.entrada{background-image:url('entrada.webp')}
+#board.polar .cell.sortida{background-image:url('sortida.webp')}
+#board.polar .cell.fragil{background-image:url('fragil.webp')}
+#board.polar .cell.cracked{background-image:url('esquerdat.webp')}
+#board.polar .cell.broken{background-image:url('trencat.webp')}
+#milestone-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#milestone-snow i{position:absolute;top:-10px;width:7px;height:7px;background:#ffdc91;animation:snow 3.2s ease-in infinite}
+#milestone-snow i:nth-child(2n){border-radius:50%;background:#fff}
