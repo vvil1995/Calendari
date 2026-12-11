@@ -159,7 +159,8 @@ function prize(id, preview) {
     ${image('premi-' + id, 'La Patri amb la peça escollida', 'prize-art')}
     <div class="body"><h1>${p.name}</h1>
     <p>${preview ? 'Previsualització de prova.' : 'És el teu regal! Demana-l’hi al Víctor.'}</p>
-    ${preview ? button('leave-preview', 'Tanca la previsualització') : '<p class="notice">Dia 12 completat.</p>'}
+    ${preview ? button('leave-preview', 'Tanca la previsualització')
+      : '<p class="notice">Dia 12 completat.</p>' + (test ? '' : button('reset-prize', 'Reiniciar partida'))}
     </div></section>`;
 }
 
@@ -357,6 +358,8 @@ view.addEventListener('click', event => {
       ' monedes. Només pots escollir un regal. Si confirmes, s’acabarà la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
   } else if (action === 'fund') {
     showFund('Donar diners');
+  } else if (action === 'reset-prize' && !test && state.prize && !previewPrize) {
+    showReset();
   } else if (action === 'repeat' || action === 'close') {
     play({type:'close',repeat:action === 'repeat'});
   } else if (['box','hit','stand'].includes(action)) {
@@ -447,12 +450,17 @@ $('fund-code-form').addEventListener('submit', async event => {
   }
 });
 $('fund').addEventListener('close', () => $('fund-code').value = '');
+function showReset() {
+  $('reset-real-form').reset();
+  $('reset-error').textContent = '';
+  $('reset-real').showModal();
+}
 $('reset-cancel').addEventListener('click', () => $('reset-real').close());
 $('reset-real').addEventListener('close', () => $('reset-code').value = '');
 $('reset-real-form').addEventListener('submit', async event => {
   event.preventDefault();
   const dialog = $('reset-real');
-  if (test || query.get('reinicia') !== '1' || !dialog.open || checkingCode) return;
+  if (test || (!state?.prize && query.get('reinicia') !== '1') || !dialog.open || checkingCode) return;
   checkingCode = true;
   const input = $('reset-code');
   const error = $('reset-error');
@@ -479,7 +487,14 @@ $('reset-real-form').addEventListener('submit', async event => {
       url.searchParams.delete('reinicia');
       window.history.replaceState(null, '', url);
       dialog.close();
-      $('start').focus();
+      if ($('casino').hidden) {
+        $('start').focus();
+      } else {
+        screen = 'hub';
+        repeatBet = null;
+        render();
+        focusTitle();
+      }
     });
   } catch {
     error.textContent = 'No s’ha pogut comprovar la contrasenya. Torna-ho a provar.';
@@ -524,7 +539,7 @@ function initialize() {
     // The start button remains available to retry storage access.
   }
   $('start').hidden = false;
-  if (!test && query.get('reinicia') === '1') $('reset-real').showModal();
+  if (!test && query.get('reinicia') === '1') showReset();
   if (test) {
     $('test-tools').hidden = false;
     $('test-prize').append(...products.map(p => new Option(p.name, p.id)));
