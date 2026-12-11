@@ -24,6 +24,7 @@ const descriptions = {
 let state;
 let screen = 'hub';
 let game = 'slots';
+let repeatBet;
 let previewPrize = null;
 let confirmAction;
 let fundAmount;
@@ -86,6 +87,7 @@ async function transaction(run) {
 
 function play(action) {
   return transaction(latest => {
+    const previousRound = latest.pending;
     const result = apply(latest, action);
     if (!result) {
       state = latest;
@@ -94,7 +96,11 @@ function play(action) {
       return;
     }
     persist(latest);
-    if (action.type === 'close') screen = 'hub';
+    if (action.type === 'close') {
+      repeatBet = action.repeat && !exhausted(latest) ? previousRound : null;
+      screen = repeatBet ? 'game' : 'hub';
+      if (repeatBet) game = repeatBet.game;
+    }
     if (action.type === 'bet') sound('bet');
     else if (latest.prize) sound('jackpot');
     else if (latest.pending?.phase === 'result' && !animating(latest.pending)) {
@@ -217,14 +223,15 @@ function boxes(p) {
 }
 
 function betForm(kind) {
-  const limit = maxBet(state.balance, kind, 'color');
+  const previous = repeatBet?.game === kind ? repeatBet : null;
+  const limit = maxBet(state.balance, kind, previous?.choice?.kind ?? 'color');
   return `<form id="bet-form">
     ${kind === 'roulette' ? `<div class="inputs">
       <label>Modalitat<select name="kind" id="roulette-kind">
         <option value="color">Color · ×2</option><option value="group">Quatre números · ×3</option><option value="number">Número exacte · ×12</option>
       </select></label><label>Tria<select name="choice" id="roulette-choice"></select></label></div>` : ''}
     <div class="inputs wager">
-      <label>Aposta <input name="bet" type="number" step="1" min="1" max="${limit}" inputmode="numeric" required value="${Math.min(25,limit)}"></label>
+      <label>Aposta <input name="bet" type="number" step="1" min="1" max="${limit}" inputmode="numeric" required value="${Math.min(previous?.bet ?? 25, limit)}"></label>
       ${button('max', 'Aposta màxima')}
     </div>
     <p id="wager-cap" class="muted">Màxim en aquesta aposta: ${coins(limit)} monedes.</p>
@@ -250,7 +257,8 @@ function renderGame(p, moving = false) {
       <h2>${jackpot ? 'Tres Jans! Premi especial' : resultTitle(p)}</h2>
       ${kind === 'roulette' ? '<p>Ha sortit el ' + p.number + ' · ' + colorOf(p.number) + '</p>' : ''}
       <p>${factorText(p.factor)} · ${coins(p.payout)} monedes de retorn</p>
-      ${button('close','Continua','primary')}
+      ${exhausted(state) ? button('close', 'Continua', 'primary')
+        : '<div class="actions">' + button('close', 'Torna al menú') + button('repeat', 'Torna a jugar', 'primary') + '</div>'}
     </div>` : ''}
   </div></section>`;
 }
@@ -290,7 +298,13 @@ function render() {
   else if (screen === 'shop') view.innerHTML = shop();
   else if (screen === 'game' && !exhausted(state)) view.innerHTML = renderGame();
   else view.innerHTML = hub();
-  options($('roulette-kind')?.value);
+  const roulette = $('roulette-kind');
+  const previousChoice = repeatBet?.choice;
+  if (roulette) {
+    if (previousChoice) roulette.value = previousChoice.kind;
+    options(roulette.value);
+    if (previousChoice) $('roulette-choice').value = previousChoice.value;
+  }
   updateBetLimit();
   if (moving) timer = setTimeout(() => {
     if (!previewPrize) sound(p.factor === 10 ? 'jackpot' : p.payout > p.bet ? 'win' : p.payout < p.bet ? 'loss' : 'click');
@@ -331,7 +345,9 @@ view.addEventListener('click', event => {
       ' monedes. Només pots escollir un regal. Si confirmes, s’acabarà la partida i perdràs les rondes restants.', {type:'purchase',id:detail});
   } else if (action === 'fund') {
     showFund('Donar diners');
-  } else if (['box','hit','stand','close'].includes(action)) {
+  } else if (action === 'repeat' || action === 'close') {
+    play({type:'close',repeat:action === 'repeat'});
+  } else if (['box','hit','stand'].includes(action)) {
     play({type:action,index:Number(detail)});
   } else if (action === 'max') {
     const input = $('bet-form').elements.bet;
@@ -342,7 +358,10 @@ view.addEventListener('click', event => {
       $('test-prize').value = '';
     } else {
       screen = action;
-      if (action === 'game') game = detail;
+      if (action === 'game') {
+        game = detail;
+        repeatBet = null;
+      }
     }
     render();
     const title = view.querySelector('h1');
