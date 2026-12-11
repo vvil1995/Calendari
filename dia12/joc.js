@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=5';
+  rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=6';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
