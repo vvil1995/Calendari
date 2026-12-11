@@ -4,7 +4,7 @@ import { apply, initialState, products, names, slots, exhausted, needsHelp, hand
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const test = query.get('test') === '1';
-const allow = test || Date.now() >= Date.parse('2026-12-12T00:00:00+01:00');
+const allow = test || Date.now() >= Date.parse('2026-12-11T00:00:00+01:00');
 const suffix = test ? '-test' : '';
 const key = 'dia12-partida' + suffix;
 const opened = 'opened-12' + suffix;
