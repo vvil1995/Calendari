@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142e25">
+  <title>Royal Casino Nadalenc · Dia 12</title>
+  <link rel="stylesheet" href="dia12/estils.css">
+  <script type="module" src="dia12/joc.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a id="back" href="index.html">← Calendari</a>
+      <span>24 dies junts · Dia 12</span>
+      <button id="sound" type="button" aria-pressed="true" aria-label="So del joc" hidden>♪</button>
+    </header>
+    <section id="intro" class="panel">
+      <h1 class="sr">Royal Casino Nadalenc</h1>
+      <img class="masthead" src="portada12.webp" alt="Royal Casino Nadalenc. El Jan de crupier amb el Hulk de segurata.">
+      <div class="intro-body">
+        <p>El Jan reparteix les cartes, el Hulk vigila i el Víctor t’espera a la botiga.</p>
+        <p>Tens <strong>500 monedes fictícies</strong> i <strong>10 rondes</strong>. Pots plantar-te i comprar un únic regal quan vulguis.</p>
+        <p class="muted">Totes les monedes són de joc. No hi ha diners reals.</p>
+        <p id="locked" hidden>El casino obre el 12 de desembre a les 00.00 h.</p>
+        <button id="start" type="button" hidden><img src="jugar12.webp" alt="Jugar"></button>
+      </div>
+    </section>
+    <section id="casino" hidden>
+      <div class="hud" aria-label="Saldo i rondes">
+        <span><b id="balance"></b> monedes</span>
+        <span><b id="turns"></b> rondes</span>
+      </div>
+      <div id="view"></div>
+      <p id="error" role="alert"></p>
+    </section>
+    <aside id="test-tools" class="panel" hidden>
+      <label for="test-prize">Mostra un premi en mode de proves</label>
+      <select id="test-prize"><option value="">Tria un premi…</option></select>
+      <button id="test-reset" class="secondary" type="button">Reinicia la prova</button>
+    </aside>
+    <dialog id="confirm">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-no" class="secondary" type="button">Torna enrere</button>
+        <button id="confirm-yes" class="primary" type="button">Confirma</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
