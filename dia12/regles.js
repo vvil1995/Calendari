@@ -4,7 +4,7 @@ export const products = [
   { id: 'xandall', name: 'Part de dalt del xandall', price: 800 },
   { id: 'jersei', name: 'Jersei', price: 1000 },
   { id: 'tallavent', name: 'Tallavent', price: 1300 },
-  { id: 'anorac', name: 'Anorac', price: 1600 },
+  { id: 'anorac', name: 'Anorac', price: 1700 },
 ];
 export const names = { slots: 'Escurabutxaques', roulette: 'Ruleta', blackjack: 'Blackjack', raffle: 'Tómbola misteriosa' };
 export const slots = ['regal', 'campana', 'arbre', 'bola', 'hulk', 'jan'];
@@ -13,11 +13,31 @@ export const rafflePrizes = [0, .5, .75, 1, 1.5, 2];
 export const rouletteNumbers = [0, 5, 10, 3, 8, 1, 12, 7, 2, 9, 4, 11, 6];
 export const suitSymbols = ['♠', '♥', '♣', '♦'];
 export const colorOf = n => !n ? 'verd' : n % 2 ? 'vermell' : 'negre';
+export const roundLimit = 50;
+export const stakeLimit = 175;
+export const returnLimit = 800;
+const topFactors = { slots: 10, blackjack: 2.5, raffle: 2 };
+const rouletteTop = { color: 2, group: 3, number: 12 };
+
+export function maxBet(balance, game, kind) {
+  const factor = game === 'roulette' ? rouletteTop[kind] : topFactors[game];
+  return Math.min(balance, stakeLimit, Math.floor(returnLimit / factor));
+}
+
+// Older saves were created with ten rounds. Keep the rounds already used.
+export function extendRounds(state) {
+  if (state.roundLimit === undefined) {
+    if (!state.prize) state.turns += roundLimit - 10;
+    state.roundLimit = roundLimit;
+  }
+  return state;
+}
+
 export const exhausted = state => state.balance === 0 || state.turns === 0;
 export const needsHelp = state => exhausted(state) && state.balance < products[0].price;
 
 export function initialState() {
-  return { balance: 500, turns: 10, second: false, pending: null, history: [], prize: null };
+  return { balance: 500, turns: roundLimit, roundLimit, second: false, pending: null, history: [], prize: null };
 }
 
 function shuffle(items, random) {
@@ -98,8 +118,9 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
   const p = state.pending;
   if (action.type === 'bet') {
     const { game, bet, choice } = action;
-    if (p || exhausted(state) || !Object.hasOwn(names, game) || !Number.isSafeInteger(bet) || bet < 1 || bet > state.balance) return false;
+    if (p || exhausted(state) || !Object.hasOwn(names, game) || !Number.isSafeInteger(bet) || bet < 1) return false;
     if (game === 'roulette' && !rouletteChoice(choice)) return false;
+    if (bet > maxBet(state.balance, game, choice?.kind)) return false;
     state.balance -= bet;
     state.turns--;
     state.pending = { game, bet, phase: 'choice' };
@@ -151,7 +172,7 @@ export function apply(state, action, random = Math.random, now = Date.now()) {
   if (action.type === 'chance' && needsHelp(state) && !state.second) {
     state.second = true;
     state.balance = 200;
-    state.turns = 10;
+    state.turns = roundLimit;
     return true;
   }
   if (action.type === 'purchase') {

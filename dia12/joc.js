@@ -1,5 +1,5 @@
 import { apply, initialState, products, names, slots, exhausted, needsHelp, hand, suitSymbols,
-  rouletteNumbers, colorOf } from './regles.js';
+  rouletteNumbers, colorOf, roundLimit, maxBet, stakeLimit, returnLimit, extendRounds } from './regles.js?v=2';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -32,7 +32,7 @@ let muted = false;
 
 function readState() {
   const saved = localStorage.getItem(key);
-  return saved === null ? null : JSON.parse(saved);
+  return saved === null ? null : extendRounds(JSON.parse(saved));
 }
 
 function persist(next) {
@@ -155,7 +155,7 @@ function help() {
   if (state.second) return '';
   return `<section class="panel help"><div class="scene">${image('casino', '')}<h1>Una segona oportunitat</h1></div>
     <div class="body">
-    <p>El Jan et proposa quedar-te la samarreta de màniga llarga o tornar-ho a provar amb 200 monedes i 10 rondes noves.</p>
+    <p>El Jan et proposa quedar-te la samarreta de màniga llarga o tornar-ho a provar amb 200 monedes i ${roundLimit} rondes noves.</p>
     <div class="actions">${button('gift', 'Em quedo la samarreta')}${button('chance', 'Torna-ho a provar', 'primary')}</div>
     </div></section>`;
 }
@@ -214,15 +214,17 @@ function boxes(p) {
 }
 
 function betForm(kind) {
+  const limit = maxBet(state.balance, kind, 'color');
   return `<form id="bet-form">
     ${kind === 'roulette' ? `<div class="inputs">
       <label>Modalitat<select name="kind" id="roulette-kind">
         <option value="color">Color · ×2</option><option value="group">Quatre números · ×3</option><option value="number">Número exacte · ×12</option>
       </select></label><label>Tria<select name="choice" id="roulette-choice"></select></label></div>` : ''}
     <div class="inputs wager">
-      <label>Aposta <input name="bet" type="number" step="1" min="1" max="${state.balance}" inputmode="numeric" required value="${Math.min(25,state.balance)}"></label>
-      ${button('all', 'Tot el saldo')}
+      <label>Aposta <input name="bet" type="number" step="1" min="1" max="${limit}" inputmode="numeric" required value="${Math.min(25,limit)}"></label>
+      ${button('max', 'Aposta màxima')}
     </div>
+    <p id="wager-cap" class="muted">Màxim en aquesta aposta: ${coins(limit)} monedes.</p>
     <div class="actions">${back()}<button type="submit" class="primary">Aposta</button></div>
     </form>`;
 }
@@ -259,6 +261,15 @@ function options(kind) {
   select.replaceChildren(...choices.map(([value, name]) => new Option(name, value)));
 }
 
+function updateBetLimit() {
+  const input = $('bet-form')?.elements.bet;
+  if (!input) return;
+  const limit = maxBet(state.balance, game, $('roulette-kind')?.value);
+  input.max = limit;
+  if (input.valueAsNumber > limit) input.value = limit;
+  $('wager-cap').textContent = 'Màxim en aquesta aposta: ' + coins(limit) + ' monedes.';
+}
+
 function render() {
   clearTimeout(timer);
   $('intro').hidden = true;
@@ -276,6 +287,7 @@ function render() {
   else if (screen === 'game' && !exhausted(state)) view.innerHTML = renderGame();
   else view.innerHTML = hub();
   options($('roulette-kind')?.value);
+  updateBetLimit();
   if (moving) timer = setTimeout(() => {
     if (!previewPrize) sound(p.factor === 10 ? 'jackpot' : p.payout > p.bet ? 'win' : p.payout < p.bet ? 'loss' : 'click');
     render();
@@ -303,8 +315,9 @@ view.addEventListener('click', event => {
     confirmation('Et quedes la samarreta?', 'És gratuïta i en acceptar-la acabarà la partida.', {type:'consolation'});
   } else if (['box','hit','stand','close','chance'].includes(action)) {
     play({type:action,index:Number(detail)});
-  } else if (action === 'all') {
-    $('bet-form').elements.bet.value = state.balance;
+  } else if (action === 'max') {
+    const input = $('bet-form').elements.bet;
+    input.value = input.max;
   } else {
     if (action === 'leave-preview') {
       previewPrize = null;
@@ -329,7 +342,9 @@ view.addEventListener('submit', event => {
   play({type:'bet',game,bet:Number(data.get('bet')),choice:{kind:data.get('kind'),value:data.get('choice')}});
 });
 view.addEventListener('change', event => {
-  if (event.target.id === 'roulette-kind') options(event.target.value);
+  if (event.target.id !== 'roulette-kind') return;
+  options(event.target.value);
+  updateBetLimit();
 });
 $('confirm-no').addEventListener('click', () => $('confirm').close());
 $('confirm-yes').addEventListener('click', () => {
@@ -365,6 +380,10 @@ window.addEventListener('storage', event => {
 });
 
 function initialize() {
+  $('round-limit').textContent = roundLimit;
+  $('intro-limits').textContent = 'Aposta fins a ' + stakeLimit +
+    ' monedes per ronda. Les opcions amb multiplicadors alts tenen un límit més baix, perquè cap tirada retorni més de ' +
+    returnLimit + ' monedes.';
   if (test) $('back').href = 'index.html?test=1';
   if (!allow) {
     $('locked').hidden = false;

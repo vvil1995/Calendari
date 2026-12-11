@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#142e25">
   <title>Royal Casino Nadalenc · Dia 12</title>
   <link rel="stylesheet" href="dia12/estils.css">
-  <script type="module" src="dia12/joc.js"></script>
+  <script type="module" src="dia12/joc.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -20,7 +20,8 @@
       <img class="masthead" src="portada12-familia.webp" alt="Royal Casino Nadalenc amb la Patri, el Víctor, el Jan i el Hulk.">
       <div class="intro-body">
         <p>El Jan reparteix les cartes, el Hulk vigila i el Víctor t’espera a la botiga.</p>
-        <p>Tens <strong>500 monedes fictícies</strong> i <strong>10 rondes</strong>. Pots plantar-te i comprar un únic regal quan vulguis.</p>
+        <p>Tens <strong>500 monedes fictícies</strong> i <strong><span id="round-limit">50</span> rondes</strong>. Pots plantar-te i comprar un únic regal quan vulguis.</p>
+        <p id="intro-limits" class="muted"></p>
         <p class="muted">Totes les monedes són de joc. No hi ha diners reals.</p>
         <p id="locked" hidden>El casino obre el 12 de desembre a les 00.00 h.</p>
         <button id="start" type="button" hidden><img src="jugar12.webp" alt="Jugar"></button>
