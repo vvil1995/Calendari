@@ -13,7 +13,7 @@ export const rafflePrizes = [0, .5, .75, 1, 1.5, 2];
 export const rouletteNumbers = [0, 5, 10, 3, 8, 1, 12, 7, 2, 9, 4, 11, 6];
 export const suitSymbols = ['♠', '♥', '♣', '♦'];
 export const colorOf = n => !n ? 'verd' : n % 2 ? 'vermell' : 'negre';
-export const roundLimit = 50;
+export const roundLimit = 100;
 export const stakeLimit = 175;
 export const returnLimit = 800;
 export const fundLimit = balance => Number.MAX_SAFE_INTEGER - roundLimit * returnLimit - balance;
@@ -27,8 +27,8 @@ export function maxBet(balance, game, kind) {
 
 // Older saves were created with ten rounds. Keep the rounds already used.
 export function extendRounds(state) {
-  if (state.roundLimit === undefined) {
-    if (!state.prize) state.turns += roundLimit - 10;
+  if ((state.roundLimit ?? 10) < roundLimit) {
+    if (!state.prize) state.turns += roundLimit - (state.roundLimit ?? 10);
     state.roundLimit = roundLimit;
   }
   return state;
