@@ -279,7 +279,7 @@ $('sound').onclick=()=>{
 };
 async function init(){
   if(test)$('back').href=$('reward-back').href='index.html?test=1';
-  if(!test&&Date.now()<Date.parse('2026-12-13T00:00:00+01:00'))return;
+  if(!test&&Date.now()<Date.parse('2026-12-12T00:00:00+01:00'))return;
   try{
     const response=await fetch('dia13/nivells.json?v=3');
     if(!response.ok)throw Error('nivells');
