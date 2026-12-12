@@ -60,3 +60,15 @@ h1{font:700 clamp(1.7rem,7vw,2.4rem) Georgia,serif;color:var(--gold);margin:7px 
 #milestone-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #milestone-snow i{position:absolute;top:-10px;width:7px;height:7px;background:#ffdc91;animation:snow 3.2s ease-in infinite}
 #milestone-snow i:nth-child(2n){border-radius:50%;background:#fff}
+
+#legend{width:min(calc(100% - 24px),32rem);max-height:min(80svh,38rem);padding:0;border:1px solid #9dbace;border-radius:16px;background:#1a3b50;color:var(--ice);box-shadow:0 7px 25px #0b1823;overscroll-behavior:contain}
+#legend::backdrop{background:#071521b8}
+.legend-heading{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid #668fa8;background:#102e43}
+.legend-heading h2{margin:0;color:var(--gold);font:700 clamp(1.1rem,5vw,1.5rem) Georgia,serif}
+.legend-body{padding:0 14px 14px}
+.legend-body h3{margin:12px 0 6px;color:var(--gold);font-size:.95rem}
+.legend-body dl{margin:0}
+.legend-body dl div{padding:8px 0;border-bottom:1px solid #668fa866}
+.legend-body dt{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:700}
+.legend-body img{width:26px;height:26px;object-fit:contain}
+.legend-body dd{margin:4px 0 0;font-size:.88rem;color:#d2e8f4}

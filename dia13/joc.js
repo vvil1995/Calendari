@@ -39,6 +39,7 @@ function beep(kind) {
   } catch { /* Sound is optional. */ }
 }
 function screen(id) {
+  if(id!=='game'&&$('legend').open)$('legend').close();
   for(const name of ['intro','selector','game','ending','milestone'])$(name).hidden=name!==id;
   document.body.classList.toggle('playing',id==='game');
   window.scrollTo(0,0);
@@ -199,7 +200,7 @@ function milestone(){
 }
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function move(dir) {
-  if(busy||won||$('game').hidden)return;
+  if(busy||won||$('game').hidden||$('legend').open)return;
   const result=slide(level,state,dir);
   if(!result.path.length)return;
   const token=sequence;
@@ -255,9 +256,10 @@ $('board').addEventListener('pointerup',e=>{
   move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
 });
 document.addEventListener('keydown',e=>{
-  if(e.repeat||$('game').hidden||!(e.key in directions))return;
+  if(e.repeat||$('game').hidden||$('legend').open||!(e.key in directions))return;
   e.preventDefault();move(directions[e.key]);
 });
+$('legend-button').onclick=()=>$('legend').showModal();
 $('start').onclick=menu;
 $('continue').onclick=()=>start(nextIndex);
 $('reward-continue').onclick=()=>start(10);

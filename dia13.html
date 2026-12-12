@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#122e43">
   <title>Patri sota zero · Dia 13</title>
-  <link rel="stylesheet" href="dia13/estils.css?v=3">
-  <script type="module" src="dia13/joc.js?v=3"></script>
+  <link rel="stylesheet" href="dia13/estils.css?v=4">
+  <script type="module" src="dia13/joc.js?v=4"></script>
 </head>
 <body>
   <main>
@@ -30,7 +30,7 @@
       <div id="levels"></div>
     </section>
     <section id="game" hidden>
-      <div class="gamebar"><button id="return">← Nivells</button><span id="level"></span><button id="reset">Reinicia</button></div>
+      <div class="gamebar"><button id="return">← Nivells</button><span id="level"></span><button id="legend-button" aria-haspopup="dialog" aria-controls="legend">Llegenda</button><button id="reset">Reinicia</button></div>
       <div id="inventory" aria-label="Complements aconseguits"></div>
       <div id="board" aria-label="Tauler de gel de 12 per 12"></div>
       <div id="notice" role="status"></div>
@@ -58,5 +58,33 @@
       </div>
     </section>
   </main>
+  <dialog id="legend" aria-labelledby="legend-title">
+    <div class="legend-heading">
+      <h2 id="legend-title">Llegenda del tauler</h2>
+      <form method="dialog"><button autofocus>Tanca</button></form>
+    </div>
+    <div class="legend-body">
+      <h3>Caselles i objectius</h3>
+      <dl>
+        <div><dt><img src="dia13/entrada.webp" alt=""> Entrada</dt><dd>És on comença la Patri.</dd></div>
+        <div><dt><img src="dia13/sortida.webp" alt=""> Sortida</dt><dd>Arriba-hi amb tots els objectes del nivell per superar-lo.</dd></div>
+        <div><dt><img src="dia13/gel.webp" alt=""> Gel</dt><dd>La Patri hi rellisca fins a un obstacle, el límit o una casella que l’aturi.</dd></div>
+        <div><dt><img src="dia13/roca.webp?v=2" alt=""><img src="dia13/arbre.webp?v=2" alt=""> Roques i arbres</dt><dd>Bloquegen el pas.</dd></div>
+        <div><dt><img src="dia13/neu.webp" alt=""> Neu acumulada</dt><dd>Atura la Patri tan bon punt hi arriba.</dd></div>
+        <div><dt><img src="dia13/fletxa.webp" alt=""> Fletxa</dt><dd>Canvia el sentit del lliscament en la direcció que indica.</dd></div>
+        <div><dt><img src="dia13/fragil.webp" alt=""><img src="dia13/esquerdat.webp" alt=""><img src="dia13/trencat.webp" alt=""> Gel fràgil</dt><dd>S’esquerda al primer pas. Si hi tornes a passar, es trenca i el nivell es reinicia.</dd></div>
+        <div><dt><img src="dia13/roba-0.webp?v=2" alt=""><img src="dia13/roba-1.webp?v=2" alt=""><img src="dia13/roba-2.webp?v=2" alt=""><img src="dia13/roba-3.webp?v=2" alt=""> Complements</dt><dd>Recull el gorro, els guants, la bufanda i els mitjons passant-hi per sobre al nivell on apareixen.</dd></div>
+        <div><dt><img src="dia13/cristall.webp" alt=""> Cristall polar</dt><dd>Passa-hi per sobre per recollir-lo. Cal endur-se tots els cristalls del nivell.</dd></div>
+      </dl>
+      <h3>A partir del nivell 21</h3>
+      <dl>
+        <div><dt><img src="dia13/ninot.webp" alt=""> Ninot de neu</dt><dd>Si té una casella lliure al darrere, el pots empènyer una casella. La Patri s’atura després d’empènyer-lo.</dd></div>
+        <div><dt><img src="dia13/portal-0.webp" alt=""><img src="dia13/portal-1.webp" alt=""> Portals</dt><dd>Et porten a l’altre portal del mateix color i el lliscament segueix en la mateixa direcció.</dd></div>
+        <div><dt><img src="dia13/clau-0.webp" alt=""><img src="dia13/clau-1.webp" alt=""><img src="dia13/porta-0.webp" alt=""><img src="dia13/porta-1.webp" alt=""> Claus i portes</dt><dd>Recull una clau per obrir les portes del seu color.</dd></div>
+        <div><dt><img src="dia13/interruptor-off.webp" alt=""><img src="dia13/interruptor-on.webp" alt=""><img src="dia13/porta-2.webp" alt=""><img src="dia13/porta-oberta.webp" alt=""> Interruptors i reixes</dt><dd>Cada cop que passes per l’interruptor, la reixa del seu circuit s’obre o es tanca.</dd></div>
+        <div><dt><img src="dia13/bloc.webp" alt=""> Bloc de gel mòbil</dt><dd>Avança un pas per la via marcada després de cada lliscament. Si el pas està ocupat, espera.</dd></div>
+      </dl>
+    </div>
+  </dialog>
 </body>
 </html>
