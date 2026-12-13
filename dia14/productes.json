@@ -18,33 +18,37 @@
     "id": 2,
     "nom": "La profesora — Freida McFadden",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/8466392580",
     "font_url": "https://www.amazon.es/s?k=La+profesora+Freida+McFadden",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/02.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://m.media-amazon.com/images/I/61YVhf5NrqL._SY445_SX342_ML2_.jpg",
+    "referencia_amazon": "La profesora (Best Seller | Ficción)"
   },
   {
     "id": 3,
     "nom": "Código Secreto Dúo",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B07BKB3R9G",
     "font_url": "https://www.amazon.es/s?k=Codigo+Secreto+Duo",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/03.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://m.media-amazon.com/images/I/61GYrgT+vtL._AC_SL1200_.jpg",
+    "referencia_amazon": "Devir - Código Secreto Dúo, Juego de mesa con Amigos, Juego para fiestas, para 2 Adultos (BGCOSED)"
   },
   {
     "id": 4,
     "nom": "Exploding Kittens",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B09ZLVN5HS",
     "font_url": "https://www.amazon.es/s?k=Exploding+Kittens+espa%C3%B1ol",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
@@ -53,7 +57,8 @@
     "data_comprovacio": null,
     "edat_0_6_verificada": null,
     "font_fabricant": "https://www.asmodee.es/product/exploding-kittens/",
-    "font_fotografia": "https://cdn.svc.asmodee.net/production-asmodeees/uploads/image-converter/2023/12/ekiek01es_1-1.webp"
+    "font_fotografia": "https://m.media-amazon.com/images/I/61WeY4xe2ZL._AC_SL1024_.jpg",
+    "referencia_amazon": "Asmodee Exploding Kittens, Juego para niños y Adultos a Partir de 7 años"
   },
   {
     "id": 5,
@@ -137,7 +142,7 @@
     "id": 11,
     "nom": "LEGO Creator Roses 40460",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B0FPXH3K4K",
     "font_url": "https://www.amazon.es/s?k=LEGO+40460",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
@@ -146,7 +151,8 @@
     "data_comprovacio": null,
     "edat_0_6_verificada": null,
     "font_fabricant": "https://www.lego.com/es-es/product/roses-40460",
-    "font_fotografia": "https://www.lego.com/cdn/cs/set/assets/blt72c6ccfea328f822/40460_Prod.png?fit=bounds&format=jpg&quality=80&width=900&height=900"
+    "font_fotografia": "https://m.media-amazon.com/images/I/71V62vhVjqL._AC_SL1500_.jpg",
+    "referencia_amazon": "LEGO Botanicals Rosas 40460"
   },
   {
     "id": 12,
@@ -187,33 +193,39 @@
     "fotografia": "dia14/productes/14.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://m.media-amazon.com/images/I/71qCpzWXQQL._AC_SL1500_.jpg",
+    "referencia_amazon": "URMYWO Libro Bebé Blanco Y Negro, Tummy Time Bebé Montessori"
   },
   {
     "id": 15,
     "nom": "Pop musical Lamaze Salty Sam",
     "categoria": "Jan",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B0FFVKJVSP",
     "font_url": "https://www.amazon.es/s?k=Lamaze+Salty+Sam",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/15.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://m.media-amazon.com/images/I/415E+Z+whML._AC_SY300_SX300_QL70_ML2_.jpg",
+    "referencia_amazon": "LAMAZE Calmante Salty Sam - Juguete Musical de Peluche para bebés con Sonidos Suaves y Texturas Suaves, Juguete sensorial de Desarrollo con Apoyo en posición prona, Adecuado Desde el Nacimiento"
   },
   {
     "id": 16,
     "nom": "Lamaze Capità Calamari",
     "categoria": "Jan",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B002VWZU7S",
     "font_url": "https://www.amazon.es/s?k=Lamaze+Captain+Calamari",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/16.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://m.media-amazon.com/images/I/61sN5tqKovL._AC_SL1500_.jpg",
+    "referencia_amazon": "Lamaze Captain Calamari, Clip on Pram and Pushchair Newborn Baby Sensory Toy for Babies Boys and Girls from 0 to 6 Months"
   },
   {
     "id": 17,
