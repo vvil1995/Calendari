@@ -1,4 +1,4 @@
-import {alterna,arrodoneix,avanca,comodins,creaPartida,elegibles,forquilla,producteActual,prova,repesca,triaPremi,usa,intents} from './motor.mjs?v=2';
+import {alterna,arrodoneix,avanca,comodins,creaPartida,elegibles,forquilla,producteActual,prova,repesca,triaPremi,usa,intents} from './motor.mjs?v=3';
 const query=new URLSearchParams(location.search);
 const test=query.get('test')==='1';
 const demo=test&&query.get('demo')==='1';
@@ -63,7 +63,7 @@ function layout(html,style='panel') {
 function home() {
   layout(`${cover('portada','El preu just · Especial Nadal')}<div class="body">
     <h1>El preu just</h1>
-    <p>Endevina el preu de 20 productes de la Patri i el Jan. Tens quatre intents per producte i cinc comodins per a tot el concurs.</p>
+    <p>Endevina el preu de 20 productes de la Patri i el Jan. Tens quatre intents per producte i deu usos de comodí per a tot el concurs, dos de cada tipus.</p>
     <p>Al final podràs triar un regal dels que hagis encertat.</p>
     ${demo||ready.length===20?`<button class="play" data-action="play" aria-label="${partida?'Continua la partida':'Jugar'}">${partida?'Continua la partida':art('jugar')}</button>`:
     `<p role="status" class="message">El concurs s’obrirà quan estiguin verificats els preus dels 20 productes. ${ready.length}/20 preparats.</p>`}
@@ -221,11 +221,16 @@ async function init() {
     photos=new Set(products.filter((_,i)=>checks[i]).map(p=>p.id));
     ready=products.filter(hasRecordedPrice);
     partida=JSON.parse(localStorage.getItem(key)??'null');
-    if(partida?.version!==1)partida=null;
+    if(partida?.version===1){
+      partida.version=2;
+      for(const tipus of Object.keys(comodins))partida.usos[tipus]++;
+      if(!preview&&!review)save();
+    }
+    if(partida?.version!==2)partida=null;
     if(partida?.premi!=null&&!demo&&!preview&&!review)save();
     if(preview){
       partida=creaPartida(demo?demoProducts():ready);partida.index=partida.cataleg.length;
-      partida.resultats=Object.fromEntries(partida.cataleg.map(p=>[p.id,p.id%3?'encertat':'perdut']));
+      partida.resultats=Object.fromEntries(partida.cataleg.map(p=>[p.id,'encertat']));
     }
     render();
   }catch{

@@ -1,5 +1,5 @@
 export const intents = 4;
-export const comodins = {aproximacio:1,tisora:1,trio:1,marge:1,repesca:1};
+export const comodins = {aproximacio:2,tisora:2,trio:2,marge:2,repesca:2};
 export const arrodoneix = cents => Math.floor((cents+25)/50)*50;
 const randomIndex = (length,random) => Math.floor(random()*length);
 
@@ -10,7 +10,7 @@ export function alterna(products) {
 }
 
 export function creaPartida(products) {
-  return {version:1,cataleg:products,index:0,ronda:creaRonda(),resultats:{},
+  return {version:2,cataleg:products,index:0,ronda:creaRonda(),resultats:{},
     usos:{...comodins},repesca:null,premi:null};
 }
 
