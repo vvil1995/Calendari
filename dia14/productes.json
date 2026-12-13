@@ -101,16 +101,18 @@
   },
   {
     "id": 8,
-    "nom": "Tangle Teezer Wet Detangler",
+    "nom": "Tangle Teezer Wet Detangler — Millennial Pink",
     "categoria": "Patri",
     "amazon_url": null,
-    "font_url": "https://www.amazon.es/s?k=Tangle+Teezer+Wet+Detangler",
+    "font_url": "https://www.amazon.es/s?k=Tangle+Teezer+Ultimate+Detangler+Millennial+Pink",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/08.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://cdn.shopify.com/s/files/1/0781/0514/9772/files/MillennialPink_TUD_PDP_1.png?v=1759492626",
+    "font_fabricant": "https://www.tangleteezer.com/products/the-ultimate-detangler"
   },
   {
     "id": 9,
@@ -127,16 +129,18 @@
   },
   {
     "id": 10,
-    "nom": "Llum de lectura Glocusent",
+    "nom": "Llum de lectura Glocusent — LED de coll, grisa",
     "categoria": "Patri",
     "amazon_url": null,
-    "font_url": "https://www.amazon.es/s?k=Glocusent+luz+lectura",
+    "font_url": "https://www.amazon.es/s?k=Glocusent+luz+lectura+cuello+original+gris",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/10.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://cdn.shopify.com/s/files/1/0247/5438/9045/files/glocusent_best_neck_light_for_reading_original_grey_1.jpg?v=1779358670",
+    "font_fabricant": "https://glocusent.com/products/glocusent-eyecaring-led-neck-reading-light-gray"
   },
   {
     "id": 11,
@@ -156,13 +160,15 @@
     "nom": "Llibre sensorial Fehn Pulpo",
     "categoria": "Jan",
     "amazon_url": null,
-    "font_url": "https://www.amazon.es/s?k=Fehn+libro+tela+pulpo",
+    "font_url": "https://www.amazon.es/s?k=Fehn+054415+libro+tela+pulpo",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/12.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://cdn.shopify.com/s/files/1/0999/9623/8163/files/054415_1_2000.jpg?v=1765967697",
+    "font_fabricant": "https://www.fehn.de/products/stoffbuch-oktopus"
   },
   {
     "id": 13,
