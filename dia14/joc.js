@@ -208,8 +208,8 @@ function demoProducts() {
 }
 async function init() {
   if(test)$('back').href='index.html?test=1';
-  if(!test&&Date.now()<Date.parse('2026-12-14T00:00:00+01:00')){
-    layout('<div class="body"><h1>El preu just</h1><p>El plató obre el 14 de desembre.</p></div>');return;
+  if(!test&&Date.now()<Date.parse('2026-12-13T00:00:00+01:00')){
+    layout('<div class="body"><h1>El preu just</h1><p>El plató obre el 13 de desembre.</p></div>');return;
   }
   try{
     const response=await fetch('dia14/productes.json',{cache:'no-cache'});
