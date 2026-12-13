@@ -22,12 +22,10 @@ const labels={aproximacio:['Aproximació','Descobreix a quina distància eres de
 let products=[], ready=[], photos=new Set(), partida=null, selected=null, audio, intro=true;
 let sound=localStorage.getItem(key+'-so')!=='0';
 
-function verified(p) {
-  return p.estat==='verificat'&&Number.isSafeInteger(p.preu_centims)&&p.preu_centims>0
-    &&/^https:\/\/www\.amazon\.es\/(?:[^/?]+\/)?(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/i.test(p.amazon_url)
-    &&/^\d{4}-\d{2}-\d{2}$/.test(p.data_comprovacio)
-    &&/^dia14\/productes\/\d{2}\.webp$/.test(p.fotografia)
-    &&(p.categoria!=='Jan'||p.edat_0_6_verificada===true);
+function hasRecordedPrice(product) {
+  return ['verificat','preu_confirmat'].includes(product.estat)
+    &&Number.isSafeInteger(product.preu_centims)&&product.preu_centims>0
+    &&/^\d{4}-\d{2}-\d{2}$/.test(product.data_comprovacio);
 }
 function hasPhoto(p) {
   const img=new Image();
@@ -36,7 +34,7 @@ function hasPhoto(p) {
 }
 function photo(p) {
   if(demo)return '<div class="sample" aria-label="Producte fictici">Mostra de prova</div>';
-  if(!photos.has(p.id))return '';
+  if(!photos.has(p.id))return review?'':'<div class="sample">Fotografia pendent</div>';
   return `<img class="product-photo" src="${escape(p.fotografia)}" alt="${escape(p.nom)}">`;
 }
 function save() {
@@ -68,7 +66,7 @@ function home() {
     <p>Endevina el preu de 20 productes de la Patri i el Jan. Tens quatre intents per producte i cinc comodins per a tot el concurs.</p>
     <p>Al final podràs triar un regal dels que hagis encertat.</p>
     ${demo||ready.length===20?`<button class="play" data-action="play" aria-label="${partida?'Continua la partida':'Jugar'}">${partida?'Continua la partida':art('jugar')}</button>`:
-    `<p role="status" class="message">El concurs s’obrirà quan estiguin verificats els 20 productes i les seves fotografies. ${ready.length}/20 preparats.</p>`}
+    `<p role="status" class="message">El concurs s’obrirà quan estiguin verificats els preus dels 20 productes. ${ready.length}/20 preparats.</p>`}
     ${test?'<nav class="links"><a href="?test=1&cataleg=1">Revisa el catàleg</a><a href="?test=1&demo=1">Prova el concurs de mostra</a></nav>':''}</div>`);
 }
 function catalog() {
@@ -77,7 +75,7 @@ function catalog() {
     const checked=ready.some(r=>r.id===p.id);
     const link=p.amazon_url??p.font_url;
     const hasPrice=Number.isSafeInteger(p.preu_centims)&&p.preu_centims>0;
-    return `<article>${photo(p)}<h2>${p.id}. ${escape(p.nom)}</h2><p>${escape(p.categoria)} · ${checked?'Verificat':'Pendent'}</p>
+    return `<article>${photo(p)}<h2>${p.id}. ${escape(p.nom)}</h2><p>${escape(p.categoria)} · ${checked?'Preu confirmat':'Preu pendent'}</p>
     <p><strong>Preu d’Amazon</strong><br>${hasPrice?euros(p.preu_centims):'Pendent de verificar'}</p>
     <p><strong>Preu arrodonit</strong><br>${hasPrice?euros(arrodoneix(p.preu_centims)):'Pendent del preu d’Amazon'}</p>
     <p>${photos.has(p.id)?'Fotografia disponible':'Fotografia pendent'}${p.data_comprovacio?' · '+escape(p.data_comprovacio):''}</p>
@@ -116,26 +114,25 @@ function round() {
     }).join('')}</div><small>${labels.repesca[0]} · ${partida.usos.repesca}. ${labels.repesca[1]}</small></section>`}</div>`,'panel stage');
 }
 function showcase() {
-  const pool=partida?.cataleg??products;
   const eligible=partida?elegibles(partida):[];
-  layout(`${cover('aparador','Hulk presenta l’aparador de premis')}<div class="body"><h1>L’aparador del Hulk</h1>
-    <p>${preview&&!demo?'Previsualització de l’aparador.':'Tria un únic regal entre els productes encertats.'}</p>
-    ${partida?.usos.repesca&&!preview&&Object.values(partida.resultats).includes('perdut')?`<p class="repesca">${art('repesca')} ${labels.repesca[1]}</p>`:''}
-    ${!preview&&!eligible.length?button('Torna a començar','restart','gold'):''}
-    <div class="cards">${pool.map(p=>{
-      const allowed=eligible.some(x=>x.id===p.id);
-      const lost=partida?.resultats[p.id]==='perdut';
-      return `<article class="${allowed?'available':'locked'}">${photo(p)}
-      <h2>${escape(p.nom)}</h2><p>${allowed?'Disponible':lost?'Perdut':'Pendent'}</p>
-      ${allowed&&!preview?button('Escull aquest regal','gift-'+p.id):''}
-      ${lost&&partida?.usos.repesca&&!preview?button('Fes la repesca','retry-'+p.id):''}</article>`;
-    }).join('')}</div></div>`);
+  const lost=partida?.cataleg.filter(p=>partida.resultats[p.id]==='perdut')??[];
+  const retry=partida?.usos.repesca&&!preview&&lost.length>0;
+  layout(`${cover('aparador','Hulk presenta l’aparador de premis')}<div class="body">
+    <h1>${eligible.length?'Quin de tots aquests regals vols?':'L’aparador del Hulk'}</h1>
+    <p>${eligible.length?'Pots escollir un dels productes que has encertat.':'Encara no tens cap regal desbloquejat.'}</p>
+    ${eligible.length?`<div class="cards">${eligible.map(p=>`<article class="available">${photo(p)}
+      <h2>${escape(p.nom)}</h2><p><strong>${euros(p.preu_centims)}</strong></p>
+      ${preview?'':button('Escull aquest regal','gift-'+p.id)}</article>`).join('')}</div>`:''}
+    ${retry?`<details class="body"><summary>Fes la repesca</summary>
+      <p>${labels.repesca[1]}</p><div class="actions">${lost.map(p=>button(escape(p.nom),'retry-'+p.id)).join('')}</div>
+    </details>`:''}
+    ${!preview&&!eligible.length?button('Torna a començar','restart','gold'):''}</div>`);
 }
 function prize() {
   const p=partida.cataleg.find(p=>p.id===partida.premi);
   layout(`${cover('celebracio','La família celebra el premi al plató')}<div class="body"><h1>Enhorabona, Patri!</h1>
     <p>Has aconseguit el teu regal. El Víctor s’encarregarà de la resta!</p>
-    <div class="reward">${photo(p)}<strong>${escape(p.nom)}</strong></div>
+    <div class="reward">${photo(p)}<strong>${escape(p.nom)}</strong><p>${euros(p.preu_centims)}</p></div>
     <p><a href="${test?'index.html?test=1':'index.html'}">Torna al calendari</a></p>
     ${demo?button('Reinicia la prova','restart'):''}</div>`);
 }
@@ -220,14 +217,14 @@ async function init() {
     products=await response.json();
     if(products.length!==20||new Set(products.map(p=>p.id)).size!==20)throw Error('catàleg');
     const checks=await Promise.all(products.map(p=>
-      (verified(p)||((review||preview)&&p.font_fotografia))?hasPhoto(p):false));
+      p.font_fotografia&&/^dia14\/productes\/\d{2}\.webp$/.test(p.fotografia)?hasPhoto(p):false));
     photos=new Set(products.filter((_,i)=>checks[i]).map(p=>p.id));
-    ready=products.filter(p=>verified(p)&&photos.has(p.id));
+    ready=products.filter(hasRecordedPrice);
     partida=JSON.parse(localStorage.getItem(key)??'null');
     if(partida?.version!==1)partida=null;
     if(partida?.premi!=null&&!demo&&!preview&&!review)save();
-    if(preview&&demo){
-      partida=creaPartida(demoProducts());partida.index=20;
+    if(preview){
+      partida=creaPartida(demo?demoProducts():ready);partida.index=partida.cataleg.length;
       partida.resultats=Object.fromEntries(partida.cataleg.map(p=>[p.id,p.id%3?'encertat':'perdut']));
     }
     render();
