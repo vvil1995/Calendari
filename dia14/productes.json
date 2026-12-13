@@ -3,14 +3,16 @@
     "id": 1,
     "nom": "La asistenta — Freida McFadden",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/8491294287",
     "font_url": "https://www.amazon.es/s?k=La+asistenta+Freida+McFadden",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/01.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/8491294287.01.L.jpg",
+    "font_edicio": "https://openlibrary.org/books/OL61252929M"
   },
   {
     "id": 2,
@@ -42,27 +44,31 @@
     "id": 4,
     "nom": "El cuco de cristal — Javier Castillo",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/8491293558",
     "font_url": "https://www.amazon.es/s?k=El+cuco+de+cristal",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/04.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/8491293558.01.L.jpg",
+    "font_edicio": "https://openlibrary.org/books/OL39817677M"
   },
   {
     "id": 5,
     "nom": "El arte de engañar al karma — Elísabet Benavent",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/8491291938",
     "font_url": "https://www.amazon.es/s?k=El+arte+de+enga%C3%B1ar+al+karma",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/05.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/8491291938.01.L.jpg",
+    "font_edicio": "https://openlibrary.org/books/OL32205714M"
   },
   {
     "id": 6,

@@ -213,7 +213,7 @@ async function init() {
     layout('<div class="body"><h1>El preu just</h1><p>El plató obre el 14 de desembre.</p></div>');return;
   }
   try{
-    const response=await fetch('dia14/productes.json');
+    const response=await fetch('dia14/productes.json',{cache:'no-cache'});
     if(!response.ok)throw Error('catàleg');
     products=await response.json();
     if(products.length!==20||new Set(products.map(p=>p.id)).size!==20)throw Error('catàleg');
