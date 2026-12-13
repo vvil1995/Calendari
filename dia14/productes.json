@@ -16,16 +16,18 @@
   },
   {
     "id": 2,
-    "nom": "Nunca mientas — Freida McFadden",
+    "nom": "La asistenta te vigila — Freida McFadden",
     "categoria": "Patri",
-    "amazon_url": null,
-    "font_url": "https://www.amazon.es/s?k=Nunca+mientas+Freida+McFadden",
+    "amazon_url": "https://www.amazon.es/dp/8410257181",
+    "font_url": "https://www.amazon.es/dp/8410257181",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/02.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/8410257181.01.L.jpg",
+    "font_edicio": "https://openlibrary.org/books/OL61252932M"
   },
   {
     "id": 3,
