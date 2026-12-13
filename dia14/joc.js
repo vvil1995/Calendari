@@ -1,4 +1,4 @@
-import {alterna,arrodoneix,avanca,comodins,creaPartida,elegibles,forquilla,producteActual,prova,repesca,triaPremi,usa,intents} from './motor.mjs';
+import {alterna,arrodoneix,avanca,comodins,creaPartida,elegibles,forquilla,producteActual,prova,repesca,triaPremi,usa,intents} from './motor.mjs?v=2';
 const query=new URLSearchParams(location.search);
 const test=query.get('test')==='1';
 const demo=test&&query.get('demo')==='1';
@@ -66,7 +66,7 @@ function home() {
   layout(`${cover('portada','El preu just · Especial Nadal')}<div class="body">
     <h1>El preu just</h1>
     <p>Endevina el preu de 20 productes de la Patri i el Jan. Tens quatre intents per producte i cinc comodins per a tot el concurs.</p>
-    <p>Al final podràs triar un regal dels que hagis encertat, fins a 30 €.</p>
+    <p>Al final podràs triar un regal dels que hagis encertat.</p>
     ${demo||ready.length===20?`<button class="play" data-action="play" aria-label="${partida?'Continua la partida':'Jugar'}">${partida?'Continua la partida':art('jugar')}</button>`:
     `<p role="status" class="message">El concurs s’obrirà quan estiguin verificats els 20 productes i les seves fotografies. ${ready.length}/20 preparats.</p>`}
     ${test?'<nav class="links"><a href="?test=1&cataleg=1">Revisa el catàleg</a><a href="?test=1&demo=1">Prova el concurs de mostra</a></nav>':''}</div>`);
@@ -119,15 +119,14 @@ function showcase() {
   const pool=partida?.cataleg??products;
   const eligible=partida?elegibles(partida):[];
   layout(`${cover('aparador','Hulk presenta l’aparador de premis')}<div class="body"><h1>L’aparador del Hulk</h1>
-    <p>${preview&&!demo?'Previsualització de l’aparador.':'Tria un únic regal entre els productes encertats de fins a 30 €.'}</p>
+    <p>${preview&&!demo?'Previsualització de l’aparador.':'Tria un únic regal entre els productes encertats.'}</p>
     ${partida?.usos.repesca&&!preview&&Object.values(partida.resultats).includes('perdut')?`<p class="repesca">${art('repesca')} ${labels.repesca[1]}</p>`:''}
     ${!preview&&!eligible.length?button('Torna a començar','restart','gold'):''}
     <div class="cards">${pool.map(p=>{
-      const won=partida?.resultats[p.id]==='encertat';
       const allowed=eligible.some(x=>x.id===p.id);
       const lost=partida?.resultats[p.id]==='perdut';
       return `<article class="${allowed?'available':'locked'}">${photo(p)}
-      <h2>${escape(p.nom)}</h2><p>${allowed?'Disponible':won?'Supera els 30 €':lost?'Perdut':'Pendent'}</p>
+      <h2>${escape(p.nom)}</h2><p>${allowed?'Disponible':lost?'Perdut':'Pendent'}</p>
       ${allowed&&!preview?button('Escull aquest regal','gift-'+p.id):''}
       ${lost&&partida?.usos.repesca&&!preview?button('Fes la repesca','retry-'+p.id):''}</article>`;
     }).join('')}</div></div>`);

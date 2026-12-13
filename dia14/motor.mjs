@@ -110,7 +110,7 @@ export function repesca(partida,id) {
 }
 
 export function elegibles(partida) {
-  return partida.cataleg.filter(p=>partida.resultats[p.id]==='encertat'&&p.preu_centims<=3000);
+  return partida.cataleg.filter(p=>partida.resultats[p.id]==='encertat');
 }
 
 export function triaPremi(partida,id) {
