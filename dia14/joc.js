@@ -72,13 +72,16 @@ function home() {
     ${test?'<nav class="links"><a href="?test=1&cataleg=1">Revisa el catàleg</a><a href="?test=1&demo=1">Prova el concurs de mostra</a></nav>':''}</div>`);
 }
 function catalog() {
-  layout(`<div class="body"><h1>Revisió del catàleg</h1><p>${ready.length}/20 fitxes preparades.</p><div class="cards">${products.map(p=>{
+  const priced=products.filter(p=>Number.isSafeInteger(p.preu_centims)&&p.preu_centims>0).length;
+  layout(`<div class="body"><h1>Revisió del catàleg</h1><p>${photos.size}/${products.length} fotografies · ${priced}/${products.length} preus registrats · ${ready.length}/${products.length} fitxes preparades.</p><div class="cards">${products.map(p=>{
     const checked=ready.some(r=>r.id===p.id);
     const link=p.amazon_url??p.font_url;
+    const hasPrice=Number.isSafeInteger(p.preu_centims)&&p.preu_centims>0;
     return `<article>${photo(p)}<h2>${p.id}. ${escape(p.nom)}</h2><p>${escape(p.categoria)} · ${checked?'Verificat':'Pendent'}</p>
-    <p>${Number.isSafeInteger(p.preu_centims)?`Real ${euros(p.preu_centims)} · Arrodonit ${euros(arrodoneix(p.preu_centims))}`:'Preu pendent de verificar'}</p>
+    <p><strong>Preu d’Amazon</strong><br>${hasPrice?euros(p.preu_centims):'Pendent de verificar'}</p>
+    <p><strong>Preu arrodonit</strong><br>${hasPrice?euros(arrodoneix(p.preu_centims)):'Pendent del preu d’Amazon'}</p>
     <p>${photos.has(p.id)?'Fotografia disponible':'Fotografia pendent'}${p.data_comprovacio?' · '+escape(p.data_comprovacio):''}</p>
-    ${link?`<a href="${escape(link)}" target="_blank" rel="noopener noreferrer">Obre a Amazon</a>`:''}</article>`;
+    ${link?`<a href="${escape(link)}" target="_blank" rel="noopener noreferrer">${p.amazon_url?'Obre la fitxa d’Amazon':'Cerca el producte a Amazon'}</a>`:''}</article>`;
   }).join('')}</div></div>`);
 }
 function round() {

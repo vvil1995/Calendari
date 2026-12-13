@@ -76,14 +76,15 @@
     "id": 6,
     "nom": "Skyjo",
     "categoria": "Patri",
-    "amazon_url": null,
+    "amazon_url": "https://www.amazon.es/dp/B06XZ9K244",
     "font_url": "https://www.amazon.es/s?k=Skyjo",
     "preu_centims": null,
     "preu_arrodonit_centims": null,
     "fotografia": "dia14/productes/06.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": null
+    "edat_0_6_verificada": null,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/B06XZ9K244.01.L.jpg"
   },
   {
     "id": 7,
