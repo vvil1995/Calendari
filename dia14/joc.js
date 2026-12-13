@@ -19,7 +19,7 @@ const labels={aproximacio:['Aproximació','Descobreix a quina distància eres de
   trio:['El trio del Hulk','A l’últim intent, el Hulk proposa tres preus possibles si encara en queden com a mínim tres.'],
   marge:['Marge de seguretat','Al pròxim intent s’accepta un error de fins a 0,50 €.'],
   repesca:['La repesca','Al final del concurs, recupera un producte perdut amb quatre intents nous.']};
-let products=[], ready=[], partida=null, selected=null, audio, intro=true;
+let products=[], ready=[], photos=new Set(), partida=null, selected=null, audio, intro=true;
 let sound=localStorage.getItem(key+'-so')!=='0';
 
 function verified(p) {
@@ -36,7 +36,7 @@ function hasPhoto(p) {
 }
 function photo(p) {
   if(demo)return '<div class="sample" aria-label="Producte fictici">Mostra de prova</div>';
-  if(!ready.some(item=>item.id===p.id))return '';
+  if(!photos.has(p.id))return '';
   return `<img class="product-photo" src="${escape(p.fotografia)}" alt="${escape(p.nom)}">`;
 }
 function save() {
@@ -77,7 +77,7 @@ function catalog() {
     const link=p.amazon_url??p.font_url;
     return `<article>${photo(p)}<h2>${p.id}. ${escape(p.nom)}</h2><p>${escape(p.categoria)} · ${checked?'Verificat':'Pendent'}</p>
     <p>${Number.isSafeInteger(p.preu_centims)?`Real ${euros(p.preu_centims)} · Arrodonit ${euros(arrodoneix(p.preu_centims))}`:'Preu pendent de verificar'}</p>
-    <p>${checked?'Fotografia disponible':'Fotografia o verificació pendent'}${p.data_comprovacio?' · '+escape(p.data_comprovacio):''}</p>
+    <p>${photos.has(p.id)?'Fotografia disponible':'Fotografia pendent'}${p.data_comprovacio?' · '+escape(p.data_comprovacio):''}</p>
     ${link?`<a href="${escape(link)}" target="_blank" rel="noopener noreferrer">Obre a Amazon</a>`:''}</article>`;
   }).join('')}</div></div>`);
 }
@@ -217,8 +217,10 @@ async function init() {
     if(!response.ok)throw Error('catàleg');
     products=await response.json();
     if(products.length!==20||new Set(products.map(p=>p.id)).size!==20)throw Error('catàleg');
-    const checks=await Promise.all(products.map(p=>verified(p)?hasPhoto(p):false));
-    ready=products.filter((_,i)=>checks[i]);
+    const checks=await Promise.all(products.map(p=>
+      (verified(p)||((review||preview)&&p.font_fotografia))?hasPhoto(p):false));
+    photos=new Set(products.filter((_,i)=>checks[i]).map(p=>p.id));
+    ready=products.filter(p=>verified(p)&&photos.has(p.id));
     partida=JSON.parse(localStorage.getItem(key)??'null');
     if(partida?.version!==1)partida=null;
     if(partida?.premi!=null&&!demo&&!preview&&!review)save();

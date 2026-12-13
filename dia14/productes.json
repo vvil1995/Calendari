@@ -218,7 +218,8 @@
     "fotografia": "dia14/productes/17.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/B071P3YXSF.01.L.jpg"
   },
   {
     "id": 18,
@@ -231,7 +232,8 @@
     "fotografia": "dia14/productes/18.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/B000I2Q0F4.01.L.jpg"
   },
   {
     "id": 19,
@@ -257,6 +259,7 @@
     "fotografia": "dia14/productes/20.webp",
     "estat": "pendent",
     "data_comprovacio": null,
-    "edat_0_6_verificada": false
+    "edat_0_6_verificada": false,
+    "font_fotografia": "https://images-na.ssl-images-amazon.com/images/P/B0D4R4B7F6.01.L.jpg"
   }
 ]
