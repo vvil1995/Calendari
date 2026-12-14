@@ -254,8 +254,8 @@ $('sound').onclick=()=>{
 };
 async function init(){
   if(test)$('back').href=$('gift-back').href='index.html?test=1';
-  if(!test&&Date.now()<Date.parse('2026-12-15T00:00:00+01:00')){
-    $('status').textContent='El jardí s’obre el 15 de desembre.';return;
+  if(!test&&Date.now()<Date.parse('2026-12-14T00:00:00+01:00')){
+    $('status').textContent='El jardí s’obre el 14 de desembre.';return;
   }
   try{
     const response=await fetch('dia15/nivells.json?v=2');
