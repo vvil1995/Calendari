@@ -3,15 +3,15 @@ export const launcher={x:width/2,y:height-27};
 export const lastRow=13;
 export const flowers=['Rosa vermella','Tulipa rosa','Gira-sol groc','Margarida blanca','Violeta lila','Hortènsia blava','Gerbera taronja','Crisantem verd'];
 const key=(r,c)=>r*10+c;
-const valid=(r,c)=>r>=0&&r<=lastRow&&c>=0&&c<10-(r%2);
-export function center(cell) {
+const valid=(r,c,phase)=>r>=0&&r<=lastRow&&c>=0&&c<10-((r+phase)%2);
+export function center(cell,phase=0) {
   const r=Math.floor(cell/10),c=cell%10;
-  return {x:25+c*pitch+(r%2)*radius,y:radius+5+r*rowStep};
+  return {x:25+c*pitch+((r+phase)%2)*radius,y:radius+5+r*rowStep};
 }
-function adjacent(cell) {
-  const r=Math.floor(cell/10),c=cell%10,side=r%2?1:-1;
+function adjacent(cell,phase=0) {
+  const r=Math.floor(cell/10),c=cell%10,side=(r+phase)%2?1:-1;
   return [[r,c-1],[r,c+1],[r-1,c],[r-1,c+side],[r+1,c],[r+1,c+side]]
-    .filter(([a,b])=>valid(a,b)).map(([a,b])=>key(a,b));
+    .filter(([a,b])=>valid(a,b,phase)).map(([a,b])=>key(a,b));
 }
 export function boardFrom(rows){
   const grid=new Map();
@@ -40,7 +40,7 @@ export function trace(grid,angle){
     const top=(radius+5-y)/dy;
     let distance=Math.min(wall,top), hit=null;
     for(const cell of grid.keys()){
-      const pos=center(cell), ax=pos.x-x, ay=pos.y-y;
+      const pos=center(cell,grid.phase), ax=pos.x-x, ay=pos.y-y;
       const forward=ax*dx+ay*dy;
       const cross=ax*dy-ay*dx;
       if(forward<=0||Math.abs(cross)>=hitRadius)continue;
@@ -56,25 +56,26 @@ export function trace(grid,angle){
 }
 function flood(grid,starts,accept){
   const seen=new Set(starts.filter(c=>accept(grid.get(c))));
-  for(const c of seen)for(const n of adjacent(c))if(accept(grid.get(n)))seen.add(n);
+  for(const c of seen)for(const n of adjacent(c,grid.phase))if(accept(grid.get(n)))seen.add(n);
   return seen;
 }
 function snap(grid,{path,hit}){
   const pos=path.at(-1);
-  const candidates=hit===null?Array.from({length:10},(_,i)=>i):adjacent(hit);
-  return candidates.filter(c=>!grid.has(c)).sort((a,b)=>distance(a,pos)-distance(b,pos))[0];
+  const candidates=hit===null?Array.from({length:10-(grid.phase??0)},(_,i)=>i):adjacent(hit,grid.phase);
+  return candidates.filter(c=>!grid.has(c)).sort((a,b)=>distance(a,pos,grid.phase)-distance(b,pos,grid.phase))[0];
 }
-function distance(c,p){const a=center(c);return (a.x-p.x)**2+(a.y-p.y)**2;}
+function distance(c,p,phase){const a=center(c,phase);return (a.x-p.x)**2+(a.y-p.y)**2;}
 export function shoot(grid,color,angle){
   const ray=trace(grid,angle);
   const next=new Map(grid), popped=[], dropped=[];
+  next.phase=grid.phase??0;
   const hit=ray.hit===null?null:next.get(ray.hit);
   const pop=c=>{if(next.has(c)){popped.push({cell:c,piece:next.get(c)});next.delete(c);}};
   if(hit?.ice){
     next.set(ray.hit,{color:hit.color});
   }else if(hit?.kind==='b'){
-    const pos=center(ray.hit);
-    for(const c of next.keys())if(distance(c,pos)<(pitch*2.15)**2)pop(c);
+    const pos=center(ray.hit,grid.phase);
+    for(const c of next.keys())if(distance(c,pos,grid.phase)<(pitch*2.15)**2)pop(c);
   }else if(hit?.kind==='h'){
     pop(ray.hit);
     for(const [c,p] of next)if(p.color===color)pop(c);
@@ -92,7 +93,8 @@ export function shoot(grid,color,angle){
   return {...ray,grid:next,popped,dropped,failed:false};
 }
 export function start(level){
-  const state={grid:boardFrom(level.rows),rng:level.seed,shots:level.shots,current:null,next:null};
+  const state={grid:boardFrom(level.rows),rng:level.seed,shots:level.shots,current:null,next:null,
+    interval:level.id<31?3:2,turn:0,depth:0};
   state.current=draw(state);state.next=draw(state);
   return state;
 }
@@ -101,8 +103,29 @@ function draw(state){
   state.rng=(Math.imul(state.rng,1664525)+1013904223)>>>0;
   return colors.length?colors[Math.floor((state.rng/4294967296)*colors.length)]:null;
 }
+function lower(grid,turn){
+  const next=new Map();
+  next.phase=1-(grid.phase??0);
+  for(const [cell,piece] of grid)next.set(cell+10,piece);
+  const colors=palette(grid), count=10-next.phase;
+  const span=turn<10?5:6;
+  const start=turn%(count-span+1);
+  for(let c=start;c<start+span;c++){
+    const color=colors[(turn+Math.floor((c-start)/3))%colors.length];
+    next.set(c,{color});
+  }
+  const connected=flood(next,[...next.keys()].filter(c=>c<10),p=>Boolean(p));
+  const drops=[];
+  for(const [cell,piece] of next)if(!connected.has(cell)){drops.push({cell,piece});next.delete(cell);}
+  return {grid:next,drops};
+}
 export function advance(state,result){
-  const next={...state,grid:result.grid,shots:state.shots-1};
+  const next={...state,grid:result.grid,shots:state.shots-1,turn:state.turn+1,extraDrops:[]};
+  if(!cleared(next.grid)&&next.turn%next.interval===0){
+    const lowerRow=lower(next.grid,next.turn/next.interval);
+    next.grid=lowerRow.grid;next.extraDrops=lowerRow.drops;next.depth++;
+  }
+  next.overflow=[...next.grid.keys()].some(c=>Math.floor(c/10)>=lastRow);
   const colors=palette(next.grid);
   next.current=colors.includes(state.next)?state.next:draw(next);
   next.next=draw(next);

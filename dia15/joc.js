@@ -1,4 +1,4 @@
-import {advance,aim,center,cleared,exchange,flowers,height,launcher,radius,shoot,start,trace,width} from './motor.mjs';
+import {advance,aim,center,cleared,exchange,flowers,height,launcher,radius,rowStep,shoot,start,trace,width} from './motor.mjs?v=2';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const test=query.get('test')==='1';
@@ -24,7 +24,8 @@ function persist(){
   }catch{ /* The current session still works. */ }
 }
 function checkpoint(){
-  saved.active={id:level.id,shots:state.shots,rng:state.rng,current:state.current,next:state.next,grid:[...state.grid]};
+  saved.active={id:level.id,shots:state.shots,rng:state.rng,current:state.current,next:state.next,
+    turn:state.turn,depth:state.depth,phase:state.grid.phase??0,grid:[...state.grid]};
   persist();
 }
 function screen(id){
@@ -65,7 +66,12 @@ function begin(id,reset=false){
   if(!available(id)||!levels[id-1])return;
   level=levels[id-1];
   const active=saved.active;
-  state=!reset&&active?.id===id?{...active,grid:new Map(active.grid)}:start(level);
+  state=start(level);
+  if(!reset&&active?.id===id){
+    const grid=new Map(active.grid);
+    grid.phase=active.phase??0;
+    state={...state,...active,grid};
+  }
   angle=0;$('level').textContent='Nivell '+id;
   $('level').title=level.name;
   $('stage').style.backgroundImage='url("dia15/art/jardi-'+level.scene+'.webp")';
@@ -74,6 +80,8 @@ function begin(id,reset=false){
 }
 function updateTray(){
   $('shots').textContent=state.shots;
+  const until=state.interval-state.turn%state.interval;
+  $('incoming').textContent='Fila nova en '+until+(until===1?' tir':' tirs');
   for(const [id,index] of [['current',state.current],['next',state.next]]){
     const el=$(id);el.hidden=index===null;
     if(index!==null){el.src='dia15/art/flor-'+index+'.webp';el.alt=flowers[index];}
@@ -88,13 +96,14 @@ function renderPiece(piece,x,y){
   draw(name,x-radius,y-radius,radius*2);
   if(piece.ice)draw('gel',x-radius,y-radius,radius*2);
 }
-function paint(projectile=null,particles=[],age=0){
+function paint(projectile=null,particles=[],age=0,offset=0){
   if(!state||$('game').hidden)return;
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,width,height);
   for(const [cell,piece] of state.grid){
-    const p=center(cell);renderPiece(piece,p.x,p.y);
+    const p=center(cell,state.grid.phase);renderPiece(piece,p.x,p.y+offset);
   }
   draw('patri',1,height-79,67,78);
+  draw('victor',71,height-61,49,60);
   draw('jan',width-59,height-73,58,66);
   draw('hulk',width-110,height-47,49,46);
   if(!busy&&pointer!==null){
@@ -110,8 +119,8 @@ function paint(projectile=null,particles=[],age=0){
   }
   if(projectile)renderPiece({color:state.current},projectile.x,projectile.y);
   else if(!busy&&state.current!==null)renderPiece({color:state.current},launcher.x,launcher.y);
-  for(const [i,{cell,piece,fall}] of particles.entries()){
-    const p=center(cell),t=age/320;
+  for(const [i,{cell,piece,fall,phase}] of particles.entries()){
+    const p=center(cell,phase),t=age/320;
     ctx.globalAlpha=Math.max(0,1-t);
     renderPiece(piece,p.x+((i%3)-1)*t*28,p.y+(fall?t*t*130:-t*22));
     ctx.globalAlpha=1;
@@ -151,22 +160,30 @@ function fire(){
   const result=shoot(state.grid,state.current,angle);
   const finish=()=>{
     if(result.failed){conclude(false);return;}
+    const previous=state;
     state=advance(state,result);updateTray();
-    const won=cleared(state.grid), lost=!won&&state.shots===0;
+    const lowered=state.depth!==previous.depth;
+    const won=cleared(state.grid), lost=!won&&(state.shots===0||state.overflow);
     if(!won&&!lost)checkpoint();
-    const fallen=result.dropped.length;
-    $('notice').textContent=fallen?'El Hulk ha recollit '+fallen+(fallen===1?' flor caiguda.':' flors caigudes.'):result.popped.length?'Flors alliberades!':'';
+    const fallen=result.dropped.length+state.extraDrops.length;
+    $('notice').textContent=lowered?'Ha baixat una fila nova.':fallen?'El Hulk ha recollit '+fallen+(fallen===1?' flor caiguda.':' flors caigudes.'):result.popped.length?'Flors alliberades!':'';
     if(result.popped.length)sound('pop');
-    const particles=[...result.popped,...result.dropped.map(x=>({...x,fall:true}))];
+    const particles=[
+      ...result.popped.map(x=>({...x,phase:previous.grid.phase})),
+      ...result.dropped.map(x=>({...x,fall:true,phase:previous.grid.phase})),
+      ...state.extraDrops.map(x=>({...x,fall:true,phase:state.grid.phase}))
+    ];
     function complete(){
       busy=false;updateTray();paint();
       if(won||lost)conclude(won);
     }
-    if(!particles.length||reduced.matches){complete();return;}
+    if((!particles.length&&!lowered)||reduced.matches){complete();return;}
     const started=performance.now();
     function scatter(now){
       if(now-started>=320){complete();return;}
-      paint(null,particles,now-started);frame=requestAnimationFrame(scatter);
+      const elapsed=now-started;
+      paint(null,particles,elapsed,lowered&&elapsed<220?-rowStep*(1-elapsed/220)**2:0);
+      frame=requestAnimationFrame(scatter);
     }
     frame=requestAnimationFrame(scatter);
   };
@@ -181,7 +198,7 @@ function conclude(won){
   if(won&&level.id===10){openGift();return;}
   const final=won&&level.id===100;
   const bloom=won&&firstClear&&level.id<10&&level.id%2===0;
-  $('result-title').textContent=final?'Cent jardins florits!':won?'Nivell '+level.id+' superat!':'S’han acabat els tirs';
+  $('result-title').textContent=final?'Cent jardins florits!':won?'Nivell '+level.id+' superat!':state.overflow?'Les flors han arribat a baix':'S’han acabat els tirs';
   $('result-text').textContent=final?'Has fet florir tots els jardins de Flower Bubble.':bloom?'Una nova flor s’afegeix al teu ram.':won?'El jardí torna a florir.':'Pots tornar-ho a provar tantes vegades com vulguis.';
   $('result-art').hidden=!(final||bloom);
   if(final||bloom){
@@ -240,11 +257,11 @@ async function init(){
     $('status').textContent='El jardí s’obre el 15 de desembre.';return;
   }
   try{
-    const response=await fetch('dia15/nivells.json');
+    const response=await fetch('dia15/nivells.json?v=2');
     if(!response.ok)throw Error('Nivells');
     levels=await response.json();
     if(levels.length!==100)throw Error('Nivells');
-    const art=[...flowers.map((_,i)=>'flor-'+i),...Object.values(specials),'gel','patri','jan','hulk'];
+    const art=[...flowers.map((_,i)=>'flor-'+i),...Object.values(specials),'gel','patri','jan','hulk','victor'];
     await Promise.all(art.map(async name=>{
       const img=new Image();img.src='dia15/art/'+name+'.webp';sprites.set(name,img);await img.decode();
     }));
