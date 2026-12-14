@@ -39,9 +39,6 @@ p{margin:7px 0 14px}
 #petals i:nth-child(3n){background:#ffdf9180}
 @keyframes petal{to{transform:translate(29px,470px) rotate(350deg);opacity:.2}}
 .result-art{display:block;max-width:88%;max-height:49svh;margin:4px auto;object-fit:contain}
-#gift .result-art{height:115px}
 @media(max-height:600px){header,.gamebar{min-height:36px}.controls img{width:24px;height:24px}#stage{width:min(100%,calc((100svh - 157px)*320/440))}}
 @media(prefers-reduced-motion:reduce){#petals{display:none}}
-#gift .cover{aspect-ratio:1.26;object-position:center}
-#home-gift,#selector-gift{padding-left:34px;background:#285644 url('art/icona-ram.webp') 7px center/21px auto no-repeat}
 #incoming{margin:2px 0 0;text-align:center;font-size:.74rem;color:var(--gold);font-weight:750}

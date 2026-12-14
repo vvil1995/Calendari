@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#153527">
   <title>Flower Bubble · Dia 15</title>
-  <link rel="stylesheet" href="dia15/estils.css?v=2">
-  <script type="module" src="dia15/joc.js?v=2"></script>
+  <link rel="stylesheet" href="dia15/estils.css?v=3">
+  <script type="module" src="dia15/joc.js?v=3"></script>
 </head>
 <body>
   <main>
@@ -15,6 +15,7 @@
       <h1 class="sr">Flower Bubble</h1>
       <img class="cover" src="dia15/art/portada.webp" alt="Flower Bubble">
       <p id="status" role="status">S’està obrint el jardí…</p>
+      <p>Supera els 10 primers nivells.</p>
       <button id="play" class="play" aria-label="Jugar" hidden><img src="dia15/art/jugar.webp" alt=""></button>
       <div class="actions"><button id="home-levels" hidden>Nivells</button><button id="home-gift" hidden>Veure el regal</button></div>
     </section>
@@ -43,11 +44,9 @@
       <div class="actions"><button id="action" class="gold"></button><button id="result-levels">Torna als nivells</button></div>
     </section>
     <section class="panel" id="gift" hidden>
-      <img class="cover" src="dia15/art/premi.webp" alt="El Víctor, el Jan i el Hulk entreguen un ram a la Patri">
       <div class="body">
-        <img class="result-art" src="dia15/art/ram-5.webp" alt="Ram complet de cinc flors">
-        <h1>El teu ram està complet!</h1>
-        <p>Has guanyat un ram de flors de debò. Demana-li al Víctor!</p>
+        <h1>Felicitats, t’has passat el joc!</h1>
+        <p>Ara el Víctor et donarà el teu regal.</p>
         <div class="actions"><button id="gift-next" class="gold">Continuar jugant</button><a id="gift-back" href="index.html">Tornar al calendari</a></div>
       </div>
     </section>

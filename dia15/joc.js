@@ -192,18 +192,19 @@ function fire(){
 function openGift(){screen('gift');}
 function conclude(won){
   saved.active=null;
-  const firstClear=!wins.has(level.id);
   if(won)wins.add(level.id);
   persist();sound(won?'win':'fail');
   if(won&&level.id===10){openGift();return;}
   const final=won&&level.id===100;
-  const bloom=won&&firstClear&&level.id<10&&level.id%2===0;
   $('result-title').textContent=final?'Cent jardins florits!':won?'Nivell '+level.id+' superat!':state.overflow?'Les flors han arribat a baix':'S’han acabat els tirs';
-  $('result-text').textContent=final?'Has fet florir tots els jardins de Flower Bubble.':bloom?'Una nova flor s’afegeix al teu ram.':won?'El jardí torna a florir.':'Pots tornar-ho a provar tantes vegades com vulguis.';
-  $('result-art').hidden=!(final||bloom);
-  if(final||bloom){
-    $('result-art').src='dia15/art/'+(final?'final100':'ram-'+level.id/2)+'.webp';
-    $('result-art').alt=final?'La família celebra els cent nivells al jardí':'Ram en construcció';
+  const firstTenCleared=[...wins].filter(id=>id<=10).length;
+  $('result-text').textContent=final?'Has fet florir tots els jardins de Flower Bubble.':
+    won?(level.id<10?'Has superat '+firstTenCleared+' de 10 nivells.':''):
+    'Pots tornar-ho a provar tantes vegades com vulguis.';
+  $('result-art').hidden=!final;
+  if(final){
+    $('result-art').src='dia15/art/final100.webp';
+    $('result-art').alt='La família celebra els cent nivells al jardí';
   }
   $('action').textContent=final?'Torna als nivells':won?'Següent nivell':'Torna-ho a provar';
   $('action').onclick=final?openSelector:()=>begin(level.id+(won?1:0),true);
