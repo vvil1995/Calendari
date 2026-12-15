@@ -329,7 +329,7 @@ $('sound').onclick=()=>{
   progress.sound=!progress.sound;save();$('sound').setAttribute('aria-pressed',String(progress.sound));
 };
 if(test)$('back').href='index.html?test=1';
-if(!test&&Date.now()<Date.parse('2026-12-16T00:00:00+01:00'))panel('<div class="body"><h1>La batalla dels campions</h1><p>El campionat s’obre el 16 de desembre.</p></div>');
+if(!test&&Date.now()<Date.parse('2026-12-15T00:00:00+01:00'))panel('<div class="body"><h1>La batalla dels campions</h1><p>El campionat s’obre el 16 de desembre.</p></div>');
 else {
   $('sound').hidden=false;$('sound').setAttribute('aria-pressed',String(progress.sound));
   const code=query.get('sala')?.toUpperCase();
