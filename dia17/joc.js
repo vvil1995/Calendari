@@ -1,5 +1,5 @@
 import {cells,distinctLines,clueText,culprits,placedCorrectly} from './motor.mjs?v=2';
-import {OPENING,GIFT_CODE} from './config.mjs';
+import {OPENING,GIFT_CODE} from './config.mjs?v=5';
 const $=id=>document.getElementById(id);
 const view=$('view');
 const query=new URLSearchParams(location.search);
