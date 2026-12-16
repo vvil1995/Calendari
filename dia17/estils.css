@@ -72,3 +72,6 @@ details p{padding:0 10px 6px;margin:0;font-size:.83rem}
 dialog{max-width:min(26rem,calc(100% - 24px));border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);color:var(--cream)}
 dialog::backdrop{background:#070e0cba}
 .drag-sprite{width:47px;height:47px;object-fit:contain;position:fixed;z-index:5;pointer-events:none;transform:translate(-50%,-55%);filter:drop-shadow(0 3px 4px #000a)}
+.mark-mode[aria-pressed="true"]{background:#ffdf91;color:#2d2417;border-color:#fff1b7}
+.candidates{position:absolute;top:2px;right:2px;width:62%;display:grid;grid-template-columns:repeat(var(--marks),minmax(0,1fr));gap:1px;pointer-events:none}
+.candidates img{position:static;width:100%;height:auto;aspect-ratio:1;border-radius:20%;background:#172125b0;filter:none}

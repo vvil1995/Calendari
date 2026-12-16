@@ -35,7 +35,7 @@ const ghostLines=[
  'Són gajes de l’ofici. Al pròxim capítol torno a fitxar.',
  'A la tercera va la vençuda. Espera, quants casos portem?'
 ];
-let data, current, page='home', selected=null, drag=null, suppressUntil=0, notice='', hinted=null;
+let data, current, page='home', selected=null, drag=null, suppressUntil=0, notice='', hinted=null, marking=false;
 let progress=load();
 const solved=new Set(progress.solved);
 
@@ -62,7 +62,7 @@ function draft(){
 }
 function write(html){view.innerHTML=html;}
 function go(where){
-  page=where;selected=null;notice='';hinted=null;render();
+  page=where;selected=null;notice='';hinted=null;marking=false;render();
   window.scrollTo(0,0);
 }
 function openCase(id){
@@ -114,8 +114,11 @@ function boardAndRooms(){
     if(object)content+=`<div class="square room-${room} ${borders}" aria-label="${coord} · ${escape(object.name)}">${image('obj-'+object.sprite,object.name)}</div>`;
     else{
       const name=person===-1?'':m.people[person].name;
+      const marks=d.marks?.[i]??[];
+      const names=marks.map(index=>m.people[index].name);
+      const thumbnails=marks.length?`<span class="candidates" style="--marks:${Math.min(4,Math.max(2,marks.length))}" aria-hidden="true">${marks.map(index=>image(character(index))).join('')}</span>`:'';
       content+=`<button class="square room-${room} ${borders} ${person===selected&&selected!==null?'selected':''}" data-cell="${i}" ${person>=0?`data-person="${person}"`:''}
-      aria-label="${coord} · ${escape(m.names[room])}${name?' · '+escape(name):''}" ${free.has(i)?'':'disabled'}>${person<0?'':image(character(person),name)}</button>`;
+      aria-label="${coord} · ${escape(m.names[room])}${name?' · '+escape(name):''}${names.length?' · Possibles: '+escape(names.join(', ')):''}" ${free.has(i)?'':'disabled'}>${person<0?'':image(character(person),name)}${thumbnails}</button>`;
     }
   }
   return `<div class="board-and-rooms"><div class="map" style="--cols:${m.w}">${content}</div><div class="rooms">${m.names.map((n,i)=>`<span class="room-${i}">${escape(n)}</span>`).join('')}</div></div>`;
@@ -141,6 +144,8 @@ function caseScreen(){
   </div><div class="body work">
   <p class="counter">${filled}/${m.people.length} personatges al mapa</p>
   <p class="small">Un personatge per fila i per columna, inclòs el Víctor.</p>
+  <div class="actions"><button class="mark-mode" data-action="mark-mode" aria-pressed="${marking}">Marques de prova</button></div>
+  <p id="mark-help" class="small" hidden>Selecciona un personatge i toca les caselles possibles. Torna a tocar una marca amb el mateix personatge per treure-la.</p>
   ${boardAndRooms()}<div class="people">${m.people.map((p,i)=>`<button data-person="${i}" data-tray="1" class="${selected===i?'selected':''}" aria-pressed="${selected===i}">
     ${image(character(i),'')}<span>${escape(p.name)}${i===0?'<small>Víctima</small>':''}</span></button>`).join('')}</div>
   <p class="small">Arrossega un personatge al mapa o selecciona’l i toca una casella.</p>
@@ -177,9 +182,26 @@ function updateBoard(){
   view.querySelector('.counter').textContent=filled+'/'+current.people.length+' personatges al mapa';
   for(const [action,disabled] of [['undo',!d.undo.length],['remove',selected===null||d.positions[selected]===null],['accuse',filled!==current.people.length]])
     view.querySelector(`[data-action="${action}"]`).disabled=disabled;
+  view.querySelector('[data-action="mark-mode"]').setAttribute('aria-pressed',String(marking));
+  $('mark-help').hidden=!marking;
   $('feedback').textContent=notice;
 }
+function remember(d){
+  d.undo.push({positions:d.positions,marks:d.marks});
+  if(d.undo.length>80)d.undo.shift();
+}
+function mark(person,at){
+  const d=draft();
+  const previous=d.marks?.[at]??[];
+  const next=previous.includes(person)?previous.filter(index=>index!==person):[...previous,person];
+  remember(d);
+  d.marks={...d.marks};
+  if(next.length)d.marks[at]=next;
+  else delete d.marks[at];
+  notice='';save();updateBoard();
+}
 function place(person,at){
+  if(marking&&at!==null){mark(person,at);return;}
   const d=draft();
   if(d.positions[person]===at)return;
   const next=[...d.positions];
@@ -191,7 +213,7 @@ function place(person,at){
     $('feedback').textContent=notice;
     return;
   }
-  d.undo.push(d.positions);if(d.undo.length>80)d.undo.shift();
+  remember(d);
   d.positions=next;selected=null;notice='';
   save();updateBoard();
 }
@@ -245,9 +267,15 @@ view.addEventListener('click',event=>{
     case 'continue':openCase(page==='home'&&allowed(progress.active)&&!solved.has(progress.active)?progress.active:nextCase());break;
     case 'gift':if(reward()||test)go('gift');break;
     case 'notebook':$('notebook').scrollIntoView();break;
+    case 'mark-mode':marking=!marking;notice='';updateBoard();break;
     case 'remove':if(selected!==null)place(selected,null);break;
     case 'undo':{
-      const d=draft();if(d.undo.length){d.positions=d.undo.pop();selected=null;notice='';save();updateBoard();}
+      const d=draft();if(d.undo.length){
+        const previous=d.undo.pop();
+        d.positions=previous.positions??previous;
+        d.marks=previous.marks;
+        selected=null;notice='';save();updateBoard();
+      }
       break;
     }
     case 'reset':$('reset-dialog').returnValue='cancel';$('reset-dialog').showModal();break;
