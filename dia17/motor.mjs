@@ -2,6 +2,11 @@ export const adjacent=(map,a,b)=>Math.abs(a%map.w-b%map.w)+Math.abs(Math.floor(a
 export const cells=map=>map.rooms.flatMap((room,i)=>room>=0&&!map.objects.some(o=>o.at===i)?[i]:[]);
 const col=(m,a)=>a%m.w;
 const row=(m,a)=>Math.floor(a/m.w);
+export function distinctLines(m,positions){
+  const placed=positions.filter(p=>p!==null);
+  return new Set(placed.map(p=>row(m,p))).size===placed.length&&
+    new Set(placed.map(p=>col(m,p))).size===placed.length;
+}
 const dist=(m,a,b)=>Math.abs(col(m,a)-col(m,b))+Math.abs(row(m,a)-row(m,b));
 export function holds(m,c,a,b){
   switch(c.k){
@@ -32,16 +37,16 @@ export function culprits(m,positions){
 export function placedCorrectly(m,positions){
   const valid=new Set(cells(m));
   return positions.length===m.people.length&&positions.every(p=>valid.has(p))&&
-    new Set(positions).size===positions.length&&m.clues.every(c=>holds(m,c,positions[c.a],positions[c.b]));
+    distinctLines(m,positions)&&m.clues.every(c=>holds(m,c,positions[c.a],positions[c.b]));
 }
 export function solve(m,limit=2){
   const positions=Array(m.people.length).fill(null),results=[];
   const base=cells(m);
   const links=positions.map((_,i)=>m.clues.filter(c=>c.b!==undefined&&(c.a===i||c.b===i)));
   const domains=positions.map((_,i)=>base.filter(a=>m.clues.every(c=>c.a!==i||c.b!==undefined||holds(m,c,a))));
-  const occupied=new Set();
+  const usedRows=new Set(),usedCols=new Set();
   function candidates(i){
-    return domains[i].filter(a=>!occupied.has(a)&&links[i].every(c=>{
+    return domains[i].filter(a=>!usedRows.has(row(m,a))&&!usedCols.has(col(m,a))&&links[i].every(c=>{
       const j=c.a===i?c.b:c.a, b=positions[j];
       return b===null||(c.a===i?holds(m,c,a,b):holds(m,c,b,a));
     }));
@@ -59,7 +64,10 @@ export function solve(m,limit=2){
       return;
     }
     for(const a of list){
-      positions[i]=a;occupied.add(a);visit();occupied.delete(a);positions[i]=null;
+      const y=row(m,a),x=col(m,a);
+      positions[i]=a;usedRows.add(y);usedCols.add(x);
+      visit();
+      usedRows.delete(y);usedCols.delete(x);positions[i]=null;
       if(results.length>=limit)return;
     }
   }

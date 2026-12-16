@@ -19,6 +19,7 @@ for(const [i,m] of cases.entries()){
   if(i<10)assert.equal(m.people.length,4+Math.floor(i/2));
   assert(cells(m).length>=m.people.length);
   for(const c of m.clues){
+    assert(!['line','column','next'].includes(c.k));
     assert(c.a>=0&&c.a<m.people.length);
     if(c.b!==undefined)assert(c.b>=0&&c.b<m.people.length&&c.a!==c.b);
     assert(!clueText(m,c).includes('undefined'));
@@ -29,6 +30,8 @@ for(const [i,m] of cases.entries()){
   const results=solve(m);
   assert.equal(results.length,1,'col·locació única del cas '+m.id);
   const [{positions,culprits:suspects}]=results;
+  assert.equal(new Set(positions.map(p=>p%m.w)).size,m.people.length);
+  assert.equal(new Set(positions.map(p=>Math.floor(p/m.w))).size,m.people.length);
   assert(placedCorrectly(m,positions));
   assert.equal(suspects.length,1,'culpable únic del cas '+m.id);
   assert.deepEqual(culprits(m,positions),suspects);

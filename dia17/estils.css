@@ -37,10 +37,10 @@ details p{padding:0 10px 6px;margin:0;font-size:.83rem}
 .dialogues p{display:flex;align-items:center;gap:6px}
 .portrait{width:28px;height:30px;object-fit:contain}
 .counter,.small{font-size:.84rem;margin:0 0 6px}
-.map{display:grid;grid-template-columns:20px repeat(var(--cols),minmax(0,1fr));width:min(100%,360px);margin:0 auto}
+.map{display:grid;grid-template-columns:20px repeat(var(--cols),minmax(0,1fr));width:min(100%,460px);margin:0 auto}
 .coord{display:grid;place-items:center;min-height:19px;color:#ffeab3;font-size:.72rem;font-weight:800}
-.square{display:grid;place-items:center;aspect-ratio:1;border:1px solid #fff3;border-radius:0;padding:0;min-height:0;touch-action:none}
-.square img{width:83%;height:83%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 2px #172328)}
+.square{display:grid;place-items:center;aspect-ratio:1;border:1px solid #fff3;border-radius:0;padding:0;min-height:0;min-width:0;overflow:hidden;position:relative;touch-action:none}
+.square img{position:absolute;width:83%;height:83%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 2px #172328)}
 .room-0{background:#86483f}.room-1{background:#456d53}.room-2{background:#465b80}
 .square.north{border-top:3px solid #ffe6aa}.square.south{border-bottom:3px solid #ffe6aa}
 .square.west{border-left:3px solid #ffe6aa}.square.east{border-right:3px solid #ffe6aa}

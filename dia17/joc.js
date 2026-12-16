@@ -1,4 +1,4 @@
-import {cells,clueText,culprits,placedCorrectly} from './motor.mjs';
+import {cells,distinctLines,clueText,culprits,placedCorrectly} from './motor.mjs?v=2';
 import {OPENING,GIFT_CODE} from './config.mjs';
 const $=id=>document.getElementById(id);
 const view=$('view');
@@ -42,7 +42,7 @@ const solved=new Set(progress.solved);
 function load(){
   try{
     const p=JSON.parse(localStorage.getItem(key))??{};
-    return {solved:Array.isArray(p.solved)?p.solved:[],active:Number.isInteger(p.active)?p.active:1,drafts:p.drafts??{}};
+    return {solved:Array.isArray(p.solved)?p.solved:[],active:Number.isInteger(p.active)?p.active:1,drafts:p.layout===2?p.drafts??{}:{}};
   }catch{return {solved:[],active:1,drafts:{}};}
 }
 function reward(){
@@ -51,7 +51,7 @@ function reward(){
 function save(){
   progress.solved=[...solved];
   try{
-    localStorage.setItem(key,JSON.stringify(progress));
+    localStorage.setItem(key,JSON.stringify({...progress,layout:2}));
     if(reward())localStorage.setItem(rewardKey,'1');
   }catch{ /* The current session remains available. */ }
 }
@@ -102,7 +102,7 @@ function selector(){
     <div class="case-list">${data.slice(start-1,end).map(c=>button(`<strong>${c.id}.</strong> ${escape(c.title)}`,'case-'+c.id,solved.has(c.id)?'solved':'',!allowed(c.id))).join('')}</div></details>`;
   }).join('')}</section>`);
 }
-function board(){
+function boardAndRooms(){
   const m=current,d=draft(),free=new Set(cells(m));
   let content=`<span aria-hidden="true"></span>${Array.from({length:m.w},(_,i)=>`<span class="coord">${String.fromCharCode(65+i)}</span>`).join('')}`;
   for(const [i,room] of m.rooms.entries()){
@@ -118,14 +118,14 @@ function board(){
       aria-label="${coord} · ${escape(m.names[room])}${name?' · '+escape(name):''}" ${free.has(i)?'':'disabled'}>${person<0?'':image(character(person),name)}</button>`;
     }
   }
-  return `<div class="map" style="--cols:${m.w}">${content}</div><div class="rooms">${m.names.map((n,i)=>`<span class="room-${i}">${escape(n)}</span>`).join('')}</div>`;
+  return `<div class="board-and-rooms"><div class="map" style="--cols:${m.w}">${content}</div><div class="rooms">${m.names.map((n,i)=>`<span class="room-${i}">${escape(n)}</span>`).join('')}</div></div>`;
 }
 function notebook(){
   const notes=draft().notes;
   return `<section id="notebook" class="paper body"><h2>${image('quadern','','icon')} Quadern d’investigació</h2>
   <p class="evidence">El culpable era a la mateixa habitació que el Víctor.${current.evidence?' '+escape(clueText(current,current.evidence)):''}</p>
   <ol>${current.clues.map((c,i)=>`<li class="${hinted===i?'hinted':''}"><label><input type="checkbox" data-note="${i}" ${notes.includes(i)?'checked':''}><span>${escape(clueText(current,c))}</span></label></li>`).join('')}</ol>
-  <details><summary>Com es llegeix el mapa</summary><p>Una persona per casella lliure. Les caselles amb objectes estan ocupades. Les habitacions tenen colors diferents. Les files es llegeixen de dalt a baix i les columnes, d’esquerra a dreta. «Al costat» vol dir una casella horitzontal o vertical, encara que sigui en una altra habitació. Sense diagonals. La distància és la suma dels passos horitzontals i verticals.</p></details>
+  <details><summary>Com es llegeix el mapa</summary><p>Com a màxim hi ha un personatge per fila i per columna, inclòs el Víctor. Les caselles amb objectes estan ocupades. Les habitacions tenen colors diferents. Les files es llegeixen de dalt a baix i les columnes, d’esquerra a dreta. «Al costat» vol dir una casella horitzontal o vertical, encara que sigui en una altra habitació. Sense diagonals. La distància és la suma dels passos horitzontals i verticals.</p></details>
   </section>`;
 }
 function caseScreen(){
@@ -139,7 +139,8 @@ function caseScreen(){
   <p>${image('fantasma','','portrait')} <strong>Víctor</strong> ${escape(ghostLines[(m.id-1)%10])}</p></details>
   </div><div class="body work">
   <p class="counter">${filled}/${m.people.length} personatges al mapa</p>
-  ${board()}<div class="people">${m.people.map((p,i)=>`<button data-person="${i}" data-tray="1" class="${selected===i?'selected':''}" aria-pressed="${selected===i}">
+  <p class="small">Un personatge per fila i per columna, inclòs el Víctor.</p>
+  ${boardAndRooms()}<div class="people">${m.people.map((p,i)=>`<button data-person="${i}" data-tray="1" class="${selected===i?'selected':''}" aria-pressed="${selected===i}">
     ${image(character(i),'')}<span>${escape(p.name)}${i===0?'<small>Víctima</small>':''}</span></button>`).join('')}</div>
   <p class="small">Arrossega un personatge al mapa o selecciona’l i toca una casella.</p>
   <div class="actions">${button('Desfés','undo','',!d.undo.length)}${button('Treure del mapa','remove','',selected===null||d.positions[selected]===null)}
@@ -164,8 +165,8 @@ function render(){
   ({home,selector,case:caseScreen,result,gift}[page])();
 }
 function updateBoard(){
-  const old=view.querySelector('.map');
-  if(old){old.outerHTML=board();}
+  const old=view.querySelector('.board-and-rooms');
+  if(old){old.outerHTML=boardAndRooms();}
   const d=draft();
   for(const el of view.querySelectorAll('[data-tray]')){
     const active=Number(el.dataset.person)===selected;
@@ -180,10 +181,17 @@ function updateBoard(){
 function place(person,at){
   const d=draft();
   if(d.positions[person]===at)return;
-  d.undo.push([...d.positions]);if(d.undo.length>80)d.undo.shift();
-  const old=d.positions.indexOf(at);
-  if(at!==null&&old>=0)d.positions[old]=d.positions[person];
-  d.positions[person]=at;selected=null;notice='';
+  const next=[...d.positions];
+  const old=next.indexOf(at);
+  if(at!==null&&old>=0)next[old]=next[person];
+  next[person]=at;
+  if(!distinctLines(current,next)){
+    notice='Aquesta jugada deixaria dos personatges a la mateixa fila o columna.';
+    $('feedback').textContent=notice;
+    return;
+  }
+  d.undo.push(d.positions);if(d.undo.length>80)d.undo.shift();
+  d.positions=next;selected=null;notice='';
   save();updateBoard();
 }
 view.addEventListener('pointerdown',event=>{
@@ -281,7 +289,7 @@ async function init(){
     write('<section class="panel body"><h1>Inspector Hulk</h1><p>L’arxiu s’obre el 17 de desembre.</p></section>');return;
   }
   try{
-    const response=await fetch('dia17/casos.json');
+    const response=await fetch('dia17/casos.json?v=2');
     if(!response.ok)throw Error('Casos');
     data=await response.json();
     if(data.length!==50)throw Error('Casos');
