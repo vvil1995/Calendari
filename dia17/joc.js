@@ -124,6 +124,7 @@ function notebook(){
   const notes=draft().notes;
   return `<section id="notebook" class="paper body"><h2>${image('quadern','','icon')} Quadern d’investigació</h2>
   <p class="evidence">El culpable era a la mateixa habitació que el Víctor.${current.evidence?' '+escape(clueText(current,current.evidence)):''}</p>
+  ${current.id<=4?`<p class="small">Comença per una pista que indiqui un objecte, una fila o una columna. Creua-la amb les altres pistes abans de col·locar el personatge.</p>`:''}
   <ol>${current.clues.map((c,i)=>`<li class="${hinted===i?'hinted':''}"><label><input type="checkbox" data-note="${i}" ${notes.includes(i)?'checked':''}><span>${escape(clueText(current,c))}</span></label></li>`).join('')}</ol>
   <details><summary>Com es llegeix el mapa</summary><p>Com a màxim hi ha un personatge per fila i per columna, inclòs el Víctor. Les caselles amb objectes estan ocupades. Les habitacions tenen colors diferents. Les files es llegeixen de dalt a baix i les columnes, d’esquerra a dreta. «Al costat» vol dir una casella horitzontal o vertical, encara que sigui en una altra habitació. Sense diagonals. La distància és la suma dels passos horitzontals i verticals.</p></details>
   </section>`;
@@ -289,7 +290,7 @@ async function init(){
     write('<section class="panel body"><h1>Inspector Hulk</h1><p>L’arxiu s’obre el 17 de desembre.</p></section>');return;
   }
   try{
-    const response=await fetch('dia17/casos.json?v=2');
+    const response=await fetch('dia17/casos.json?v=3');
     if(!response.ok)throw Error('Casos');
     data=await response.json();
     if(data.length!==50)throw Error('Casos');
