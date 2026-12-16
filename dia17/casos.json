@@ -1,0 +1,9516 @@
+[
+  {
+    "id": 1,
+    "title": "El sofà tenia coartada",
+    "story": "El Víctor havia amagat les últimes neules. Ara diu que ha perdut la memòria fantasmagòrica.",
+    "scene": "Casa familiar",
+    "background": 0,
+    "w": 4,
+    "h": 4,
+    "names": [
+      "Menjador",
+      "Sala",
+      "Cuina"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 7,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 6,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 3,
+        "sprite": 4,
+        "name": "Avet"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 3,
+        "v": 2
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 2
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 1
+      },
+      {
+        "k": "row",
+        "a": 0,
+        "v": 3
+      },
+      {
+        "k": "col",
+        "a": 1,
+        "v": 1
+      },
+      {
+        "k": "col",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "col",
+        "a": 2,
+        "v": 0
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": 2,
+    "title": "Un menú amb sorpresa",
+    "story": "El cambrer ha portat el compte i l’aurèola a la mateixa safata.",
+    "scene": "Restaurant",
+    "background": 1,
+    "w": 4,
+    "h": 4,
+    "names": [
+      "Sala gran",
+      "Cuina",
+      "Barra"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 3,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 7,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 14,
+        "sprite": 10,
+        "name": "Banc"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 1,
+        "v": 2
+      },
+      {
+        "k": "col",
+        "a": 2,
+        "v": 0
+      },
+      {
+        "k": "object",
+        "a": 3,
+        "v": 2
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 2
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 2
+      },
+      {
+        "k": "room",
+        "a": 3,
+        "v": 1
+      },
+      {
+        "k": "object",
+        "a": 0,
+        "v": 0
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": 3,
+    "title": "Silenci entre els prestatges",
+    "story": "El Víctor ha fet tant de soroll en ressuscitar que la bibliotecària l’ha fet callar.",
+    "scene": "Biblioteca",
+    "background": 3,
+    "w": 4,
+    "h": 4,
+    "names": [
+      "Lectura",
+      "Arxiu",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 5,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 7,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 12,
+        "sprite": 1,
+        "name": "Taula"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      }
+    ],
+    "clues": [
+      {
+        "k": "same",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "col",
+        "a": 1,
+        "v": 0
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 4,
+        "v": 2
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  },
+  {
+    "id": 4,
+    "title": "Servei d’habitacions i de fantasmes",
+    "story": "La recepció insisteix que les aparicions també han de deixar la clau.",
+    "scene": "Hotel",
+    "background": 4,
+    "w": 4,
+    "h": 4,
+    "names": [
+      "Vestíbul",
+      "Suite",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 3,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 12,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 4,
+        "sprite": 6,
+        "name": "Llit"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 5,
+    "title": "El descens del fantasma",
+    "story": "El Víctor ha canviat els esquís per una aurèola amb garantia de neu.",
+    "scene": "Estació d’esquí",
+    "background": 2,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Refugi",
+      "Lloguer",
+      "Taquilles"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 15,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 11,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 2,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 14,
+        "sprite": 11,
+        "name": "Estrella"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 3,
+        "b": 1
+      },
+      {
+        "k": "next",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 2
+      },
+      {
+        "k": "same",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 2
+    }
+  },
+  {
+    "id": 6,
+    "title": "L’oferta de l’última hora",
+    "story": "La megafonia anuncia que s’ha trobat un fantasma al passadís.",
+    "scene": "Supermercat",
+    "background": 5,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Passadís",
+      "Càmeres",
+      "Caixes"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 14,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 18,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 0,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 8,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 3
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "next",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 1
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 7,
+    "title": "Un ram poc innocent",
+    "story": "El Víctor vol flors d’agraïment per haver fet de víctima una altra vegada.",
+    "scene": "Floristeria",
+    "background": 6,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Expositor",
+      "Taller",
+      "Magatzem"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 17,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 4,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 5,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 1,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 6,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 3
+      },
+      {
+        "k": "object",
+        "a": 2,
+        "v": 0
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 8,
+    "title": "Crispetes per a un espectre",
+    "story": "Les crispetes han sobreviscut a la pel·lícula. El Víctor, de moment, no.",
+    "scene": "Cinema",
+    "background": 7,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Sala",
+      "Vestíbul",
+      "Taquilla"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 1,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 5,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 14,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 0,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 3
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 9,
+    "title": "El misteri de la paradeta",
+    "story": "Al mercat ho venen tot, fins i tot tiquets per parlar amb el Víctor.",
+    "scene": "Mercat de Nadal",
+    "background": 8,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Paradeta",
+      "Porxo",
+      "Plaça"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 13,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 6,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 11,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 16,
+        "sprite": 1,
+        "name": "Taula"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "col",
+        "a": 3,
+        "v": 4
+      },
+      {
+        "k": "next",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 1
+      },
+      {
+        "k": "row",
+        "a": 4,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "col",
+        "a": 6,
+        "v": 0
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 10,
+    "title": "La mansió de l’aurèola perduda",
+    "story": "El Víctor reclama una aurèola més gran per al seu primer cas important.",
+    "scene": "Mansió nadalenca",
+    "background": 9,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Saló",
+      "Biblioteca",
+      "Dormitori"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 8,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 18,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 10,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 0,
+        "sprite": 6,
+        "name": "Llit"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      }
+    ],
+    "clues": [
+      {
+        "k": "line",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 6,
+        "v": 2
+      },
+      {
+        "k": "object",
+        "a": 3,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "object",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "same",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "object",
+        "a": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "row",
+        "a": 3,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 1
+    }
+  },
+  {
+    "id": 11,
+    "title": "La neula que no va arribar",
+    "story": "Al menjador han quedat les molles. El Víctor assegura que eren proves pericials.",
+    "scene": "Casa familiar",
+    "background": 0,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Menjador",
+      "Sala",
+      "Cuina"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 18,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 11,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 3,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 15,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 6,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 3,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 4
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 12,
+    "title": "Un cafè per ressuscitar",
+    "story": "El cuiner li ha promès un cafè doble si torna abans de les postres.",
+    "scene": "Restaurant",
+    "background": 1,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Sala gran",
+      "Cuina",
+      "Barra"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 8,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 7,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 1,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 17,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "line",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 3
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 13,
+    "title": "El llibre amb data de retorn",
+    "story": "El préstec venç avui. El Víctor demana una pròrroga per causes espectrals.",
+    "scene": "Biblioteca",
+    "background": 3,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Lectura",
+      "Arxiu",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 5,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 19,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 6,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 17,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "line",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "next",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "different",
+        "a": 2,
+        "b": 3
+      }
+    ],
+    "evidence": {
+      "k": "next"
+    }
+  },
+  {
+    "id": 14,
+    "title": "L’ascensor no puja al cel",
+    "story": "El fantasma espera al vestíbul i remuga perquè també hi ha cua.",
+    "scene": "Hotel",
+    "background": 4,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Vestíbul",
+      "Suite",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 0,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 18,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 8,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 16,
+        "sprite": 6,
+        "name": "Llit"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      }
+    ],
+    "clues": [
+      {
+        "k": "same",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "col",
+        "a": 2,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 3
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "column",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 3,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 6
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 15,
+    "title": "Lloguer d’esquís i aurèoles",
+    "story": "El Víctor ha demanat un descompte per clients que no pesen.",
+    "scene": "Estació d’esquí",
+    "background": 2,
+    "w": 5,
+    "h": 4,
+    "names": [
+      "Refugi",
+      "Lloguer",
+      "Taquilles"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 8,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 10,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 13,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 7,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "col",
+        "a": 1,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 1
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 3
+    }
+  },
+  {
+    "id": 16,
+    "title": "Una bossa de més",
+    "story": "La caixa ha cobrat una bossa al Víctor. Ara la travessa sense obrir-la.",
+    "scene": "Supermercat",
+    "background": 5,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Passadís",
+      "Càmeres",
+      "Caixes"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 7,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 14,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 20,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 15,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      }
+    ],
+    "clues": [
+      {
+        "k": "different",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "same",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 1
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 2
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "next"
+    }
+  },
+  {
+    "id": 17,
+    "title": "El clavell testimoni",
+    "story": "El Hulk ha interrogat un clavell. El clavell ha mantingut un silenci impecable.",
+    "scene": "Floristeria",
+    "background": 6,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Expositor",
+      "Taller",
+      "Magatzem"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 19,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 8,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 18,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 11,
+        "sprite": 4,
+        "name": "Avet"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 5,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "different",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 2
+    }
+  },
+  {
+    "id": 18,
+    "title": "Una estrena d’ultratomba",
+    "story": "El fantasma vol una entrada gratis perquè ja surt als crèdits.",
+    "scene": "Cinema",
+    "background": 7,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Sala",
+      "Vestíbul",
+      "Taquilla"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 14,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 15,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 8,
+        "sprite": 3,
+        "name": "Butaca"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "column",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 5
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 19,
+    "title": "El pessebre amb cadira buida",
+    "story": "Ningú no recorda haver contractat un Víctor transparent per al pessebre.",
+    "scene": "Mercat de Nadal",
+    "background": 8,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Paradeta",
+      "Porxo",
+      "Plaça"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 13,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 18,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 3,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 15,
+        "sprite": 11,
+        "name": "Estrella"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "line",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 1
+      },
+      {
+        "k": "different",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 1
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 6,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 0
+    }
+  },
+  {
+    "id": 20,
+    "title": "Una escala per al més enllà",
+    "story": "A la mansió diuen que l’escala grinyola. La víctima insisteix que ja flota.",
+    "scene": "Mansió nadalenca",
+    "background": 9,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Saló",
+      "Biblioteca",
+      "Dormitori"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 17,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 16,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 8,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 6,
+        "sprite": 6,
+        "name": "Llit"
+      },
+      {
+        "at": 9,
+        "sprite": 0,
+        "name": "Sofà"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 6,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "object",
+        "a": 0,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 1
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 0
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 5
+      },
+      {
+        "k": "col",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 3
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 4
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  },
+  {
+    "id": 21,
+    "title": "Operació torró cruixent",
+    "story": "El Jan ha recollit totes les pistes, menys les que feien olor de torró.",
+    "scene": "Casa familiar",
+    "background": 0,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Menjador",
+      "Sala",
+      "Cuina"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 23,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 3,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 14,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 9,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 15,
+        "sprite": 7,
+        "name": "Nevera"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "column",
+        "a": 4,
+        "b": 7
+      },
+      {
+        "k": "line",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "object",
+        "a": 3,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 1
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "different",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 3
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 1
+    }
+  },
+  {
+    "id": 22,
+    "title": "La taula per a un i mig",
+    "story": "El restaurant calcula si un fantasma ha de reservar cadira.",
+    "scene": "Restaurant",
+    "background": 1,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Sala gran",
+      "Cuina",
+      "Barra"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 6,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 9,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 7,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 12,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 4,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "col",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "col",
+        "a": 6,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 0
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "object",
+        "a": 3,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 1
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 5
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 0
+    }
+  },
+  {
+    "id": 23,
+    "title": "La prestatgeria del capítol final",
+    "story": "El Víctor vol decidir el títol del llibre abans que el cas s’acabi.",
+    "scene": "Biblioteca",
+    "background": 3,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Lectura",
+      "Arxiu",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 24,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 5,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 17,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 0,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 6,
+        "sprite": 3,
+        "name": "Butaca"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 1
+      },
+      {
+        "k": "different",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "line",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 6,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "object",
+        "a": 6,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 1
+      },
+      {
+        "k": "col",
+        "a": 3,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 5
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 24,
+    "title": "La clau número tretze",
+    "story": "La recepció ha deixat una targeta nova sota una porta que el fantasma pot travessar.",
+    "scene": "Hotel",
+    "background": 4,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Vestíbul",
+      "Suite",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 3,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 5,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 11,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 13,
+        "sprite": 6,
+        "name": "Llit"
+      },
+      {
+        "at": 7,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 25,
+    "title": "El guant sense parella",
+    "story": "Ha aparegut un guant sol. El Víctor aposta que l’altre és al seu núvol.",
+    "scene": "Estació d’esquí",
+    "background": 2,
+    "w": 5,
+    "h": 5,
+    "names": [
+      "Refugi",
+      "Lloguer",
+      "Taquilles"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 22,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 2,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 13,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 11,
+        "sprite": 10,
+        "name": "Banc"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "line",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 8,
+        "v": 2
+      },
+      {
+        "k": "different",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 8,
+        "v": 2
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 8
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 1
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 2
+    }
+  },
+  {
+    "id": 26,
+    "title": "El cas del carro rebel",
+    "story": "Un carro ha marxat sol. El Hulk afirma que ell no l’ha empès amb el morro.",
+    "scene": "Supermercat",
+    "background": 5,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Passadís",
+      "Càmeres",
+      "Caixes"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 27,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 6,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 12,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 25,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 11,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 4,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 2
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "col",
+        "a": 8,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 4
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 1
+    }
+  },
+  {
+    "id": 27,
+    "title": "Un tulipà fora de lloc",
+    "story": "La florista ha anotat qui es va endur el tulipà. El Jan ha anotat qui li devia una galeta.",
+    "scene": "Floristeria",
+    "background": 6,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Expositor",
+      "Taller",
+      "Magatzem"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 20,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 4,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 14,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 15,
+        "sprite": 8,
+        "name": "Regal"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "col",
+        "a": 8,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "col",
+        "a": 5,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 2
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 5,
+        "v": 2
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 28,
+    "title": "La fila de les entrades",
+    "story": "La pantalla es va apagar just abans que el Víctor tornés a escena.",
+    "scene": "Cinema",
+    "background": 7,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Sala",
+      "Vestíbul",
+      "Taquilla"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 18,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 14,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 3,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 9,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 6,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 8,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "next",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 6,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 1
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "line",
+        "a": 4,
+        "b": 8
+      },
+      {
+        "k": "same",
+        "a": 6,
+        "b": 8
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 0
+    }
+  },
+  {
+    "id": 29,
+    "title": "Tres nadales i una absència",
+    "story": "Han cantat tres nadales. El Víctor s’ha perdut el bis per motius de guió.",
+    "scene": "Mercat de Nadal",
+    "background": 8,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Paradeta",
+      "Porxo",
+      "Plaça"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 14,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 1,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 6,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 16,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 23,
+        "sprite": 1,
+        "name": "Taula"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "column",
+        "a": 2,
+        "b": 5
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 1
+      },
+      {
+        "k": "line",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "row",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "row",
+        "a": 8,
+        "v": 3
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 8
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 3
+      },
+      {
+        "k": "object",
+        "a": 3,
+        "v": 4
+      },
+      {
+        "k": "object",
+        "a": 1,
+        "v": 0
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 1
+      },
+      {
+        "k": "line",
+        "a": 6,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 30,
+    "title": "El rellotge que marcava dos Nadals",
+    "story": "La mansió té un rellotge aturat. El fantasma diu que es va aturar per fer-li companyia.",
+    "scene": "Mansió nadalenca",
+    "background": 9,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Saló",
+      "Biblioteca",
+      "Dormitori"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 19,
+        "sprite": 6,
+        "name": "Llit"
+      },
+      {
+        "at": 4,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 7,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 15,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 21,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "different",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 5
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 0
+      },
+      {
+        "k": "row",
+        "a": 8,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "col",
+        "a": 6,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "line",
+        "a": 6,
+        "b": 8
+      }
+    ],
+    "evidence": {
+      "k": "next"
+    }
+  },
+  {
+    "id": 31,
+    "title": "Vincles de sangria de fruita",
+    "story": "Algú va moure una gerra. El Hulk ha guardat les seves opinions en un got.",
+    "scene": "Casa familiar",
+    "background": 0,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Menjador",
+      "Sala",
+      "Cuina"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 25,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 16,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 26,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 29,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 23,
+        "sprite": 4,
+        "name": "Avet"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 6,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 1
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 3
+      },
+      {
+        "k": "row",
+        "a": 0,
+        "v": 3
+      },
+      {
+        "k": "object",
+        "a": 7,
+        "v": 3
+      },
+      {
+        "k": "room",
+        "a": 1,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 8
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 7
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "id": 32,
+    "title": "La sopa de les coartades",
+    "story": "Tothom tenia una coartada i el Víctor va demanar que fos sense ceba.",
+    "scene": "Restaurant",
+    "background": 1,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Sala gran",
+      "Cuina",
+      "Barra"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 8,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 25,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 18,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 5,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 8,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "col",
+        "a": 2,
+        "v": 0
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 6
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 0
+    }
+  },
+  {
+    "id": 33,
+    "title": "Quadern de màgia sense instruccions",
+    "story": "El Jan va llegir una recepta per ressuscitar i es va saltar l’última pàgina.",
+    "scene": "Biblioteca",
+    "background": 3,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Lectura",
+      "Arxiu",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 0,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 23,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 9,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 22,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 29,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "row",
+        "a": 7,
+        "v": 4
+      },
+      {
+        "k": "col",
+        "a": 1,
+        "v": 5
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "row",
+        "a": 5,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 3,
+        "v": 3
+      },
+      {
+        "k": "object",
+        "a": 5,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "col",
+        "a": 7,
+        "v": 0
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 6,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "object",
+        "a": 8,
+        "v": 1
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 34,
+    "title": "La suite amb convidat invisible",
+    "story": "L’hotel ha cobrat un suplement per sorolls d’aurèola.",
+    "scene": "Hotel",
+    "background": 4,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Vestíbul",
+      "Suite",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 28,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 20,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 27,
+        "sprite": 6,
+        "name": "Llit"
+      },
+      {
+        "at": 9,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 7,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "object",
+        "a": 2,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "row",
+        "a": 4,
+        "v": 1
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 7,
+        "b": 8
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 8
+      },
+      {
+        "k": "column",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 7,
+        "b": 8,
+        "v": 4
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 2
+    }
+  },
+  {
+    "id": 35,
+    "title": "El telecadira dels secrets",
+    "story": "El Víctor va prometre baixar abans que tanquessin. Només va baixar el seu barret.",
+    "scene": "Estació d’esquí",
+    "background": 2,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Refugi",
+      "Lloguer",
+      "Taquilles"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 15,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 23,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 26,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 11,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 8,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "next",
+        "a": 4,
+        "b": 5
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "object",
+        "a": 2,
+        "v": 1
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 0
+      },
+      {
+        "k": "next",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "object",
+        "a": 7,
+        "v": 1
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 2
+      },
+      {
+        "k": "room",
+        "a": 5,
+        "v": 2
+      },
+      {
+        "k": "room",
+        "a": 3,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 6
+      },
+      {
+        "k": "object",
+        "a": 8,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  },
+  {
+    "id": 36,
+    "title": "El passadís dels congelats",
+    "story": "Al passadís més fred, fins i tot el fantasma ha demanat una bufanda.",
+    "scene": "Supermercat",
+    "background": 5,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Passadís",
+      "Càmeres",
+      "Caixes"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 16,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 18,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 15,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 27,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 13,
+        "sprite": 8,
+        "name": "Regal"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "column",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 7,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "next",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "object",
+        "a": 6,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "object",
+        "a": 5,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 3,
+        "v": 3
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 3
+    }
+  },
+  {
+    "id": 37,
+    "title": "La corona de pi",
+    "story": "La corona de la porta s’ha mogut una casella. El Jan ho ha marcat amb guix.",
+    "scene": "Floristeria",
+    "background": 6,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Expositor",
+      "Taller",
+      "Magatzem"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 16,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 5,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 23,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 14,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 8,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      }
+    ],
+    "clues": [
+      {
+        "k": "different",
+        "a": 5,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 9,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 8,
+        "v": 1
+      },
+      {
+        "k": "row",
+        "a": 8,
+        "v": 4
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 9
+      },
+      {
+        "k": "row",
+        "a": 3,
+        "v": 1
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 9,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 9,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "column",
+        "a": 6,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  },
+  {
+    "id": 38,
+    "title": "Seient reservat al més enllà",
+    "story": "El Víctor s’ha assegut al seu lloc habitual, però la butaca no ho ha notat.",
+    "scene": "Cinema",
+    "background": 7,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Sala",
+      "Vestíbul",
+      "Taquilla"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 28,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 27,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 3,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 24,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 23,
+        "sprite": 0,
+        "name": "Sofà"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 8,
+        "v": 2
+      },
+      {
+        "k": "column",
+        "a": 4,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 4
+      },
+      {
+        "k": "row",
+        "a": 8,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 4
+      },
+      {
+        "k": "object",
+        "a": 2,
+        "v": 4
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "line",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "above",
+        "a": 9,
+        "b": 8
+      },
+      {
+        "k": "room",
+        "a": 7,
+        "v": 1
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 39,
+    "title": "El tiquet arrugat del mercat",
+    "story": "Al tiquet hi havia una taca de xocolata i cap pista sobre les postres.",
+    "scene": "Mercat de Nadal",
+    "background": 8,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Paradeta",
+      "Porxo",
+      "Plaça"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 22,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 8,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 27,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 17,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 5,
+        "sprite": 4,
+        "name": "Avet"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      }
+    ],
+    "clues": [
+      {
+        "k": "left",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "col",
+        "a": 9,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 5,
+        "b": 9
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 1
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 6
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "k": "different",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "line",
+        "a": 5,
+        "b": 8
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "object",
+        "a": 5,
+        "v": 1
+      },
+      {
+        "k": "different",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 3
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 40,
+    "title": "L’habitació de les cortines daurades",
+    "story": "La mansió té tres cortines i, cada vegada que en mouen una, el fantasma protesta.",
+    "scene": "Mansió nadalenca",
+    "background": 9,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Saló",
+      "Biblioteca",
+      "Dormitori"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 13,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 29,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 21,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 4,
+        "sprite": 6,
+        "name": "Llit"
+      },
+      {
+        "at": 26,
+        "sprite": 0,
+        "name": "Sofà"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 6,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 5
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 8
+      },
+      {
+        "k": "different",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 8
+      },
+      {
+        "k": "same",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 5,
+        "b": 9
+      },
+      {
+        "k": "column",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 7,
+        "b": 9,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "different",
+        "a": 3,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 4
+      },
+      {
+        "k": "column",
+        "a": 3,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "next"
+    }
+  },
+  {
+    "id": 41,
+    "title": "El comandament perdut",
+    "story": "Tothom buscava el comandament. El Víctor només volia canviar de dimensió.",
+    "scene": "Casa familiar",
+    "background": 0,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Menjador",
+      "Sala",
+      "Cuina"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 17,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 26,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 21,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 29,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 11,
+        "sprite": 1,
+        "name": "Taula"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      }
+    ],
+    "clues": [
+      {
+        "k": "col",
+        "a": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 6,
+        "v": 3
+      },
+      {
+        "k": "col",
+        "a": 7,
+        "v": 0
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 5
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 2
+      },
+      {
+        "k": "col",
+        "a": 3,
+        "v": 1
+      },
+      {
+        "k": "room",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "k": "above",
+        "a": 4,
+        "b": 2
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 8
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 4
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  },
+  {
+    "id": 42,
+    "title": "El compte per a dos mons",
+    "story": "El restaurant no sap si ha de cobrar el fantasma en aquesta moneda.",
+    "scene": "Restaurant",
+    "background": 1,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Sala gran",
+      "Cuina",
+      "Barra"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 28,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 13,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 3,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 20,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 14,
+        "sprite": 3,
+        "name": "Butaca"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 8,
+        "v": 1
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 7,
+        "b": 9
+      },
+      {
+        "k": "col",
+        "a": 2,
+        "v": 0
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "col",
+        "a": 4,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "same",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "above",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 6,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 9,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 0
+      },
+      {
+        "k": "column",
+        "a": 0,
+        "b": 9
+      },
+      {
+        "k": "object",
+        "a": 1,
+        "v": 3
+      },
+      {
+        "k": "column",
+        "a": 3,
+        "b": 6
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 43,
+    "title": "La sala dels diccionaris",
+    "story": "S’ha obert un diccionari a «ressuscitar». El Víctor diu que ell fa pràctiques.",
+    "scene": "Biblioteca",
+    "background": 3,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Lectura",
+      "Arxiu",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 4,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 3,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 26,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 0,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 28,
+        "sprite": 1,
+        "name": "Taula"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 2
+      },
+      {
+        "k": "different",
+        "a": 6,
+        "b": 9
+      },
+      {
+        "k": "object",
+        "a": 4,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 9
+      },
+      {
+        "k": "different",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "left",
+        "a": 9,
+        "b": 3
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 9
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 5
+      },
+      {
+        "k": "room",
+        "a": 1,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 6
+      },
+      {
+        "k": "row",
+        "a": 5,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 8,
+        "b": 9
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "same",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 0,
+        "b": 8
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 44,
+    "title": "L’última maleta",
+    "story": "La maleta del Víctor pesa menys cada cop que torna a l’hotel.",
+    "scene": "Hotel",
+    "background": 4,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Vestíbul",
+      "Suite",
+      "Recepció"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 23,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 12,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 4,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 16,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 13,
+        "sprite": 9,
+        "name": "Taulell"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      }
+    ],
+    "clues": [
+      {
+        "k": "line",
+        "a": 1,
+        "b": 9
+      },
+      {
+        "k": "same",
+        "a": 2,
+        "b": 8
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 3,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 1
+      },
+      {
+        "k": "column",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "object",
+        "a": 6,
+        "v": 2
+      },
+      {
+        "k": "line",
+        "a": 5,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 5,
+        "b": 0
+      },
+      {
+        "k": "row",
+        "a": 4,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "row",
+        "a": 0,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 8,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 9
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 9,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 7,
+        "v": 2
+      }
+    ],
+    "evidence": {
+      "k": "line"
+    }
+  },
+  {
+    "id": 45,
+    "title": "La petjada número zero",
+    "story": "Un fantasma sense pes és una mala notícia per a un inspector de rastres.",
+    "scene": "Estació d’esquí",
+    "background": 2,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Refugi",
+      "Lloguer",
+      "Taquilles"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 4,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 10,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 5,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 7,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 21,
+        "sprite": 4,
+        "name": "Avet"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      }
+    ],
+    "clues": [
+      {
+        "k": "object",
+        "a": 4,
+        "v": 3
+      },
+      {
+        "k": "next",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 0
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "row",
+        "a": 7,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 7,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 9,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 8,
+        "v": 1
+      },
+      {
+        "k": "row",
+        "a": 5,
+        "v": 4
+      },
+      {
+        "k": "col",
+        "a": 7,
+        "v": 0
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 2,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 9,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 8,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 8
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 1
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 1
+    }
+  },
+  {
+    "id": 46,
+    "title": "L’últim tiquet de caixa",
+    "story": "El Jan va escanejar un regal i va obtenir un «bip» de l’altre món.",
+    "scene": "Supermercat",
+    "background": 5,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Passadís",
+      "Càmeres",
+      "Caixes"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 4,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 8,
+        "sprite": 7,
+        "name": "Nevera"
+      },
+      {
+        "at": 7,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 5,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 16,
+        "sprite": 8,
+        "name": "Regal"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      }
+    ],
+    "clues": [
+      {
+        "k": "distance",
+        "a": 7,
+        "b": 8,
+        "v": 1
+      },
+      {
+        "k": "left",
+        "a": 9,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 4,
+        "b": 0
+      },
+      {
+        "k": "different",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 5,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "above",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "next",
+        "a": 4,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 8,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 6,
+        "v": 4
+      },
+      {
+        "k": "different",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 2,
+        "v": 4
+      },
+      {
+        "k": "next",
+        "a": 0,
+        "b": 1
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 47,
+    "title": "El gerro dels encarregats",
+    "story": "Només tres persones tenien permís per tocar el gerro. El Hulk s’hi va afegir amb una pota.",
+    "scene": "Floristeria",
+    "background": 6,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Expositor",
+      "Taller",
+      "Magatzem"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 27,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      },
+      {
+        "at": 24,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 29,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 6,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 23,
+        "sprite": 8,
+        "name": "Regal"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 7,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 5,
+        "b": 8
+      },
+      {
+        "k": "same",
+        "a": 6,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 4
+      },
+      {
+        "k": "column",
+        "a": 2,
+        "b": 4
+      },
+      {
+        "k": "above",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 5,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 1
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 7
+      },
+      {
+        "k": "different",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 9,
+        "v": 1
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 3
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 9
+      },
+      {
+        "k": "row",
+        "a": 8,
+        "v": 2
+      }
+    ],
+    "evidence": {
+      "k": "distance",
+      "v": 2
+    }
+  },
+  {
+    "id": 48,
+    "title": "La pantalla número cinc",
+    "story": "Entre els tràilers es va projectar el retorn del Víctor, sense subtítols.",
+    "scene": "Cinema",
+    "background": 7,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Sala",
+      "Vestíbul",
+      "Taquilla"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 29,
+        "sprite": 3,
+        "name": "Butaca"
+      },
+      {
+        "at": 22,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 26,
+        "sprite": 10,
+        "name": "Banc"
+      },
+      {
+        "at": 10,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 25,
+        "sprite": 2,
+        "name": "Llum"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      }
+    ],
+    "clues": [
+      {
+        "k": "next",
+        "a": 4,
+        "b": 6
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "above",
+        "a": 6,
+        "b": 4
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 3,
+        "v": 3
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 7
+      },
+      {
+        "k": "left",
+        "a": 9,
+        "b": 5
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 1,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 5,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 7
+      },
+      {
+        "k": "same",
+        "a": 5,
+        "b": 9
+      },
+      {
+        "k": "next",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 9,
+        "v": 3
+      },
+      {
+        "k": "distance",
+        "a": 7,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 5
+      },
+      {
+        "k": "object",
+        "a": 2,
+        "v": 1
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 3
+    }
+  },
+  {
+    "id": 49,
+    "title": "La llum que faltava al mercat",
+    "story": "Tothom buscava una bombeta. El Víctor va oferir l’aurèola com a substitució.",
+    "scene": "Mercat de Nadal",
+    "background": 8,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Paradeta",
+      "Porxo",
+      "Plaça"
+    ],
+    "rooms": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 20,
+        "sprite": 9,
+        "name": "Taulell"
+      },
+      {
+        "at": 27,
+        "sprite": 1,
+        "name": "Taula"
+      },
+      {
+        "at": 22,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 3,
+        "sprite": 8,
+        "name": "Regal"
+      },
+      {
+        "at": 1,
+        "sprite": 11,
+        "name": "Estrella"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Ferran",
+        "sprite": 9
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      },
+      {
+        "name": "Oriol",
+        "sprite": 7
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      }
+    ],
+    "clues": [
+      {
+        "k": "next",
+        "a": 1,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "above",
+        "a": 0,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 9,
+        "b": 4
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 2,
+        "b": 0
+      },
+      {
+        "k": "left",
+        "a": 7,
+        "b": 1
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 0,
+        "b": 8,
+        "v": 4
+      },
+      {
+        "k": "same",
+        "a": 6,
+        "b": 7
+      },
+      {
+        "k": "distance",
+        "a": 6,
+        "b": 9,
+        "v": 4
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "same",
+        "a": 3,
+        "b": 5
+      },
+      {
+        "k": "row",
+        "a": 2,
+        "v": 4
+      },
+      {
+        "k": "object",
+        "a": 5,
+        "v": 1
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 5,
+        "v": 3
+      },
+      {
+        "k": "line",
+        "a": 4,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 3,
+        "b": 9
+      }
+    ],
+    "evidence": {
+      "k": "object",
+      "v": 1
+    }
+  },
+  {
+    "id": 50,
+    "title": "El gran retorn del Víctor",
+    "story": "El Víctor jura que és la darrera resurrecció de la temporada. La Patri demana que consti en acta.",
+    "scene": "Mansió nadalenca",
+    "background": 9,
+    "w": 6,
+    "h": 5,
+    "names": [
+      "Saló",
+      "Biblioteca",
+      "Dormitori"
+    ],
+    "rooms": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "objects": [
+      {
+        "at": 7,
+        "sprite": 2,
+        "name": "Llum"
+      },
+      {
+        "at": 12,
+        "sprite": 0,
+        "name": "Sofà"
+      },
+      {
+        "at": 29,
+        "sprite": 11,
+        "name": "Estrella"
+      },
+      {
+        "at": 28,
+        "sprite": 4,
+        "name": "Avet"
+      },
+      {
+        "at": 10,
+        "sprite": 5,
+        "name": "Prestatgeria"
+      }
+    ],
+    "people": [
+      {
+        "name": "Víctor",
+        "sprite": -1
+      },
+      {
+        "name": "Aina",
+        "sprite": 10
+      },
+      {
+        "name": "Pau",
+        "sprite": 5
+      },
+      {
+        "name": "Pol",
+        "sprite": 11
+      },
+      {
+        "name": "Marc",
+        "sprite": 3
+      },
+      {
+        "name": "Marta",
+        "sprite": 0
+      },
+      {
+        "name": "Laura",
+        "sprite": 4
+      },
+      {
+        "name": "Jordi",
+        "sprite": 1
+      },
+      {
+        "name": "Clara",
+        "sprite": 8
+      },
+      {
+        "name": "Anna",
+        "sprite": 2
+      },
+      {
+        "name": "Núria",
+        "sprite": 6
+      }
+    ],
+    "clues": [
+      {
+        "k": "above",
+        "a": 5,
+        "b": 7
+      },
+      {
+        "k": "next",
+        "a": 2,
+        "b": 6
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 8,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 4
+      },
+      {
+        "k": "line",
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": "left",
+        "a": 6,
+        "b": 2
+      },
+      {
+        "k": "distance",
+        "a": 1,
+        "b": 4,
+        "v": 3
+      },
+      {
+        "k": "above",
+        "a": 10,
+        "b": 6
+      },
+      {
+        "k": "left",
+        "a": 8,
+        "b": 3
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 7,
+        "v": 4
+      },
+      {
+        "k": "distance",
+        "a": 4,
+        "b": 9,
+        "v": 1
+      },
+      {
+        "k": "line",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "k": "above",
+        "a": 3,
+        "b": 10
+      },
+      {
+        "k": "distance",
+        "a": 3,
+        "b": 7,
+        "v": 3
+      },
+      {
+        "k": "col",
+        "a": 5,
+        "v": 5
+      },
+      {
+        "k": "room",
+        "a": 0,
+        "v": 0
+      },
+      {
+        "k": "different",
+        "a": 6,
+        "b": 9
+      },
+      {
+        "k": "distance",
+        "a": 2,
+        "b": 7,
+        "v": 2
+      },
+      {
+        "k": "column",
+        "a": 1,
+        "b": 10
+      },
+      {
+        "k": "above",
+        "a": 7,
+        "b": 10
+      },
+      {
+        "k": "left",
+        "a": 1,
+        "b": 7
+      }
+    ],
+    "evidence": {
+      "k": "column"
+    }
+  }
+]
