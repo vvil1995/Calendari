@@ -95,6 +95,24 @@
         "k": "left",
         "a": 2,
         "b": 1
+      },
+      {
+        "k": "room",
+        "v": 0,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 3,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 0,
+        "a": 2,
+        "guide": true
       }
     ],
     "evidence": null
@@ -195,6 +213,18 @@
         "k": "different",
         "a": 1,
         "b": 3
+      },
+      {
+        "k": "row",
+        "a": 0,
+        "v": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "a": 1,
+        "v": 0,
+        "guide": true
       }
     ],
     "evidence": null
@@ -321,6 +351,48 @@
         "k": "room",
         "a": 3,
         "v": 1
+      },
+      {
+        "k": "col",
+        "v": 2,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 0,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 1,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 4,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 3,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 2,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 2,
+        "a": 2,
+        "guide": true
       }
     ],
     "evidence": null
@@ -446,6 +518,30 @@
         "k": "different",
         "a": 0,
         "b": 2
+      },
+      {
+        "k": "col",
+        "v": 1,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 4,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 1,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 3,
+        "a": 3,
+        "guide": true
       }
     ],
     "evidence": {
@@ -610,6 +706,66 @@
         "k": "above",
         "a": 2,
         "b": 3
+      },
+      {
+        "k": "col",
+        "v": 3,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 2,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 0,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 4,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 1,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 0,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 4,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 5,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 1,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 3,
+        "a": 4,
+        "guide": true
       }
     ],
     "evidence": {
@@ -766,6 +922,66 @@
         "a": 1,
         "b": 4,
         "v": 3
+      },
+      {
+        "k": "col",
+        "v": 3,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 1,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 4,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 4,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 2,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 2,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 3,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 1,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 0,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 5,
+        "a": 4,
+        "guide": true
       }
     ],
     "evidence": {
@@ -939,6 +1155,72 @@
         "a": 0,
         "b": 6,
         "v": 2
+      },
+      {
+        "k": "row",
+        "v": 3,
+        "a": 0,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 6,
+        "a": 3,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 1,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 5,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 0,
+        "a": 4,
+        "guide": true
+      },
+      {
+        "k": "room",
+        "v": 2,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 2,
+        "a": 1,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 0,
+        "a": 5,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 5,
+        "a": 5,
+        "guide": true
+      },
+      {
+        "k": "row",
+        "v": 4,
+        "a": 2,
+        "guide": true
+      },
+      {
+        "k": "col",
+        "v": 1,
+        "a": 2,
+        "guide": true
       }
     ],
     "evidence": {
