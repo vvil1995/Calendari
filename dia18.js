@@ -1,0 +1,132 @@
+const query = new URLSearchParams(location.search);
+const test = query.get('test') === '1';
+const key = test ? 'penjat18-test' : 'penjat18';
+const completion = test ? 'opened-18-test' : 'opened-18';
+const opening = Date.parse('2026-12-18T00:00:00+01:00');
+const goal = 10;
+const limit = 7;
+const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ'];
+const $ = id => document.getElementById(id);
+const read = key => {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+};
+const fold = text => text.toUpperCase().replaceAll('Ç', '§').normalize('NFD')
+  .replace(/\p{M}/gu, '').replaceAll('§', 'Ç');
+let pool;
+let state;
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    if (state.wins >= goal) localStorage.setItem(completion, '1');
+  } catch { /* Continue in this session if storage is unavailable. */ }
+}
+
+function newRound() {
+  const tried = new Set(state.history.map(fold));
+  const available = pool.filter(word => !tried.has(fold(word)));
+  if (!available.length) state.history = [];
+  const choices = available.length ? available : pool;
+  state.word = choices[Math.floor(Math.random() * choices.length)];
+  state.history.push(state.word);
+  state.guesses = [];
+  state.result = '';
+  save();
+}
+
+function misses() {
+  return state.guesses.filter(letter => !fold(state.word).includes(letter)).length;
+}
+
+function guess(letter) {
+  if (!state || state.result || state.wins >= goal || !alphabet.includes(letter) || state.guesses.includes(letter)) return;
+  state.guesses.push(letter);
+  if ([...fold(state.word)].every(c => state.guesses.includes(c))) {
+    state.wins++;
+    state.result = 'won';
+  } else if (misses() === limit) {
+    state.result = 'lost';
+  }
+  save();
+  render();
+}
+
+function showGift() {
+  $('game').hidden = true;
+  $('message').hidden = true;
+  $('gift').hidden = false;
+}
+
+function render() {
+  $('game').hidden = false;
+  $('message').textContent = 'Encerta deu paraules per desbloquejar el regal.';
+  $('score').textContent = state.wins + ' de ' + goal + ' paraules encertades';
+  $('progress').value = state.wins;
+  const word = [...state.word.toUpperCase()];
+  const content = word.map(c => state.result || state.guesses.includes(fold(c)) ? c : '');
+  $('word').replaceChildren(...content.map(c => {
+    const cell = document.createElement('span');
+    cell.textContent = c;
+    return cell;
+  }));
+  $('word').setAttribute('aria-label', content.map(c => c || 'lletra oculta').join(', '));
+  const wrong = misses();
+  document.querySelectorAll('[data-part]').forEach(part => { part.style.display = Number(part.dataset.part) > wrong ? 'none' : ''; });
+  $('status').textContent = state.result === 'won' ? 'Paraula encertada!' :
+    state.result === 'lost' ? 'Aquesta se t’ha escapat.' : 'Errors: ' + wrong + ' de ' + limit;
+  $('keyboard').hidden = Boolean(state.result);
+  for (const button of $('keyboard').children) {
+    const letter = button.textContent;
+    button.disabled = state.guesses.includes(letter);
+    button.className = button.disabled ? (fold(state.word).includes(letter) ? 'good' : 'bad') : '';
+  }
+  $('next').hidden = !state.result;
+  $('next').textContent = state.wins >= goal ? 'Veure el regal' : 'Paraula següent';
+}
+
+async function start() {
+  $('retry').hidden = true;
+  if (!test && Date.now() < opening) {
+    $('message').textContent = 'Aquesta finestreta s’obre el 18 de desembre.';
+    return;
+  }
+  if (test && query.get('premi') === '1') { showGift(); return; }
+  state = read(key) ?? { wins: 0, history: [], guesses: [], word: '', result: '' };
+  if (read(completion) === 1 || state.wins >= goal) { save(); showGift(); return; }
+  try {
+    const response = await fetch('wordle-solucions.json');
+    if (!response.ok) throw Error('Banc de paraules no disponible');
+    const words = Object.values(await response.json()).flat();
+    pool = [...new Map(words.filter(word => typeof word === 'string' && /^[A-ZÇ]{4,8}$/.test(fold(word)))
+      .map(word => [fold(word), word])).values()];
+    if (pool.length < goal) throw Error('Banc de paraules insuficient');
+  } catch {
+    $('message').textContent = 'No s’han pogut carregar les paraules.';
+    $('retry').hidden = false;
+    return;
+  }
+  if (!state.word) newRound();
+  render();
+}
+
+if (test) {
+  $('back').href = 'index.html?test=1';
+  $('gift-back').href = 'index.html?test=1';
+}
+for (const letter of alphabet) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = letter;
+  button.addEventListener('click', () => guess(letter));
+  $('keyboard').append(button);
+}
+$('retry').addEventListener('click', start);
+$('next').addEventListener('click', () => {
+  if (state.wins >= goal) showGift();
+  else if (state.result) { newRound(); render(); }
+});
+document.addEventListener('keydown', event => {
+  if ($('game').hidden || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  guess(fold(event.key));
+});
+start();

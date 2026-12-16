@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183732">
+<title>El penjat · Dia 18</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#183732;color:#fdf1d9;font:1rem system-ui,sans-serif}
+main{width:min(100%,36rem);margin:auto;padding:1rem}
+a{color:inherit;text-underline-offset:.2em}
+header{display:flex;justify-content:space-between;gap:1em;font-size:.88rem;margin-bottom:1.2rem}
+article{background:#ffefd3;color:#31271f;text-align:center;border-radius:1.1rem;padding:1.1rem;border:3px double #b68840}
+h1,h2{font-family:Georgia,serif;margin:.3rem 0 .7rem} h1{font-size:clamp(2rem,8vw,3rem)}
+p{margin:.65rem 0}
+progress{width:100%;height:.65rem;accent-color:#38684f}
+svg{display:block;width:8rem;height:8rem;margin:.5rem auto;color:#784f36}
+.word{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.75rem 0;font:bold clamp(1.3rem,6vw,2rem) Georgia,serif;letter-spacing:.03em}
+.word span{width:1.25em;min-height:1.35em;border-bottom:2px solid #94643d}
+#keyboard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+button{min-height:44px;border:1px solid #8e6e42;background:#fffbef;color:#30251d;border-radius:.5rem;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+button.good{background:#c9e5cd;color:#234332}button.bad{background:#ecd3cb;color:#632c24}
+button:disabled{opacity:.72;cursor:default}
+.primary{padding:.55rem 1rem;background:#204c3e;color:white}
+#status{min-height:1.4em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<header><a id="back" href="index.html">← Calendari</a><span>24 dies junts · Dia 18</span></header>
+<article>
+<h1>El penjat</h1>
+<p id="message" role="status">Carregant les paraules…</p>
+<button id="retry" class="primary" hidden>Torna-ho a provar</button>
+<section id="game" aria-label="Partida" hidden>
+<p id="score"></p><progress id="progress" max="10" aria-label="Paraules encertades"></progress>
+<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+<path d="M12 111H63M28 110V10H86V25M28 30L48 10"/>
+<circle data-part="1" cx="86" cy="36" r="10"/><path data-part="2" d="M86 46V78"/><path data-part="3" d="M86 55L69 66"/><path data-part="4" d="M86 55L103 66"/><path data-part="5" d="M86 78L72 99"/><path data-part="6" d="M86 78L100 99"/><path data-part="7" d="M70 101H67M102 101H105"/>
+</svg>
+<div id="word" class="word"></div>
+<p id="status" role="status"></p>
+<div id="keyboard" aria-label="Teclat"></div>
+<button id="next" class="primary" hidden>Paraula següent</button>
+</section>
+<section id="gift" hidden>
+<h2>Deu paraules encertades!</h2>
+<p>Patri, has desbloquejat el teu regal. Avui t’espera un llibre!</p>
+<a id="gift-back" href="index.html">Torna al calendari</a>
+</section>
+</article></main>
+<script type="module" src="dia18.js"></script>
+</body></html>
