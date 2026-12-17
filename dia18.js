@@ -3,7 +3,7 @@ const test = query.get('test') === '1';
 const previewGift = test && query.get('premi') === '1';
 const key = test ? 'penjat18-test' : 'penjat18';
 const completion = test ? 'opened-18-test' : 'opened-18';
-const opening = Date.parse('2026-12-18T00:00:00+01:00');
+const opening = Date.parse('2026-12-17T00:00:00+01:00');
 const goal = 10;
 const limit = 7;
 const lengths = [[7], [5], [8], [6], [9], [4], [10], [7, 8], [11], [12, 13, 14]];
@@ -97,7 +97,7 @@ function render() {
 
 function open() {
   if (!test && Date.now() < opening) {
-    $('message').textContent = 'Aquesta finestreta s’obre el 18 de desembre.';
+    $('message').textContent = 'Aquesta finestreta s’obre el 17 de desembre.';
     return;
   }
   state = (previewGift ? null : read(key)) ??
