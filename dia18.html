@@ -16,14 +16,15 @@ h1,h2{font-family:Georgia,serif;margin:.3rem 0 .7rem} h1{font-size:clamp(2rem,8v
 p{margin:.65rem 0}
 progress{width:100%;height:.65rem;accent-color:#38684f}
 svg{display:block;width:8rem;height:8rem;margin:.5rem auto;color:#784f36}
-.word{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.75rem 0;font:bold clamp(1.3rem,6vw,2rem) Georgia,serif;letter-spacing:.03em}
-.word span{width:1.25em;min-height:1.35em;border-bottom:2px solid #94643d}
+.word{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1.15em));justify-content:center;gap:clamp(.14rem,1vw,.3rem);margin:.75rem 0;font:bold clamp(.9rem,4vw,2rem) Georgia,serif}
+.word span{min-width:0;min-height:1.35em;border-bottom:2px solid #94643d}
 #keyboard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
 button{min-height:44px;border:1px solid #8e6e42;background:#fffbef;color:#30251d;border-radius:.5rem;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
 button.good{background:#c9e5cd;color:#234332}button.bad{background:#ecd3cb;color:#632c24}
 button:disabled{opacity:.72;cursor:default}
 .primary{padding:.55rem 1rem;background:#204c3e;color:white}
 #status{min-height:1.4em}
+.illustration{display:block;width:100%;height:auto;border-radius:.65rem;margin:.65rem 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -34,6 +35,7 @@ button:disabled{opacity:.72;cursor:default}
 <p id="message" role="status">Carregant les paraules…</p>
 <button id="retry" class="primary" hidden>Torna-ho a provar</button>
 <section id="game" aria-label="Partida" hidden>
+<img class="illustration" src="dia18-familia.webp" width="1000" height="333" alt="La Patri, el Víctor, el Jan i el Hulk juguen amb lletres a la biblioteca">
 <p id="score"></p><progress id="progress" max="10" aria-label="Paraules encertades"></progress>
 <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
 <path d="M12 111H63M28 110V10H86V25M28 30L48 10"/>
@@ -46,9 +48,10 @@ button:disabled{opacity:.72;cursor:default}
 </section>
 <section id="gift" hidden>
 <h2>Deu paraules encertades!</h2>
+<img class="illustration" src="dia18-regal.webp" width="1000" height="333" alt="La família entrega a la Patri un llibre embolicat">
 <p>Patri, has desbloquejat el teu regal. Avui t’espera un llibre!</p>
 <a id="gift-back" href="index.html">Torna al calendari</a>
 </section>
 </article></main>
-<script type="module" src="dia18.js"></script>
+<script type="module" src="dia18.js?v=2"></script>
 </body></html>

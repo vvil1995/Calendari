@@ -5,6 +5,7 @@ const completion = test ? 'opened-18-test' : 'opened-18';
 const opening = Date.parse('2026-12-18T00:00:00+01:00');
 const goal = 10;
 const limit = 7;
+const lengths = [[7], [5], [8], [6], [9], [4], [10], [7, 8], [11], [12, 13, 14]];
 const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ'];
 const $ = id => document.getElementById(id);
 const read = key => {
@@ -12,6 +13,7 @@ const read = key => {
 };
 const fold = text => text.toUpperCase().replaceAll('Ç', '§').normalize('NFD')
   .replace(/\p{M}/gu, '').replaceAll('§', 'Ç');
+const letters = word => fold(word).replaceAll('·', '');
 let pool;
 let state;
 
@@ -26,7 +28,10 @@ function newRound() {
   const tried = new Set(state.history.map(fold));
   const available = pool.filter(word => !tried.has(fold(word)));
   if (!available.length) state.history = [];
-  const choices = available.length ? available : pool;
+  const source = available.length ? available : pool;
+  const preferred = lengths[state.history.length % lengths.length];
+  const matched = source.filter(word => preferred.includes(letters(word).length));
+  const choices = matched.length ? matched : source;
   state.word = choices[Math.floor(Math.random() * choices.length)];
   state.history.push(state.word);
   state.guesses = [];
@@ -41,7 +46,7 @@ function misses() {
 function guess(letter) {
   if (!state || state.result || state.wins >= goal || !alphabet.includes(letter) || state.guesses.includes(letter)) return;
   state.guesses.push(letter);
-  if ([...fold(state.word)].every(c => state.guesses.includes(c))) {
+  if ([...letters(state.word)].every(c => state.guesses.includes(c))) {
     state.wins++;
     state.result = 'won';
   } else if (misses() === limit) {
@@ -63,7 +68,8 @@ function render() {
   $('score').textContent = state.wins + ' de ' + goal + ' paraules encertades';
   $('progress').value = state.wins;
   const word = [...state.word.toUpperCase()];
-  const content = word.map(c => state.result || state.guesses.includes(fold(c)) ? c : '');
+  const content = word.map(c => c === '·' || state.result || state.guesses.includes(fold(c)) ? c : '');
+  $('word').style.setProperty('--cells', word.length);
   $('word').replaceChildren(...content.map(c => {
     const cell = document.createElement('span');
     cell.textContent = c;
@@ -94,10 +100,14 @@ async function start() {
   state = read(key) ?? { wins: 0, history: [], guesses: [], word: '', result: '' };
   if (read(completion) === 1 || state.wins >= goal) { save(); showGift(); return; }
   try {
-    const response = await fetch('wordle-solucions.json');
-    if (!response.ok) throw Error('Banc de paraules no disponible');
-    const words = Object.values(await response.json()).flat();
-    pool = [...new Map(words.filter(word => typeof word === 'string' && /^[A-ZÇ]{4,8}$/.test(fold(word)))
+    const [existing, extra] = await Promise.all([
+      fetch('wordle-solucions.json'),
+      fetch('dia18-paraules.txt')
+    ]);
+    if (!existing.ok || !extra.ok) throw Error('Banc de paraules no disponible');
+    const words = [...Object.values(await existing.json()).flat(), ...(await extra.text()).trim().split(/\s+/)];
+    pool = [...new Map(words.filter(word => typeof word === 'string' &&
+      /^(?:[A-ZÇ]|L·L)+$/.test(fold(word)) && /^[A-ZÇ]{4,14}$/.test(letters(word)))
       .map(word => [fold(word), word])).values()];
     if (pool.length < goal) throw Error('Banc de paraules insuficient');
   } catch {
