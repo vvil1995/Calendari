@@ -34,8 +34,13 @@ button:disabled{opacity:.72;cursor:default}
 <h1>El penjat</h1>
 <p id="message" role="status">Carregant les paraules…</p>
 <button id="retry" class="primary" hidden>Torna-ho a provar</button>
-<section id="game" aria-label="Partida" hidden>
+<section id="intro" aria-label="Com es juga" hidden>
 <img class="illustration" src="dia18-familia.webp" width="1000" height="333" alt="La Patri, el Víctor, el Jan i el Hulk juguen amb lletres a la biblioteca">
+<p>Tria lletres per descobrir la paraula amagada. Tens fins a set errors per ronda i jugues sense pistes.</p>
+<p>Encerta deu paraules per desbloquejar el regal. Si esgotes els intents, passes a una altra paraula i conserves els encerts.</p>
+<button id="play" class="primary" type="button">Jugar</button>
+</section>
+<section id="game" aria-label="Partida" hidden>
 <p id="score"></p><progress id="progress" max="10" aria-label="Paraules encertades"></progress>
 <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
 <path d="M12 111H63M28 110V10H86V25M28 30L48 10"/>
@@ -53,5 +58,5 @@ button:disabled{opacity:.72;cursor:default}
 <a id="gift-back" href="index.html">Torna al calendari</a>
 </section>
 </article></main>
-<script type="module" src="dia18.js?v=2"></script>
+<script type="module" src="dia18.js?v=3"></script>
 </body></html>

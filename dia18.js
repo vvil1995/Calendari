@@ -64,7 +64,7 @@ function showGift() {
 
 function render() {
   $('game').hidden = false;
-  $('message').textContent = 'Encerta deu paraules per desbloquejar el regal.';
+  $('message').hidden = true;
   $('score').textContent = state.wins + ' de ' + goal + ' paraules encertades';
   $('progress').value = state.wins;
   const word = [...state.word.toUpperCase()];
@@ -90,8 +90,7 @@ function render() {
   $('next').textContent = state.wins >= goal ? 'Veure el regal' : 'Paraula següent';
 }
 
-async function start() {
-  $('retry').hidden = true;
+function open() {
   if (!test && Date.now() < opening) {
     $('message').textContent = 'Aquesta finestreta s’obre el 18 de desembre.';
     return;
@@ -99,6 +98,15 @@ async function start() {
   if (test && query.get('premi') === '1') { showGift(); return; }
   state = read(key) ?? { wins: 0, history: [], guesses: [], word: '', result: '' };
   if (read(completion) === 1 || state.wins >= goal) { save(); showGift(); return; }
+  $('message').hidden = true;
+  $('intro').hidden = false;
+}
+
+async function start() {
+  $('intro').hidden = true;
+  $('retry').hidden = true;
+  $('message').hidden = false;
+  $('message').textContent = 'Carregant les paraules…';
   try {
     const [existing, extra] = await Promise.all([
       fetch('wordle-solucions.json'),
@@ -130,6 +138,7 @@ for (const letter of alphabet) {
   button.addEventListener('click', () => guess(letter));
   $('keyboard').append(button);
 }
+$('play').addEventListener('click', start);
 $('retry').addEventListener('click', start);
 $('next').addEventListener('click', () => {
   if (state.wins >= goal) showGift();
@@ -139,4 +148,4 @@ document.addEventListener('keydown', event => {
   if ($('game').hidden || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   guess(fold(event.key));
 });
-start();
+open();
