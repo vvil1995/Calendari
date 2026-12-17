@@ -25,6 +25,12 @@ button:disabled{opacity:.72;cursor:default}
 .primary{padding:.55rem 1rem;background:#204c3e;color:white}
 #status{min-height:1.4em}
 .illustration{display:block;width:100%;height:auto;border-radius:.65rem;margin:.65rem 0}
+main:has(#intro:not([hidden])){width:min(100%,57rem)}
+#intro .illustration{width:calc(100% + 2.2rem);max-width:none;margin:.65rem -1.1rem;aspect-ratio:2.4;object-fit:cover}
+#intro p{max-width:39rem;margin:.75rem auto}
+.gift-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem}
+.password strong{display:block;color:#204c3e;font:bold 2.5rem Georgia,serif;letter-spacing:.11em}
+#revisit{margin-top:.65rem;padding:0 .7rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -50,13 +56,18 @@ button:disabled{opacity:.72;cursor:default}
 <p id="status" role="status"></p>
 <div id="keyboard" aria-label="Teclat"></div>
 <button id="next" class="primary" hidden>Paraula següent</button>
+<div><button id="revisit" type="button" hidden>Veure el regal</button></div>
 </section>
 <section id="gift" hidden>
 <h2>Deu paraules encertades!</h2>
 <img class="illustration" src="dia18-regal.webp" width="1000" height="333" alt="La família entrega a la Patri un llibre embolicat">
 <p>Patri, has desbloquejat el teu regal. Avui t’espera un llibre!</p>
+<p class="password">La contrasenya és <strong>1919</strong></p>
+<div class="gift-actions">
+<button id="continue" class="primary" type="button">Continua jugant</button>
 <a id="gift-back" href="index.html">Torna al calendari</a>
+</div>
 </section>
 </article></main>
-<script type="module" src="dia18.js?v=3"></script>
+<script type="module" src="dia18.js?v=4"></script>
 </body></html>

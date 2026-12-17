@@ -1,5 +1,6 @@
 const query = new URLSearchParams(location.search);
 const test = query.get('test') === '1';
+const previewGift = test && query.get('premi') === '1';
 const key = test ? 'penjat18-test' : 'penjat18';
 const completion = test ? 'opened-18-test' : 'opened-18';
 const opening = Date.parse('2026-12-18T00:00:00+01:00');
@@ -18,6 +19,7 @@ let pool;
 let state;
 
 function save() {
+  if (previewGift) return;
   try {
     localStorage.setItem(key, JSON.stringify(state));
     if (state.wins >= goal) localStorage.setItem(completion, '1');
@@ -44,7 +46,7 @@ function misses() {
 }
 
 function guess(letter) {
-  if (!state || state.result || state.wins >= goal || !alphabet.includes(letter) || state.guesses.includes(letter)) return;
+  if (!state || state.result || !state.freePlay && state.wins >= goal || !alphabet.includes(letter) || state.guesses.includes(letter)) return;
   state.guesses.push(letter);
   if ([...letters(state.word)].every(c => state.guesses.includes(c))) {
     state.wins++;
@@ -65,7 +67,10 @@ function showGift() {
 function render() {
   $('game').hidden = false;
   $('message').hidden = true;
-  $('score').textContent = state.wins + ' de ' + goal + ' paraules encertades';
+  $('score').textContent = state.freePlay ? state.wins + ' paraules encertades' :
+    state.wins + ' de ' + goal + ' paraules encertades';
+  $('progress').hidden = Boolean(state.freePlay);
+  $('revisit').hidden = !state.freePlay;
   $('progress').value = state.wins;
   const word = [...state.word.toUpperCase()];
   const content = word.map(c => c === '·' || state.result || state.guesses.includes(fold(c)) ? c : '');
@@ -87,7 +92,7 @@ function render() {
     button.className = button.disabled ? (fold(state.word).includes(letter) ? 'good' : 'bad') : '';
   }
   $('next').hidden = !state.result;
-  $('next').textContent = state.wins >= goal ? 'Veure el regal' : 'Paraula següent';
+  $('next').textContent = !state.freePlay && state.wins >= goal ? 'Veure el regal' : 'Paraula següent';
 }
 
 function open() {
@@ -95,8 +100,8 @@ function open() {
     $('message').textContent = 'Aquesta finestreta s’obre el 18 de desembre.';
     return;
   }
-  if (test && query.get('premi') === '1') { showGift(); return; }
-  state = read(key) ?? { wins: 0, history: [], guesses: [], word: '', result: '' };
+  state = (previewGift ? null : read(key)) ??
+    { wins: previewGift ? goal : 0, history: [], guesses: [], word: '', result: '' };
   if (read(completion) === 1 || state.wins >= goal) { save(); showGift(); return; }
   $('message').hidden = true;
   $('intro').hidden = false;
@@ -104,6 +109,7 @@ function open() {
 
 async function start() {
   $('intro').hidden = true;
+  $('gift').hidden = true;
   $('retry').hidden = true;
   $('message').hidden = false;
   $('message').textContent = 'Carregant les paraules…';
@@ -123,7 +129,7 @@ async function start() {
     $('retry').hidden = false;
     return;
   }
-  if (!state.word) newRound();
+  if (!state.word || state.freePlay && state.result) newRound();
   render();
 }
 
@@ -139,9 +145,15 @@ for (const letter of alphabet) {
   $('keyboard').append(button);
 }
 $('play').addEventListener('click', start);
+$('continue').addEventListener('click', () => {
+  state.wins = Math.max(goal, state.wins);
+  state.freePlay = true;
+  start();
+});
+$('revisit').addEventListener('click', showGift);
 $('retry').addEventListener('click', start);
 $('next').addEventListener('click', () => {
-  if (state.wins >= goal) showGift();
+  if (!state.freePlay && state.wins >= goal) showGift();
   else if (state.result) { newRound(); render(); }
 });
 document.addEventListener('keydown', event => {
