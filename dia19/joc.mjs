@@ -1,4 +1,4 @@
-import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs';
+import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs?v=2';
 import {createRun,choose,refill,dispatch,discard,catchHulk,tick,tankCapacity} from './motor.mjs';
 
 const $ = id => document.getElementById(id);
@@ -9,7 +9,7 @@ const key = test ? 'xocolata19-test' : 'xocolata19';
 const rewardKey = test ? 'opened-19-test' : 'opened-19';
 const preview = test && query.get('premi') === '1';
 const opened = test || Date.now() >= Date.parse(OPENING);
-const art = (name,alt='',cls='') => `<img class="${cls}" src="dia19/art/${name}.webp" alt="${alt}" draggable="false">`;
+const art = (name,alt='',cls='') => `<img class="${cls}" src="dia19/art/${name}.webp?v=2" alt="${alt}" draggable="false">`;
 const button = (label, action, attrs='') => `<button type="button" data-action="${action}" ${attrs}>${label}</button>`;
 const primary = 'class="primary"';
 const types = {chocolate,mold:molds,filling:fillings,topping:toppings};
@@ -143,14 +143,22 @@ function bonbon(piece,empty=false) {
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${shapes[piece.mold??3]}" fill="${color}" stroke="#c89562" stroke-width="2"/><path d="M21 19q8-5 16-3" stroke="#ffdeb4" stroke-opacity=".48" stroke-width="3" fill="none" stroke-linecap="round"/>${piece.filling!=null&&piece.topping==null?'<circle cx="32" cy="33" r="7" fill="#deb285" stroke="#ffe2a8" stroke-width="2"/>':''}${decor[piece.topping]??''}</svg>`;
 }
 
+function ingredientArt(stage,i) {
+  return stage==='mold'?bonbon({mold:i},true):art('food-'+(i+{chocolate:10,filling:0,topping:5}[stage]));
+}
+
 function ticket(order) {
   const item=order.recipe[order.done];
-  const detail=[chocolate[item.chocolate],molds[item.mold],fillings[item.filling],toppings[item.topping]].filter(Boolean).join(' · ');
-  const pattern=order.recipe.length>1?`<span class="pattern">${order.recipe.map((piece,i)=>
-    `<span class="${i<order.done?'done':i===order.done?'current':''}">${i+1}. ${molds[piece.mold]}</span>`).join('')}</span>`:'';
-  return button(`<strong>${order.recipe.length>1?'Capsa':'Comanda'} ${order.id+1} · ${order.done+1}/${order.recipe.length}</strong>
-    <small>${detail}</small>${pattern}${order.priority?`<small class="urgent" data-urgent="${order.id}"></small>`:''}`,
-    'order-'+order.id,`class="ticket" aria-pressed="${order.id===run.selected}"`);
+  const ingredients=Object.entries(types).filter(([stage])=>item[stage]!==null);
+  const description=ingredients.map(([stage,names])=>names[item[stage]]).join(', ');
+  const name=order.recipe.length>1?'Capsa':'Comanda';
+  const picture=ingredients.map(([stage,names])=>
+    `<span title="${names[item[stage]]}">${ingredientArt(stage,item[stage])}</span>`).join('');
+  const pattern=order.recipe.length>1?`<span class="pattern" aria-hidden="true">${order.recipe.map((piece,i)=>
+    `<span class="${i<order.done?'done':i===order.done?'current':''}">${bonbon(piece)}</span>`).join('')}</span>`:'';
+  return button(`<strong>${name} ${order.id+1}${order.recipe.length>1?' · '+(order.done+1)+'/'+order.recipe.length:''}</strong>
+    <span class="recipe-art" aria-hidden="true">${picture}</span>${pattern}${order.priority?`<small class="urgent" data-urgent="${order.id}"></small>`:''}`,
+    'order-'+order.id,`class="ticket" aria-pressed="${order.id===run.selected}" aria-label="${name} ${order.id+1}. ${description}"`);
 }
 
 function choices() {
@@ -158,7 +166,7 @@ function choices() {
     const stage=run.stage;
     return `<div class="choices">${types[stage].map((name,i)=>{
       if(stage==='chocolate'&&run.level===1&&i!==1)return '';
-      const image=stage==='mold'?bonbon({mold:i},true):art('food-'+(i+{chocolate:10,filling:0,topping:5}[stage]));
+      const image=ingredientArt(stage,i);
       if(stage==='chocolate'&&rules(run.level).tanks){
         const units=run.tanks[i];
         return button(image+name+`<small>${units?units+'/'+tankCapacity:'Reomple'}</small>`,(units?'pick-':'refill-')+i,'class="tile"');
@@ -180,12 +188,12 @@ function play() {
     <div class="orders" aria-label="Comandes actives">${run.orders.map(ticket).join('')}</div></section>
   <section class="bench">
     <div class="bench-head">${art(station[run.stage][1])}<h2>${station[run.stage][0]}</h2>${art('patri','Patri','worker')}</div>
+    ${run.hulkUntil!==null?button(art('hulk-furtiu')+'<span><strong>El Hulk vol endur-se el bombó!</strong><small>Toca’l ara · <span id="hulk-time"></span></small></span>','hulk','class="hulk" id="hulk-alert"'):''}
     <div class="production">
       <div id="tray" class="tray ${['belt','pack'].includes(run.stage)?'drag-ready':''}">
       ${run.piece?bonbon(run.piece):'<span>Safata buida</span>'}</div>
       ${choices()}
     </div>
-    ${run.hulkUntil!==null?button(art('hulk-furtiu')+'Atura el Hulk','hulk','class="hulk" id="hulk-alert"'):''}
   </section>
   <div class="meter"><span>Ratxa perfecta: ${run.combo}</span>${button('Descarta el bombó','discard',run.piece?'':'disabled')}</div>
   ${['belt','pack'].includes(run.stage)?'<p class="drag-help">Toca l’estació o arrossega-hi el bombó.</p>':''}
@@ -197,6 +205,7 @@ function clocks() {
   if (!$('clock')) return;
   $('clock').textContent = Math.ceil(run.time)+' s';
   $('timer').value = run.time;
+  if ($('hulk-time')) $('hulk-time').textContent=Math.max(0,Math.ceil(run.hulkUntil-run.elapsed))+' s';
   if ($('stage-time')) {
     const remaining = Math.max(0,run.readyAt-run.elapsed);
     $('stage-time').textContent = remaining.toFixed(1)+' s';

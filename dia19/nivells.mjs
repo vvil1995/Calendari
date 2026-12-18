@@ -11,7 +11,7 @@ export const levels = [
   { title:'El secret és a dins', time:82, sizes:[1,1,1,1,1], objective:'Afegeix el farciment que demana cada comanda abans de passar a empaquetatge.' },
   { title:'Acabats de festa', time:92, sizes:[1,1,1,1,1], objective:'Tria també la decoració. El Víctor ja té les etiquetes preparades.' },
   { title:'La cinta no para', time:95, sizes:[1,1,1,1,1,1], slots:2, objective:'Tindràs dues comandes obertes. Toca una targeta per fabricar-hi el següent bombó. Envia’l per la cinta fins a la capsa.' },
-  { title:'L’inspector té gana', time:98, sizes:[1,1,1,1,1,1], slots:2, objective:'Quan el Hulk s’acosti al bombó, toca’l de pressa perquè el deixi a la safata.' },
+  { title:'L’inspector té gana', time:98, sizes:[1,1,1,1,1,1], slots:2, objective:'El Hulk només apareix quan hi ha un bombó a la safata. Quan vegis l’avís amb el seu retrat, toca’l abans que acabi el compte enrere per salvar el bombó.' },
   { title:'Fred i xocolata', time:112, sizes:[1,1,1,1,1,1,1], slots:2, objective:'Deixa refredar cada bombó i reomple el dipòsit de xocolata quan s’esgoti.' },
   { title:'Enviament exprés', time:110, sizes:[1,1,1,1,1,1,1], slots:2, objective:'Les comandes urgents tenen un compte enrere. Si les envies a temps guanyes segons. Si el marge s’acaba, encara les pots servir.' },
   { title:'Capses assortides', time:125, sizes:[2,2,2,2], slots:2, objective:'Segueix l’ordre del patró de cada capsa. Només s’envia un cop està completa.' },

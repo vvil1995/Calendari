@@ -28,7 +28,7 @@ progress{width:100%;height:.5rem;accent-color:#e4b66e}
 .ticket strong,.ticket small{display:block}
 .ticket small{margin-top:.22rem}
 .ticket .urgent{color:#ffe28d;font-weight:bold}.ticket[aria-pressed=true] .urgent{color:#8f2d10}
-.pattern{display:flex;gap:3px;margin-top:.25rem;flex-wrap:wrap}.pattern span{padding:1px 3px;border:1px solid currentColor;border-radius:.2rem;font-size:.64rem}.pattern .done{opacity:.65}.pattern .current{outline:1px solid currentColor}
+.pattern{display:flex;gap:3px;margin-top:.25rem;flex-wrap:wrap}.pattern span{display:grid;place-items:center;padding:1px;border:1px solid currentColor;border-radius:.2rem}.pattern .done{opacity:.65}.pattern .current{outline:1px solid currentColor}
 .bench{position:relative;background:linear-gradient(150deg,#422516,#2f2118);border:1px solid var(--line);border-radius:.65rem;margin-top:.55rem;padding:.48rem}
 .bench-head{justify-content:flex-start}.bench-head img{width:2.6rem;height:2.3rem;object-fit:contain}
 .bench-head h2{margin:0;font-size:1.24rem}
@@ -45,8 +45,8 @@ progress{width:100%;height:.5rem;accent-color:#e4b66e}
 .station-action.drop-target{outline:2px dashed #e6ca82;outline-offset:-4px}
 .belt{height:.66rem;margin:.3rem 0;border-radius:.3rem;background:repeating-linear-gradient(90deg,#726358 0 12px,#322723 12px 16px);animation:belt .8s linear infinite}
 @keyframes belt{to{background-position:32px 0}}
-.hulk{position:absolute;z-index:2;right:.4rem;bottom:.4rem;background:#51401f;border:2px solid #ffd185;box-shadow:0 3px 12px #120702;animation:peek .25s ease-out;width:8rem}
-.hulk img{width:3.2rem;height:2.9rem;object-fit:contain;display:block;margin:auto}
+.hulk{display:flex;align-items:center;gap:.45rem;width:100%;margin:.3rem 0;text-align:left;background:#51401f;border:2px solid #ffd185;animation:peek .25s ease-out}
+.hulk img{width:2.7rem;height:2.55rem;object-fit:contain;flex:none}.hulk small{display:block;color:#ffdd9c;font-variant-numeric:tabular-nums}
 @keyframes peek{from{transform:translateY(.4rem);opacity:0}}
 .drag-ghost{position:fixed;z-index:10;pointer-events:none;width:4rem;height:4rem;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px #000)}
 .feedback{min-height:1.4em;font-size:.86rem;margin:.32rem 0;color:#ffe0a6}
@@ -56,7 +56,15 @@ progress{width:100%;height:.5rem;accent-color:#e4b66e}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 .bench-head .worker{margin-left:auto;width:2.9rem;height:2.55rem}
 .caught{height:1.55rem;width:1.55rem;vertical-align:middle;object-fit:contain;margin-right:.22rem}
-body{background:linear-gradient(#23140fe8,#23140ff7),url('art/fabrica.webp') center top/auto 510px no-repeat #23140f}
+body{background:linear-gradient(#23140fe8,#23140ff7),url('art/fabrica.webp?v=2') center top/auto 510px no-repeat #23140f}
 .drag-help{font-size:.77rem;color:#e2c29f;margin:.25rem .05rem}
 .tray svg{animation:make .24s ease-out}
 @keyframes make{from{transform:scale(.88);opacity:.68}}
+
+.recipe-art{display:flex;align-items:center;gap:.24rem;margin:.23rem 0;flex-wrap:wrap}
+.recipe-art span{display:grid;place-items:center;width:clamp(1.05rem,5.2vw,2.1rem);height:clamp(1.05rem,5.2vw,2.1rem);border-radius:.23rem;background:#fff2da24}
+.ticket[aria-pressed=true] .recipe-art span{background:#744a261f}
+.recipe-art img,.recipe-art svg{width:94%;height:94%;object-fit:contain}
+.pattern svg{width:1.04rem;height:1.04rem}
+.recipe-art span{width:clamp(2rem,8vw,3rem);height:clamp(2rem,8vw,3rem)}
+.orders:has(.ticket:nth-child(3)) .recipe-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:5.6rem}
