@@ -1,4 +1,4 @@
-import {levels, rules, makeOrder} from './nivells.mjs';
+import {levels, rules, makeOrder} from './nivells.mjs?v=3';
 
 export const tankCapacity = 2;
 export const fields = ['chocolate','mold','filling','topping'];
@@ -48,6 +48,10 @@ export function choose(run, value) {
   const mode = rules(run.level);
   const stage = run.stage;
   if (!Number.isInteger(value) || value < 0 || value >= (stage === 'chocolate' ? 3 : stage === 'mold' ? 4 : 5)) return false;
+  if (run.level <= 4 && target(run).recipe[0][stage] !== value) {
+    run.notice = 'Fixa’t en la imatge emmarcada de la recepta i prova una altra opció.';
+    return true;
+  }
   if (stage === 'chocolate') {
     if (run.level === 1 && value !== 1 || mode.tanks && run.tanks[value] === 0) return false;
     run.piece = {chocolate:value,mold:null,filling:null,topping:null};
@@ -93,13 +97,17 @@ export function dispatch(run) {
     return true;
   }
   run.served++;
-  run.combo++;
-  const urgent = order.deadline !== null && run.elapsed < order.deadline;
-  const combo = run.combo%3 === 0;
-  if (urgent) run.time += 6;
-  if (combo) run.time += 4;
-  if (run.level === 11) run.time = Math.min(115,run.time+10);
-  run.notice = 'Comanda enviada.'+(urgent?' Exprés a temps: +6 s.':'')+(combo?' Combo de 3: +4 s.':'');
+  if (run.level <= 4) {
+    run.notice = 'Recepta completada! Passa a la següent.';
+  } else {
+    run.combo++;
+    const urgent = order.deadline !== null && run.elapsed < order.deadline;
+    const combo = run.combo%3 === 0;
+    if (urgent) run.time += 6;
+    if (combo) run.time += 4;
+    if (run.level === 11) run.time = Math.min(115,run.time+10);
+    run.notice = 'Comanda enviada.'+(urgent?' Exprés a temps: +6 s.':'')+(combo?' Combo de 3: +4 s.':'');
+  }
   run.orders = run.orders.filter(item => item !== order);
   fillOrders(run);
   if (!run.orders.length) run.outcome = 'won';
@@ -114,7 +122,7 @@ export function catchHulk(run) {
 }
 
 export function tick(run, dt) {
-  if (run.outcome) return false;
+  if (run.outcome || run.level <= 4) return false;
   run.elapsed += dt;
   run.time = Math.max(0,run.time-dt);
   if (run.time === 0) { run.outcome = 'lost'; return true; }

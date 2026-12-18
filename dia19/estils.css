@@ -68,3 +68,4 @@ body{background:linear-gradient(#23140fe8,#23140ff7),url('art/fabrica.webp?v=2')
 .pattern svg{width:1.04rem;height:1.04rem}
 .recipe-art span{width:clamp(2rem,8vw,3rem);height:clamp(2rem,8vw,3rem)}
 .orders:has(.ticket:nth-child(3)) .recipe-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:5.6rem}
+.ticket[aria-pressed=true] .recipe-art .recipe-step{outline:2px solid #73451f;outline-offset:1px}

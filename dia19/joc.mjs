@@ -1,5 +1,5 @@
-import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs?v=2';
-import {createRun,choose,refill,dispatch,discard,catchHulk,tick,tankCapacity} from './motor.mjs';
+import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs?v=3';
+import {createRun,choose,refill,dispatch,discard,catchHulk,tick,tankCapacity} from './motor.mjs?v=3';
 
 const $ = id => document.getElementById(id);
 const view = $('view');
@@ -88,7 +88,7 @@ function home() {
   <img id="cover19" class="hero" hidden src="portada19.webp" alt="La fàbrica de xocolata del Jan">
   ${art('fabrica','La Patri, el Jan, el Víctor i el Hulk dins de la fàbrica','hero fallback-cover')}
   <div class="padded"><h1>La fàbrica de xocolata del Jan</h1>
-  <p>Prepara les comandes de Nadal abans que s’acabi el torn.</p>
+  <p>Aprèn les receptes de la fàbrica i després prepara les comandes de Nadal.</p>
   <div class="actions">${button('<img id="play19" class="play-art" src="jugar19.webp" alt="" hidden><span>Jugar</span>','start',primary)}
   ${button('Nivells','levels')}${state.complete?button('Veure el regal','gift')+button('Mode infinit','endless'):''}</div></div></article>`;
   $('cover19').decode().then(()=>{
@@ -117,13 +117,13 @@ function brief() {
   ${dialogue('Jan','jan',level?janLines[run.level-1]:'Fem capses fins que s’acabi el torn. Cada enviament et dona deu segons més!')}
   ${run.level===6?dialogue('Hulk','hulk','Aquesta safata està sota la meva vigilància. Sobretot la part de sobre.'):''}
   <p>${level?.objective??'Completa comandes per allargar el torn i batre el teu rècord.'}</p>
-  <p>${Math.ceil(run.time)} segons ${level?'· '+level.sizes.length+' comandes':'· Rècord de '+state.best+' comandes'}</p>
+  <p>${run.level<=4?'Pràctica sense temps · '+level.sizes.length+' receptes':Math.ceil(run.time)+' segons '+(level?'· '+level.sizes.length+' comandes':'· Rècord de '+state.best+' comandes')}</p>
   <div class="actions">${button('Comença el torn','resume',primary)}${button('Nivells','levels')}</div></article>`;
 }
 
 function pause() {
   view.innerHTML=`<article class="panel padded"><h1>Torn en pausa</h1>
-  <p>${Math.ceil(run.time)} segons · ${run.served} comandes enviades</p>
+  <p>${run.level<=4?run.served+' receptes completades':Math.ceil(run.time)+' segons · '+run.served+' comandes enviades'}</p>
   <div class="actions">${button('Continua','resume',primary)}${button('Nivells','levels')}${button('Reinicia el torn','restart')}</div></article>`;
 }
 
@@ -151,9 +151,9 @@ function ticket(order) {
   const item=order.recipe[order.done];
   const ingredients=Object.entries(types).filter(([stage])=>item[stage]!==null);
   const description=ingredients.map(([stage,names])=>names[item[stage]]).join(', ');
-  const name=order.recipe.length>1?'Capsa':'Comanda';
+  const name=run.level<=4?'Recepta':order.recipe.length>1?'Capsa':'Comanda';
   const picture=ingredients.map(([stage,names])=>
-    `<span title="${names[item[stage]]}">${ingredientArt(stage,item[stage])}</span>`).join('');
+    `<span class="${run.level<=4&&stage===run.stage?'recipe-step':''}" title="${names[item[stage]]}">${ingredientArt(stage,item[stage])}</span>`).join('');
   const pattern=order.recipe.length>1?`<span class="pattern" aria-hidden="true">${order.recipe.map((piece,i)=>
     `<span class="${i<order.done?'done':i===order.done?'current':''}">${bonbon(piece)}</span>`).join('')}</span>`:'';
   return button(`<strong>${name} ${order.id+1}${order.recipe.length>1?' · '+(order.done+1)+'/'+order.recipe.length:''}</strong>
@@ -177,14 +177,14 @@ function choices() {
   if (run.stage==='cool') return `<div>Refredant… <strong id="stage-time"></strong><progress id="cold-progress" max="2.6" aria-label="Refredament"></progress></div>`;
   if (run.stage==='transit') return '<div>El bombó es mou per la cinta<div class="belt"></div></div>';
   if (run.stage==='belt') return button(art('cinta','','station-art')+'Envia per la cinta','ship','class="station-action drop-target" id="drop"');
-  return button(art('capsa','','station-art')+'Empaqueta','ship','class="station-action drop-target" id="drop"');
+  return button(art('capsa','','station-art')+(run.level<=4?'Acaba el bombó':'Empaqueta'),'ship','class="station-action drop-target" id="drop"');
 }
 
 function play() {
   view.innerHTML = `<section class="desk">
-    <div class="meter"><strong>${run.level===11?'Infinit':'Nivell '+run.level}</strong><strong id="clock"></strong>
-    <span>${run.served}${run.level===11?'': '/'+levels[run.level-1].sizes.length} comandes</span>${button('Pausa','pause')}</div>
-    <progress id="timer" max="${run.level===11?115:levels[run.level-1].time}" aria-label="Temps restant"></progress>
+    <div class="meter"><strong>${run.level===11?'Infinit':'Nivell '+run.level}</strong><strong id="clock" ${run.level<=4?'hidden':''}></strong>
+    <span>${run.served}${run.level===11?'': '/'+levels[run.level-1].sizes.length} ${run.level<=4?'receptes':'comandes'}</span>${button('Pausa','pause')}</div>
+    <progress id="timer" ${run.level<=4?'hidden':''} max="${run.level===11?115:levels[run.level-1].time}" aria-label="Temps restant"></progress>
     <div class="orders" aria-label="Comandes actives">${run.orders.map(ticket).join('')}</div></section>
   <section class="bench">
     <div class="bench-head">${art(station[run.stage][1])}<h2>${station[run.stage][0]}</h2>${art('patri','Patri','worker')}</div>
@@ -195,7 +195,7 @@ function play() {
       ${choices()}
     </div>
   </section>
-  <div class="meter"><span>Ratxa perfecta: ${run.combo}</span>${button('Descarta el bombó','discard',run.piece?'':'disabled')}</div>
+  <div class="meter"><span>${run.level<=4?'Pràctica · sense temps':'Ratxa perfecta: '+run.combo}</span>${button('Descarta el bombó','discard',run.piece?'':'disabled')}</div>
   ${['belt','pack'].includes(run.stage)?'<p class="drag-help">Toca l’estació o arrossega-hi el bombó.</p>':''}
   <p class="feedback" role="status">${run.notice.startsWith('Hulk,')?art('hulk-enxampat','','caught'):''}${run.notice}</p>`;
   clocks();
@@ -221,10 +221,10 @@ function clocks() {
 function result() {
   const win=run.outcome==='won';
   const infinite=run.level===11;
-  view.innerHTML=`<article class="panel padded"><h1>${win?'Torn completat!':'Fi del torn'}</h1>
-  ${dialogue('Víctor','victor',win?'L’última capsa ja és a la furgoneta. Enviament fet!':
+  view.innerHTML=`<article class="panel padded"><h1>${win?(run.level<=4?'Pràctica completada!':'Torn completat!'):'Fi del torn'}</h1>
+  ${dialogue('Víctor','victor',win&&run.level<=4?'Ja tens la recepta dominada. Anem a la següent!':win?'L’última capsa ja és a la furgoneta. Enviament fet!':
   infinite?'Apuntem el resultat al llibre de rècords. La cinta encara té corda!':'Se’ns ha fet tard. Preparem una altra fornada, que sabem per on començar.')}
-  <p>${run.served} comandes enviades · ${run.pieces} bombons empaquetats${infinite?' · Rècord: '+state.best:''}</p>
+  <p>${run.served} ${run.level<=4?'receptes completades':'comandes enviades · '+run.pieces+' bombons empaquetats'}${infinite?' · Rècord: '+state.best:''}</p>
   <div class="actions">${win?button(run.level===10?'Veure el regal':'Nivell següent',run.level===10?'gift':'next',primary):
   button(infinite?'Torna-ho a provar':'Repeteix el nivell','restart',primary)}${button('Nivells','levels')}</div></article>`;
 }
