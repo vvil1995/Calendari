@@ -31,7 +31,7 @@ export function makeOrder(level, id) {
   const recipe = Array.from({length:size}, (_,i) => {
     const n = id*3+i+level;
     return {
-      chocolate:level === 1 ? 1 : (id+i+level)%3,
+      chocolate:level === 1 ? 2 : (id+i+level)%3,
       mold:(id+i*2+level-1)%4,
       filling:level >= 3 ? (n+Math.floor(n/3))%5 : null,
       topping:level >= 4 ? (n*2+Math.floor(n/3))%5 : null

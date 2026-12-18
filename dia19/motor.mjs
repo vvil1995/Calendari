@@ -1,4 +1,4 @@
-import {levels, rules, makeOrder} from './nivells.mjs?v=3';
+import {levels, rules, makeOrder} from './nivells.mjs?v=4';
 
 export const tankCapacity = 2;
 export const fields = ['chocolate','mold','filling','topping'];
@@ -53,7 +53,7 @@ export function choose(run, value) {
     return true;
   }
   if (stage === 'chocolate') {
-    if (run.level === 1 && value !== 1 || mode.tanks && run.tanks[value] === 0) return false;
+    if (mode.tanks && run.tanks[value] === 0) return false;
     run.piece = {chocolate:value,mold:null,filling:null,topping:null};
     if (mode.tanks) run.tanks[value]--;
   } else {

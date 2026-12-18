@@ -1,5 +1,5 @@
-import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs?v=3';
-import {createRun,choose,refill,dispatch,discard,catchHulk,tick,tankCapacity} from './motor.mjs?v=3';
+import {OPENING,GIFT_CODE,levels,rules,chocolate,molds,fillings,toppings} from './nivells.mjs?v=4';
+import {createRun,target,choose,refill,dispatch,discard,catchHulk,tick,tankCapacity} from './motor.mjs?v=4';
 
 const $ = id => document.getElementById(id);
 const view = $('view');
@@ -79,7 +79,7 @@ function go(next) {
   page=next;
   active=next==='play';
   last=performance.now();
-  ({home,levels:selector,brief,pause,play,result,gift}[next])();
+  ({home,levels:selector,brief,recipe:recipePreview,pause,play,result,gift}[next])();
   if (next!=='play') window.scrollTo(0,0);
 }
 
@@ -118,7 +118,7 @@ function brief() {
   ${run.level===6?dialogue('Hulk','hulk','Aquesta safata està sota la meva vigilància. Sobretot la part de sobre.'):''}
   <p>${level?.objective??'Completa comandes per allargar el torn i batre el teu rècord.'}</p>
   <p>${run.level<=4?'Pràctica sense temps · '+level.sizes.length+' receptes':Math.ceil(run.time)+' segons '+(level?'· '+level.sizes.length+' comandes':'· Rècord de '+state.best+' comandes')}</p>
-  <div class="actions">${button('Comença el torn','resume',primary)}${button('Nivells','levels')}</div></article>`;
+  <div class="actions">${button(run.level<=4?'Veure la recepta':'Comença el torn','resume',primary)}${button('Nivells','levels')}</div></article>`;
 }
 
 function pause() {
@@ -147,6 +147,29 @@ function ingredientArt(stage,i) {
   return stage==='mold'?bonbon({mold:i},true):art('food-'+(i+{chocolate:10,filling:0,topping:5}[stage]));
 }
 
+function finishedChocolate(item,alt='') {
+  return `<span class="finished-chocolate">${art('bombo-'+item.chocolate+'-'+item.mold,alt)}
+    ${item.topping!==null?art('food-'+(item.topping+5),'','finished-decoration'):''}</span>`;
+}
+
+function recipePreview() {
+  const order=target(run);
+  const item=order.recipe[order.done];
+  const name='Bombó de xocolata '+chocolate[item.chocolate].toLowerCase()+' amb forma de '+molds[item.mold].toLowerCase();
+  const ingredients=Object.entries(types).filter(([stage])=>item[stage]!==null);
+  const terms=ingredients.map(([stage,names])=>
+    `<span class="recipe-term">${ingredientArt(stage,item[stage])}<small>${names[item[stage]]}</small></span>`);
+  view.innerHTML=`<article class="panel padded recipe-preview">
+  <p>Nivell ${run.level} · Recepta ${run.served+1} de ${levels[run.level-1].sizes.length}</p>
+  <h1>Fem un bombó?</h1><h2>${name}</h2>
+  <div class="recipe-result">${finishedChocolate(item,name)}</div>
+  <div class="recipe-equation">${terms.join('<span class="recipe-sign">+</span>')}
+    <span class="recipe-sign">=</span><span class="recipe-term recipe-final">${finishedChocolate(item)}<small>Bombó acabat</small></span>
+  </div>
+  <div class="actions">${button('Fem-lo!','prepare',primary)}${button('Nivells','levels')}</div>
+  </article>`;
+}
+
 function ticket(order) {
   const item=order.recipe[order.done];
   const ingredients=Object.entries(types).filter(([stage])=>item[stage]!==null);
@@ -165,7 +188,7 @@ function choices() {
   if (types[run.stage]) {
     const stage=run.stage;
     return `<div class="choices">${types[stage].map((name,i)=>{
-      if(stage==='chocolate'&&run.level===1&&i!==1)return '';
+      if(stage==='chocolate'&&run.level===1&&i!==target(run).recipe[0].chocolate)return '';
       const image=ingredientArt(stage,i);
       if(stage==='chocolate'&&rules(run.level).tanks){
         const units=run.tanks[i];
@@ -191,7 +214,7 @@ function play() {
     ${run.hulkUntil!==null?button(art('hulk-furtiu')+'<span><strong>El Hulk vol endur-se el bombó!</strong><small>Toca’l ara · <span id="hulk-time"></span></small></span>','hulk','class="hulk" id="hulk-alert"'):''}
     <div class="production">
       <div id="tray" class="tray ${['belt','pack'].includes(run.stage)?'drag-ready':''}">
-      ${run.piece?bonbon(run.piece):'<span>Safata buida</span>'}</div>
+      ${run.piece?(run.level<=4&&run.stage==='pack'?finishedChocolate(run.piece):bonbon(run.piece)):'<span>Safata buida</span>'}</div>
       ${choices()}
     </div>
   </section>
@@ -259,6 +282,7 @@ function changeLevel(level) {
 function act(action) {
   if (action.startsWith('level-')) {changeLevel(Number(action.slice(6)));return;}
   if (page==='play') {
+    const served=run.served;
     let changed=false, note='tap';
     if (action.startsWith('order-')) {
       const id=Number(action.slice(6));
@@ -269,16 +293,19 @@ function act(action) {
     else if (action==='discard') {changed=discard(run);note='wrong';}
     else if (action==='hulk') {changed=catchHulk(run);note='hulk';}
     else if (action==='ship') {
-      const before=run.served;
       changed=dispatch(run);
-      if (run.served>before) note='send';
+      if (run.served>served) note='send';
       else if (run.notice.includes('no coincideix')) note='wrong';
     }
     if (changed) {
       sound(note);
       if(run.level===11)state.best=Math.max(state.best,run.served);
       if(run.outcome)finish();
-      else {save();play();}
+      else {
+        save();
+        if(run.level<=4&&run.served>served)go('recipe');
+        else play();
+      }
       return;
     }
   }
@@ -292,7 +319,8 @@ function act(action) {
     case 'endless':changeLevel(11);break;
     case 'gift':if(state.complete||preview)go('gift');break;
     case 'pause':save();go('pause');break;
-    case 'resume':go('play');break;
+    case 'resume':go(run.level<=4&&!run.piece?'recipe':'play');break;
+    case 'prepare':if(page==='recipe')go('play');break;
     case 'restart':changeLevel(run.level);break;
     case 'next':changeLevel(run.level+1);break;
   }

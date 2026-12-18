@@ -69,3 +69,19 @@ body{background:linear-gradient(#23140fe8,#23140ff7),url('art/fabrica.webp?v=2')
 .recipe-art span{width:clamp(2rem,8vw,3rem);height:clamp(2rem,8vw,3rem)}
 .orders:has(.ticket:nth-child(3)) .recipe-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:5.6rem}
 .ticket[aria-pressed=true] .recipe-art .recipe-step{outline:2px solid #73451f;outline-offset:1px}
+.recipe-preview h2{color:var(--cream)}
+.recipe-result{display:grid;place-items:center;min-height:8.5rem;margin:.5rem 0;border-radius:.9rem;background:radial-gradient(ellipse,#75472d,#321f17 68%)}
+.finished-chocolate{display:grid;position:relative;place-items:center;width:100%;height:100%}
+.finished-chocolate img{display:block;width:100%;height:100%;object-fit:contain}
+.finished-chocolate .finished-decoration{position:absolute;width:37%;height:37%;top:30%;left:31%;object-fit:contain}
+.recipe-result .finished-chocolate{width:clamp(7.5rem,42vw,14rem);height:clamp(7.5rem,42vw,14rem)}
+.recipe-equation{display:flex;align-items:center;justify-content:center;gap:clamp(.15rem,1.3vw,.65rem);max-width:39rem;margin:.65rem auto 1rem}
+.recipe-term{display:grid;justify-items:center;grid-template-rows:clamp(2rem,10vw,4.6rem) auto;align-content:center;gap:.22rem;flex:1;min-width:0;min-height:4rem;padding:.24rem;background:#513626;border:1px solid #9a6e4a;border-radius:.45rem}
+.recipe-term small{font-size:clamp(.61rem,2.4vw,.85rem);line-height:1.04;overflow-wrap:anywhere}
+.recipe-term img,.recipe-term svg{width:100%;height:100%;object-fit:contain}
+.recipe-final{background:#65482d}
+.recipe-sign{font-weight:800;color:var(--gold)}
+.tray .finished-chocolate{width:4.2rem;height:4.2rem}
+.finished-chocolate img{position:absolute;inset:0}
+.finished-chocolate .finished-decoration{right:auto;bottom:auto}
+.recipe-term>.finished-chocolate{min-height:0;min-width:0}
