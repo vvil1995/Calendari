@@ -9,7 +9,7 @@ const key = test ? 'xocolata19-test' : 'xocolata19';
 const rewardKey = test ? 'opened-19-test' : 'opened-19';
 const preview = test && query.get('premi') === '1';
 const opened = test || Date.now() >= Date.parse(OPENING);
-const art = (name,alt='',cls='') => `<img class="${cls}" src="dia19/art/${name}.webp?v=2" alt="${alt}" draggable="false">`;
+const art = (name,alt='',cls='') => `<img class="${cls}" src="art/${name}.webp?v=2" alt="${alt}" draggable="false">`;
 const button = (label, action, attrs='') => `<button type="button" data-action="${action}" ${attrs}>${label}</button>`;
 const primary = 'class="primary"';
 const types = {chocolate,mold:molds,filling:fillings,topping:toppings};
@@ -257,7 +257,7 @@ function gift() {
   <div class="padded"><h1>Mestra Xocolatera!</h1>
   <p>Patri, has completat els deu nivells. T’has guanyat una capsa dels teus bombons preferits.</p>
   <p>Codi del candau</p><p class="code">${GIFT_CODE}</p>
-  <div class="actions">${button('Mode infinit','endless',primary)}${button('Nivells','levels')}<a href="index.html">Torna al calendari</a></div>
+  <div class="actions">${button('Mode infinit','endless',primary)}${button('Nivells','levels')}<a href="../index.html">Torna al calendari</a></div>
   <p>Rècord personal: ${state.best} comandes</p></div></article>`;
 }
 
@@ -380,7 +380,7 @@ setInterval(()=>{
 },100);
 
 setSound();
-if(test)$('back').href='index.html?test=1';
+if(test)$('back').href='../index.html?test=1';
 if(!opened){
   $('sound').hidden=true;
   view.innerHTML='<article class="panel padded"><h1>La fàbrica de xocolata del Jan</h1><p>La finestreta s’obre el 19 de desembre.</p></article>';

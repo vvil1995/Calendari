@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d291f">
+<title>La torre de xocolata · Dia 16</title>
+<link rel="stylesheet" href="torre-de-xocolata/estils.css">
+<script type="module" src="torre-de-xocolata/joc.mjs"></script>
+</head>
+<body>
+<main>
+<header class="top">
+<a id="back" href="index.html">← Calendari</a>
+<button id="sound" type="button" aria-pressed="true">So activat</button>
+</header>
+<section id="home" class="panel" hidden>
+<picture><img id="cover" class="hero" src="torre-de-xocolata/art/portada.webp" width="1200" height="400" alt="La família construeix una torre de xocolata"></picture>
+<div class="content">
+<h1>La torre de xocolata</h1>
+<p>Toca quan la rajola estigui a sobre de la torre. El tros que sobresurt cau i la següent rajola serà més estreta.</p>
+<p>Encadena tres col·locacions perfectes per recuperar amplada. Arriba a <strong>50 plantes</strong> en una partida per obrir el regal.</p>
+<div class="actions">
+<button type="button" id="start" class="primary"><img id="play-art" alt="" hidden><span>Jugar</span></button>
+<button type="button" id="home-gift" hidden>Veure el regal</button>
+</div>
+<p id="home-best"></p>
+</div>
+</section>
+<section id="play" hidden aria-label="Partida de la torre">
+<div class="hud">
+<div>Plantes<strong id="floor">0</strong></div><div>Rècord<strong id="best">0</strong></div><div>Perfectes seguits<strong id="streak">0</strong></div><div>Fita següent<strong id="next">50</strong></div>
+</div>
+<div class="world" id="world">
+<div class="scenery" aria-hidden="true"></div><div class="scenery" aria-hidden="true"></div>
+<canvas id="board" tabindex="0" role="button" aria-label="Col·loca la rajola. Toca o prem espai."></canvas>
+<div class="scene-name" id="scene-name"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="crew" aria-hidden="true"><img id="patri" alt=""><img id="jan" alt=""><img id="victor" alt=""><img id="hulk" alt=""></div>
+<div class="overlay" id="overlay" hidden>
+<section class="panel content"><h2 id="overlay-title"></h2><p id="overlay-text"></p>
+<div class="actions"><button type="button" id="resume" class="primary">Continua</button><button type="button" id="restart">Torna a començar</button><button type="button" id="exit">Inici</button></div>
+</section></div>
+</div>
+<div class="controls"><button type="button" id="pause">Pausa</button><button type="button" id="play-gift" hidden>Veure el regal</button><button type="button" id="drop" class="primary">Col·loca</button></div>
+</section>
+<section id="gift" class="panel" hidden>
+<img class="hero" src="torre-de-xocolata/art/celebracio.webp" width="1200" height="400" alt="">
+<div class="content"><p>50 plantes</p><h1>Ho has aconseguit, Patri!</h1>
+<p>El Jan ja ha fet el recompte. El Víctor té preparada una capsa dels teus bombons preferits i el Hulk vigila que no en caigui cap.</p>
+<p>Codi del candau <strong id="code" class="code"></strong></p>
+<div class="actions"><button type="button" id="gift-continue" class="primary">Continua jugant</button><button type="button" id="gift-exit">Inici</button></div>
+</div></section>
+<p id="locked" class="panel content" hidden>La finestreta s’obre el 16 de desembre.</p>
+</main>
+</body></html>
