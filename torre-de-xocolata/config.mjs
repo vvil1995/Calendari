@@ -1,4 +1,4 @@
-export const OPENING='2026-12-16T00:00:00+01:00';
+export const OPENING='2026-12-18T00:00:00+01:00';
 export const GIFT_CODE='1616';
 export const MILESTONE=50;
 export const landscapes=[

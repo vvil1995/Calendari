@@ -1,5 +1,5 @@
 import {createTower,move,movingX,place,WIDTH} from './motor.mjs';
-import {OPENING,GIFT_CODE,MILESTONE,landscape} from './config.mjs';
+import {OPENING,GIFT_CODE,MILESTONE,landscape} from './config.mjs?v=19';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
