@@ -1,6 +1,6 @@
 import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=2';
 import {createChapter,progressStore} from './progres.mjs';
-import {circuits,rotate,energized} from './circuits.mjs';
+import {circuits,rotate,energized} from './circuits.mjs?v=3';
 
 const $=id=>document.getElementById(id);
 const view=$('view');
@@ -14,7 +14,7 @@ let chapter=progress.chapters[20];
 let inspected=null,selected=null,feedback='',gesture=null,suppressDragClick=false;
 let pulse=null,audio=null,ambient=null,ambientStep=0;
 const save=()=>store.save(progress);
-const art=name=>'multivers/art/'+name+'.webp';
+const art=name=>'multivers/art/'+name+'.webp'+(name==='tonio'||name.startsWith('tonio-')?'?v=3':'');
 const image=(name,alt='',cls='')=>`<img class="${cls}" src="${art(name)}" alt="${alt}" draggable="false">`;
 const btn=(label,action,attrs='')=>`<button type="button" data-action="${action}" ${attrs}>${label}</button>`;
 const primary='class="primary"';
@@ -118,7 +118,7 @@ function circuit(){
     return btn(tile,'turn-'+i,`class="circuit-tile ${lit.has(i)?'lit':''} ${i===config.start?'source':i===config.end?'terminal':''}" aria-label="Peça ${Math.floor(i/config.size)+1}, ${i%config.size+1}${i===config.start?', font':i===config.end?', màquina':''}" ${solved?'disabled':''}`);
   }).join('');
   view.innerHTML=`<article class="panel padded machine"><h1>Restableix l’energia</h1>
-    <p>Circuit ${data.index+1} de 3. Gira les peces per connectar l’entrada daurada amb la sortida violeta.</p>
+    <p>Circuit ${data.index+1} de ${circuits.length}. Gira les peces per connectar l’entrada daurada amb la sortida violeta.</p>
     <div class="circuit ${solved?'live':''}" style="--size:${config.size}">${tiles}</div>
     <p class="feedback" aria-live="polite">${solved?'Circuit connectat. L’energia ja hi circula!':feedback}</p>
     <div class="actions">${solved?btn('Continua','circuit-next',primary):btn('Pista','hint')+btn('Reinicia el circuit','reset-circuit')}</div></article>`;
@@ -167,13 +167,20 @@ function sendObject(index,destination){
 const phases=[
   {left:34,right:67,speed:30,color:'#7be2ad',name:'Energia verda'},
   {left:54,right:77,speed:42,color:'#74cfff',name:'Energia blava'},
-  {left:22,right:38,speed:54,color:'#dfa0ff',name:'Energia violeta'}
+  {left:22,right:38,speed:54,color:'#dfa0ff',name:'Energia violeta'},
+  {left:64,right:83,speed:55,color:'#ffca77',name:'Energia ambre'},
+  {left:12,right:30,speed:56,color:'#85e3dd',name:'Energia turquesa'},
+  {left:42,right:59,speed:58,color:'#ff9ec2',name:'Energia rosa'},
+  {left:70,right:86,speed:60,color:'#c4b8ff',name:'Energia lila'},
+  {left:26,right:41,speed:62,color:'#c3e58d',name:'Energia llima'},
+  {left:50,right:64,speed:65,color:'#ffae91',name:'Energia corall'},
+  {left:76,right:89,speed:67,color:'#f9dcff',name:'Energia del portal'}
 ];
 function core(){
   const phase=phases[chapter.core];
   view.innerHTML=`<article class="panel padded machine"><h1>Estabilitza el nucli</h1>
     ${image('maquina-asset','Màquina de Regals','core-machine')}
-    <p>Fase ${chapter.core+1} de 3 · ${phase.name}</p>
+    <p>Fase ${chapter.core+1} de ${phases.length} · ${phase.name}</p>
     <p>Atura l’indicador quan entri a la zona marcada.</p>
     <div class="gauge" style="--left:${phase.left}%;--width:${phase.right-phase.left}%;--energy:${phase.color}"><span class="safe"></span><span id="needle"></span></div>
     <p class="feedback" aria-live="polite">${feedback}</p>
@@ -191,7 +198,7 @@ function stop(){
   pulse=null;
   if(x>=phase.left&&x<=phase.right){
     chapter.core++;save();playNotes(theme.win);
-    if(chapter.core===3){chapter.minigames.push('nucli');change('calma');return;}
+    if(chapter.core===phases.length){chapter.minigames.push('nucli');change('calma');return;}
     feedback='Fase estabilitzada. Activa la següent quan estiguis a punt.';
   } else {
     feedback='L’indicador ha quedat fora de la zona. Prova aquesta fase de nou.';
@@ -239,7 +246,7 @@ view.addEventListener('click',event=>{
     case 'reset-circuit':chapter.circuit.turns=[...circuits[chapter.circuit.index].initial];feedback='';save();render();break;
     case 'circuit-next':
       if(!energized(circuits[chapter.circuit.index],chapter.circuit.turns).solved)break;
-      if(chapter.circuit.index===2){chapter.minigames.push('circuit');change('diagnostic');}
+      if(chapter.circuit.index===circuits.length-1){chapter.minigames.push('circuit');change('diagnostic');}
       else{chapter.circuit.index++;chapter.circuit.turns=null;save();render();}
       break;
     case 'sort-next':
