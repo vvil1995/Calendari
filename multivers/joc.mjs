@@ -1,4 +1,4 @@
-import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=2';
+import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=4';
 import {createChapter,progressStore} from './progres.mjs';
 import {circuits,rotate,energized} from './circuits.mjs?v=3';
 
@@ -14,7 +14,7 @@ let chapter=progress.chapters[20];
 let inspected=null,selected=null,feedback='',gesture=null,suppressDragClick=false;
 let pulse=null,audio=null,ambient=null,ambientStep=0;
 const save=()=>store.save(progress);
-const art=name=>'multivers/art/'+name+'.webp'+(name==='tonio'||name.startsWith('tonio-')?'?v=3':'');
+const art=name=>'multivers/art/'+name+'.webp?v=4';
 const image=(name,alt='',cls='')=>`<img class="${cls}" src="${art(name)}" alt="${alt}" draggable="false">`;
 const btn=(label,action,attrs='')=>`<button type="button" data-action="${action}" ${attrs}>${label}</button>`;
 const primary='class="primary"';
