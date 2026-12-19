@@ -1,4 +1,4 @@
-import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs';
+import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=2';
 import {createChapter,progressStore} from './progres.mjs';
 import {circuits,rotate,energized} from './circuits.mjs';
 

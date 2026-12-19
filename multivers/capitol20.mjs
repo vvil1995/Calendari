@@ -1,4 +1,4 @@
-export const OPENING='2026-12-20T00:00:00+01:00';
+export const OPENING='2026-12-19T00:00:00+01:00';
 
 export const scenes = {
   error:{image:'maquina',lines:[
