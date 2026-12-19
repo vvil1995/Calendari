@@ -1,0 +1,38 @@
+export const directions=[[-1,0],[0,1],[1,0],[0,-1]];
+const layouts=[
+  {size:3,path:[3,4,1,2,5]},
+  {size:4,path:[4,5,1,2,6,10,9,13,14,15,11]},
+  {size:5,path:[5,6,1,2,3,8,7,12,11,16,17,18,13,14]}
+];
+export const rotate=(mask,turns)=>((mask<<turns)|(mask>>(4-turns)))&15;
+export const circuits=layouts.map(({size,path},index)=>{
+  const masks=Array(size*size).fill(0);
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1],b=path[i];
+    const d=directions.findIndex(([y,x])=>Math.floor(a/size)+y===Math.floor(b/size)&&a%size+x===b%size);
+    if(d<0)throw Error('Traçat de circuit invàlid');
+    masks[a]|=1<<d;masks[b]|=1<<((d+2)%4);
+  }
+  masks[path[0]]|=8;
+  masks[path.at(-1)]|=2;
+  const initial=masks.map((mask,i)=>mask?(i*7+index*2+1)%4:0);
+  return {size,masks,initial,start:path[0],end:path.at(-1),length:path.length};
+});
+export function energized(config,turns){
+  const {size,masks,start,end,length}=config;
+  const masksNow=masks.map((mask,i)=>rotate(mask,turns[i]));
+  const lit=new Set(),pending=masksNow[start]&8?[start]:[];
+  while(pending.length){
+    const i=pending.pop();
+    if(lit.has(i))continue;
+    lit.add(i);
+    for(const [d,[dy,dx]] of directions.entries()){
+      if(!(masksNow[i]&(1<<d)))continue;
+      const x=i%size+dx,y=Math.floor(i/size)+dy;
+      if(x<0||y<0||x>=size||y>=size)continue;
+      const j=y*size+x;
+      if(masksNow[j]&(1<<((d+2)%4)))pending.push(j);
+    }
+  }
+  return {lit,solved:lit.size===length&&lit.has(end)&&Boolean(masksNow[end]&2)};
+}
