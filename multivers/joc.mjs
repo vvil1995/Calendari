@@ -278,7 +278,7 @@ view.addEventListener('click',event=>{
     case 'pulse':pulse=performance.now();feedback='';render();break;
     case 'stop':stop();break;
     case 'replay':
-      chapter=createChapter();progress.chapters[20]=chapter;change('error');break;
+      restartChapter();break;
   }
 });
 
@@ -320,9 +320,22 @@ $('sound').addEventListener('click',()=>{
   if(progress.sound){unlockAudio();playNotes(theme.click);}
   else if(audio)audio.suspend().catch(()=>{});
 });
+function restartChapter(){
+  if(room){room.destroy();room=null;}
+  chapter=createChapter();progress.chapters[20]=chapter;
+  change('error');
+}
+$('restart-chapter').addEventListener('click',()=>{
+  const started=performance.now();
+  if(window.confirm('Vols tornar al principi? Es reiniciarà el progrés d’aquest capítol.')){
+    unlockAudio();
+    restartChapter();
+  } else if(pulse!==null) pulse+=performance.now()-started;
+});
 if(!opened){
   $('sound').hidden=true;
   view.innerHTML='<article class="panel padded"><h1>Dia 20</h1><p>La finestreta s’obre el 20 de desembre.</p></article>';
 } else {
+  $('restart-chapter').hidden=false;
   setSound();render();requestAnimationFrame(frame);
 }
