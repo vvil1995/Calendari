@@ -10,7 +10,10 @@ export function enemyArea(e){
 }
 
 export const guardianArea=b=>({x:b.x-34,y:b.y-85,w:68,h:85});
-export const impactArea=b=>({x:b.mark-58,y:408,w:116,h:22});
+export function impactArea(b){
+  const halfWidth=b.phase===2?46:58;
+  return {x:b.mark-halfWidth,y:408,w:2*halfWidth,h:22};
+}
 export function projectileArea(shot){
   const [w,h]={wave:[31,15],orb:[25,28],creature:[23,25]}[shot.type];
   return {x:shot.x-w/2,y:shot.y-h/2,w,h};

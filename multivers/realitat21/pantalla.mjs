@@ -1,5 +1,5 @@
-import {vulnerable} from './guardia.mjs?v=2';
-import {fragmentPosition,hazardState,impactArea,projectileArea} from './contacte.mjs';
+import {impactState,portalGlowing,vulnerable} from './guardia.mjs?v=4';
+import {fragmentPosition,hazardState,impactArea,projectileArea} from './contacte.mjs?v=4';
 
 const H=507;
 export const art=name=>'multivers/realitat21/art/'+name+'.webp';
@@ -138,12 +138,12 @@ export function createScreen(canvas){
     if(b&&!b.defeated){
       if(b.phase>=1){
         const edge=b.turn%2?5090:4100;
-        sprite(art('portal'),edge-camera,428,118,1,b.clock<1.6?.7:.32);
-        if(b.phase===2)sprite(art('portal'),9200-edge-camera,420,135,1,b.clock<2.1?.58:.25);
+        sprite(art('portal'),edge-camera,428,118,1,portalGlowing(b)?.7:.32);
       }
-      if(b.phase!==1&&b.clock<1.38&&b.mark!=null){
+      const impact=impactState(b);
+      if(impact){
         const {x,y,w,h}=impactArea(b);
-        c.fillStyle=b.clock>=1.17?'#ff558dd9':'#ffb65c75';
+        c.fillStyle=impact==='active'?'#ff558dd9':'#ffb65c75';
         c.fillRect(x-camera,y,w,h);
         c.strokeStyle='#ffe2ab';c.strokeRect(x-camera,y,w,h);
       }

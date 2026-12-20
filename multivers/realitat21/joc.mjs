@@ -1,8 +1,8 @@
 import {progressStore} from '../progres.mjs?v=6';
 import {maps} from './mapes.mjs?v=2';
-import {Expedition,newStage} from './motor.mjs?v=2';
-import {phaseNames,guardStatus} from './guardia.mjs?v=2';
-import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=3';
+import {Expedition,newStage} from './motor.mjs?v=4';
+import {phaseNames,guardStatus} from './guardia.mjs?v=4';
+import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=4';
 import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs';
 
 const $=id=>document.getElementById(id);

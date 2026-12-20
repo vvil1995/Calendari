@@ -1,7 +1,7 @@
 import {FLOOR} from './mapes.mjs?v=2';
-import {arenaBounds,createGuardian,strike,updateGuardian} from './guardia.mjs?v=2';
+import {arenaBounds,createGuardian,strike,updateGuardian} from './guardia.mjs?v=4';
 
-import {canCollect,enemyArea,fragmentPosition,guardianArea,hazardState,hitsPlayer,overlaps} from './contacte.mjs';
+import {canCollect,enemyArea,fragmentPosition,guardianArea,hazardState,hitsPlayer,overlaps} from './contacte.mjs?v=4';
 
 const H=53,W=15,G=1040,J=450;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
