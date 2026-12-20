@@ -1,10 +1,10 @@
-import {adjacent,robotBoards,runRobot,flowBoards,flowSolved,extendFlow,circuitBoards,rotate,energized,tasks} from './arxiu.mjs';
-import {art} from './pantalla.mjs';
+import {challengeCount,adjacent,robotBoards,runRobot,flowBoards,flowSolved,extendFlow,circuitBoards,rotate,energized,tasks} from './arxiu.mjs?v=3';
+import {art} from './pantalla.mjs?v=3';
 
 const commands={forward:'Avança',left:'Gira a l’esquerra',right:'Gira a la dreta'};
 const commandSymbol={forward:'↑',left:'↶',right:'↷'};
-const symbols=['●','◆','▲','■','✚'];
-const colours=['#ffba67','#69e3ff','#f397de','#a7f68e','#cfb0ff'];
+const symbols=['●','◆','▲','■','✚','⬟','✦','⬢'];
+const colours=['#ffba67','#69e3ff','#f397de','#a7f68e','#cfb0ff','#ff7775','#fcf58c','#eaf8ff'];
 const button=(text,action,attrs='')=>`<button type="button" data-puzzle="${action}" ${attrs}>${text}</button>`;
 const icon=(name)=>`<img alt="" src="${art(name)}" draggable="false">`;
 
@@ -12,7 +12,7 @@ export function mountPuzzle(host,kind,index,{onSolved,onNext,onBack,onSound}){
   const board={robot:robotBoards,xarxa:flowBoards,circuit:circuitBoards}[kind][index];
   const {size}=board, life=new AbortController(), {signal}=life;
   let queue=[],frame,previousCell,paths=[],active=-1,turns=[],done=false,busy=false,timer,drag=null,feedback='';
-  host.innerHTML=`<article class="panel archive-puzzle"><header><div><p class="eyebrow">Arxiu central · Prova ${index+1} de 3</p>
+  host.innerHTML=`<article class="panel archive-puzzle"><header><div><p class="eyebrow">Arxiu central · Prova ${index+1} de ${challengeCount}</p>
   <h1>${tasks[kind].title}</h1></div><div class="puzzle-tools"><button type="button" data-action="sound" id="pause-sound" aria-pressed="true">So activat</button>${button('Torna a l’arxiu','back')}</div></header>
   <p>${tasks[kind].subtitle} ${kind==='robot'&&board.chip!=null?'Recull primer el xip.':''}</p>
   <div class="puzzle-layout"><div id="grid22" class="puzzle-grid ${kind}" style="--cells:${size}" aria-label="Tauler de ${size} per ${size}"></div>
@@ -65,7 +65,7 @@ export function mountPuzzle(host,kind,index,{onSolved,onNext,onBack,onSound}){
   }
   function render(){
     repaintGrid();status.textContent=feedback;
-    if(done){actions.innerHTML=button(index===2?'Torna a l’arxiu':'Següent prova','next','class="primary"');return;}
+    if(done){actions.innerHTML=button(index+1===challengeCount?'Torna a l’arxiu':'Següent prova','next','class="primary"');return;}
     if(kind==='robot'){
       actions.innerHTML=`<div class="command-queue" aria-label="Seqüència d’instruccions">${queue.map(c=>`<span title="${commands[c]}">${commandSymbol[c]}</span>`).join('')||'<span>Afegeix instruccions</span>'}</div>
         <div class="puzzle-buttons">${Object.entries(commands).map(([id,name])=>button(commandSymbol[id]+' '+name,id,busy?'disabled':'')).join('')}
@@ -114,7 +114,7 @@ export function mountPuzzle(host,kind,index,{onSolved,onNext,onBack,onSound}){
     if(action&&kind==='robot'){
       if(action==='undo')queue.pop();
       else if(action==='clear')queue=[];
-      else if(commands[action]&&queue.length<60)queue.push(action);
+      else if(commands[action]&&queue.length<100)queue.push(action);
       feedback='';render();host.querySelector(`[data-puzzle="${action}"]:not(:disabled)`)?.focus({preventScroll:true});return;
     }
     const cell=event.target.closest('[data-cell]')?.dataset.cell;

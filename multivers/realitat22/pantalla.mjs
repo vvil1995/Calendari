@@ -1,5 +1,5 @@
 import {fragmentPosition,hazardState} from '../realitat21/contacte.mjs?v=4';
-import {city} from './mapes.mjs';
+import {city} from './mapes.mjs?v=3';
 
 export const art=name=>'multivers/realitat22/art/'+name+'.webp';
 export const prior=name=>'multivers/realitat21/art/'+name+'.webp';
@@ -100,8 +100,9 @@ export function createPainter(canvas,cityMode){
     }
     for(const o of map.points){
       if(o.kind==='exit'){
+        if(map.id==='f10')sprite(art('nucli'),o.x,o.y-78+Math.sin(time*3)*4,58);
         sprite(prior('portal'),o.x,o.y,85);
-        if(map.id==='g3')sprite(art('estabilitzador'),o.x,o.y-78+Math.sin(time*3)*4,58);
+        if(['g3','g10'].includes(map.id))sprite(art('estabilitzador'),o.x,o.y-78+Math.sin(time*3)*4,58);
       }
       if(o.kind==='check')sprite(prior('llanterna'),o.x,o.y,52);
       if(o.kind==='switch'){

@@ -74,6 +74,66 @@ export const coopMaps=[
   ],['terminal','nucli'],{gates:[gate(310,'pont-1'),gate(713,'terminal')],core:true})
 ];
 
+const gravityTrials=[
+  ['Polaritat creuada',[1,-1,1]],
+  ['Cambra de suspensió',[-1,1,-1]],
+  ['Relés alterns',[1,-1,1,-1]],
+  ['El corredor de càrrega',[-1,-1,1,-1]],
+  ['Doble ressonància',[1,-1,-1,1,1]],
+  ['El laberint polar',[-1,1,-1,1,-1]],
+  ['Sincronització de Neòpolis',[1,-1,1,-1,1,-1]]
+];
+for(const [i,[title,faces]] of gravityTrials.entries()){
+  const platforms=[],points=[],gates=[],goals=[],items=[],hazards=[];
+  for(const [j,face] of faces.entries()){
+    const x=260+j*380, y=face===1?FLOOR:CEILING, id='relé-'+j;
+    // Cal passar per la cara del relé. El cantó oposat queda bloquejat.
+    gates.push(face===1?barrier(x-105,CEILING,48,150):barrier(x-105,281,48,FLOOR-281));
+    points.push(sw(id,x,y,face===1?'Relé inferior':'Relé superior'));
+    goals.push(id);
+    if(i>=2&&j%2===1){
+      const fragment='fragment-'+j;
+      items.push(pickup(fragment,x+72,y-face*27));
+      goals.push(fragment);
+    }
+    if(i>=3&&j%2===0)hazards.push(field(x+125,face===1?405:CEILING,62,25,3.8+j*.2));
+    if(i>=4&&j%2===0&&j<faces.length-1)platforms.push(shelf(x+205,252,95,{kind:'moving',dy:45,period:3.9+j*.15}));
+  }
+  const end=faces.length*380+125;
+  gates.push(gate(end-120,'obert'));
+  points.push(check(540),exit(end));
+  gravityMaps.push(gravity('g'+(i+4),title,items.length?'Activa els relés i recull els fragments abans de sortir.':'Activa els relés a les dues cares abans de sortir.',
+    end+105,platforms,points,goals,{gates,items,hazards}));
+}
+
+const factoryTrials=[
+  ['Clau de manteniment',[false]],
+  ['Cinta de diagnòstic',[true]],
+  ['Dos sectors en cadena',[false,false]],
+  ['El túnel de retorn',[true,false]],
+  ['Muntatge en paral·lel',[false,true]],
+  ['Línia de muntatge triple',[true,true,true]],
+  ['Reactor de Neòpolis',[true,true,true,true]]
+];
+for(const [i,[title,high]] of factoryTrials.entries()){
+  const platforms=[],points=[],gates=[],goals=[];
+  for(const [j,upper] of high.entries()){
+    const x=160+j*680, trigger='pont-'+j, unlock='terminal-'+j;
+    points.push(duct('tub-'+j,x+32,x+250),duct('retorn-'+j,x+250,x+32));
+    points.push(point(trigger,'switch',x+326,FLOOR,'Polsador del Hulk',{actor:'hulk'}));
+    gates.push(gate(x+136,trigger),gate(x+570,unlock));
+    const top=upper?255:344;
+    platforms.push(shelf(x+292,344,210,{requires:trigger,hideUntil:true}));
+    if(upper)platforms.push(shelf(x+393,255,140,{requires:trigger,hideUntil:true}));
+    points.push(terminal(unlock,x+465,top,trigger));
+    goals.push(unlock);
+  }
+  const end=160+(high.length-1)*680+805;
+  points.push(plate('placa-a',end-65,FLOOR),plate('placa-b',end+65,FLOOR),exit(end));
+  coopMaps.push(stage('f'+(i+4),title,'El Hulk obre els conductes i activa els ponts. La Patri obre les terminals. Acabeu a les plaques.',
+    end+150,platforms,points,goals,{gates,core:i===6}));
+}
+
 export const city={
   width:1600,height:900,
   spawn:{patri:{x:780,y:725,facing:'up'},hulk:{x:855,y:735,facing:'up'}},

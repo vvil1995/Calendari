@@ -21,7 +21,7 @@ export const story={
   fabrica:[
     ['trobada-hulk','Hulk 3026','Escaneig complet. És un gos com jo. Però li falta el port USB.'],
     ['trobada-hulk','Patri','Té dues orelles. Comença per allà. Ens ajudes a recuperar el nucli energètic?'],
-    ['factoria','Hulk 3026','El nucli és a la tercera sala. El Hulk cap pels conductes, i tu pots activar les terminals. Les plaques de pressió també detecten potes.'],
+    ['factoria','Hulk 3026','El nucli és a l’última sala. El Hulk cap pels conductes, i tu pots activar les terminals. Les plaques de pressió també detecten potes.'],
     ['factoria','Tonio','Toca el retrat del company per prendre’n el control. L’altre es quedarà on l’has deixat. Si us encalleu, al menú de pausa podeu reiniciar la sala.','explicant']
   ],
   estabilitzador:[
@@ -59,9 +59,9 @@ export const portraits={
   Patri:'multivers/art/patri.webp',
   'Patri 3026':'multivers/realitat22/art/patri-3026.webp',
   'Hulk 3026':'multivers/realitat22/art/hulk-3026.webp',
-  'Víctor 3026':'multivers/realitat22/art/victor-3026.webp'
+  'Víctor 3026':'multivers/realitat22/art/victor-3026.webp?v=2'
 };
 export const picture=id=>({
   casa:'multivers/realitat21/art/portal-casa.webp',
   retorn:'multivers/realitat21/art/retorn.webp'
-})[id]??'multivers/realitat22/art/'+id+'.webp';
+})[id]??'multivers/realitat22/art/'+id+'.webp'+(id==='trobada-victor'?'?v=2':'');

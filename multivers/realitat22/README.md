@@ -14,7 +14,7 @@ El dia 22 s’obre a les 00.00 h del 22 de desembre de 2026 a Barcelona. El cap�
 - [Circuit elèctric](https://vvil1995.github.io/Calendari/dia22.html?test=1&prova=circuit)
 - [Seqüència final](https://vvil1995.github.io/Calendari/dia22.html?test=1&prova=final)
 
-A les proves amb tres nivells, afegeix `&nivell=2` o `&nivell=3` per seleccionar la variant. Les entrades `prova` comencen una sessió aïllada. La preferència de so es desa al perfil de prova.
+A les cinc sèries de deu nivells, afegeix `&nivell=4` fins a `&nivell=10` per provar els reptes nous. Les entrades `prova` comencen una sessió aïllada. La preferència de so es desa al perfil de prova.
 
 ## Peces compartides
 

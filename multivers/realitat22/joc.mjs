@@ -1,11 +1,11 @@
 import '../menjador/geometry.js?v=neopolis1';
 import {Team,otherActor} from './equip.mjs';
-import {city,gravityMaps,coopMaps} from './mapes.mjs';
+import {city,gravityMaps,coopMaps} from './mapes.mjs?v=3';
 import {NeopolisRun,platformRecord} from './plataformes.mjs';
-import {tasks,validateArchive} from './arxiu.mjs';
-import {mountPuzzle} from './puzles.mjs?v=2';
-import {art,prior,createPainter} from './pantalla.mjs';
-import {story,picture,portraits,OPENING} from './historia.mjs';
+import {challengeCount,tasks,validateArchive} from './arxiu.mjs?v=3';
+import {mountPuzzle} from './puzles.mjs?v=3';
+import {art,prior,createPainter} from './pantalla.mjs?v=3';
+import {story,picture,portraits,OPENING} from './historia.mjs?v=3';
 import {createSave} from './desament.mjs';
 
 const $=id=>document.getElementById(id);
@@ -18,7 +18,7 @@ const {state,chapter,save}=createSave(test,direct);
 const calendar='index.html'+(test?'?test=1':'');
 nav.querySelector('a').href=calendar;
 if(!validateArchive())throw new Error('Dades de l’arxiu invàlides');
-const archiveReady=()=>Object.keys(tasks).every(kind=>chapter.puzzles[kind]===3);
+const archiveReady=()=>Object.keys(tasks).every(kind=>chapter.puzzles[kind]>=challengeCount);
 const portrait=(id)=>id==='patri'?'multivers/art/patri.webp':'multivers/realitat21/art/hulk-repos.webp';
 const image=(src,alt='',cls='')=>`<img class="${cls}" src="${src}" alt="${alt}" draggable="false">`;
 const action=(text,id,attrs='')=>`<button type="button" data-action="${id}" ${attrs}>${text}</button>`;
@@ -196,8 +196,7 @@ function cityInteract(){
       else{chapter.archive=true;discover('victor-3026');showStory('arxiu');}
       return;
     }
-    const obtained=o.id==='gravetat'?chapter.estabilitzador:chapter.nucli;
-    if(obtained){notify('Ja heu recuperat el component d’aquest edifici.');return;}
+    if(chapter[o.id]>=challengeCount){notify('Ja heu recuperat el component d’aquest edifici.');return;}
     if(chapter.npc.includes(o.id))platformView(o.id);
     else{discover(o.id);showStory(o.id);}
     return;
@@ -233,7 +232,7 @@ function findSecret(id,hasFragment){
 function platformView(kind,index=chapter[kind],reset=false){
   resetView();area=kind;chapter.view='platform';chapter.area=kind;
   const maps=kind==='gravetat'?gravityMaps:coopMaps;
-  roomIndex=Math.max(0,Math.min(index,2));
+  roomIndex=Math.max(0,Math.min(index,maps.length-1));
   const map=maps[roomIndex];
   if(reset)delete chapter.rooms[map.id];
   const record=chapter.rooms[map.id]??=platformRecord();
@@ -249,7 +248,7 @@ function platformView(kind,index=chapter[kind],reset=false){
 function platformAdvance(){
   const kind=area;
   chapter[kind]=Math.max(chapter[kind],roomIndex+1);
-  if(chapter[kind]<3){platformView(kind);notify('Prova superada.');effect('win');return;}
+  if(chapter[kind]<challengeCount){platformView(kind);notify('Prova superada.');effect('win');return;}
   const gravity=kind==='gravetat';
   chapter[gravity?'estabilitzador':'nucli']=true;
   effect('win');showStory(gravity?'estabilitzador':'nucli');
@@ -369,16 +368,16 @@ function archiveView(){
     ${image(art('arxiu'),'L’arxiu central de Neòpolis','banner')}
     <div class="padded"><p class="eyebrow">Neòpolis 3026</p><h1>Arxiu central</h1>
     <p>${archiveReady()?'Les dades del senyal estan a punt.':'Restaura les tres consoles per recuperar les dades del senyal.'}</p>
-    <div class="archive-console">${Object.entries(tasks).map(([id,{title}])=>action(`<strong>${title}</strong><span>${chapter.puzzles[id]} de 3 proves</span>`,'puzzle-'+id,chapter.puzzles[id]===3?'disabled':'')).join('')}</div>
+    <div class="archive-console">${Object.entries(tasks).map(([id,{title}])=>action(`<strong>${title}</strong><span>${chapter.puzzles[id]} de ${challengeCount} proves</span>`,'puzzle-'+id,chapter.puzzles[id]>=challengeCount?'disabled':'')).join('')}</div>
     <div class="actions">${action('Torna a la plaça','city')}${archiveReady()?action('Consulta les dades','final',primary):''}</div></div></article>`;
 }
 function puzzleView(kind,index=chapter.puzzles[kind]){
-  if(index>=3){archiveView();return;}
+  if(index>=challengeCount){archiveView();return;}
   resetView();chapter.view='puzzle';chapter.puzzle=kind;save();
   document.body.classList.add('puzzle22');nav.hidden=true;
   disposePuzzle=mountPuzzle(view,kind,index,{
     onBack:archiveView,
-    onNext:()=>index===2?archiveView():puzzleView(kind,index+1),
+    onNext:()=>index+1===challengeCount?archiveView():puzzleView(kind,index+1),
     onSolved:()=>{chapter.puzzles[kind]=Math.max(chapter.puzzles[kind],index+1);save();},
     onSound:effect
   });
@@ -461,7 +460,7 @@ if(!opened){
   soundButton.hidden=true;
   view.innerHTML='<article class="panel padded"><h1>Realitat 22</h1><p>El portal s’obre el 22 de desembre a les 00.00 h, hora de Barcelona.</p></article>';
 }else{
-  const index=Math.max(0,Math.min((Number(params.get('nivell'))||1)-1,2));
+  const index=Math.max(0,Math.min((parseInt(params.get('nivell'),10)||1)-1,challengeCount-1));
   if(route==='ciutat')cityView();
   else if(route==='gravetat'||route==='fabrica'){chapter[route]=index;platformView(route,index);}
   else if(route==='arxiu')archiveView();

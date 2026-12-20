@@ -1,3 +1,5 @@
+import {challengeCount,extraRobots,extraFlows,extraCircuits} from './reptes.mjs';
+export {challengeCount};
 import {directions,energized,rotate} from '../circuits.mjs?v=neopolis1';
 
 export const tasks={
@@ -9,7 +11,8 @@ export const tasks={
 export const robotBoards=[
   {size:4,start:12,dir:1,end:3,wall:[]},
   {size:5,start:20,dir:0,end:4,wall:[5,6,8,11,13,14,16,18]},
-  {size:6,start:30,dir:0,end:5,chip:22,wall:[2,7,8,10,13,16,19,20,25,26,29]}
+  {size:6,start:30,dir:0,end:5,chip:22,wall:[2,7,8,10,13,16,19,20,25,26,29]},
+  ...extraRobots
 ];
 export function adjacent(size,a,b){
   return Math.abs(a%size-b%size)+Math.abs(Math.floor(a/size)-Math.floor(b/size))===1;
@@ -34,7 +37,8 @@ export function runRobot(board,commands){
 const flows=[
   [4,[[0,1,5,4],[8,12,13,9,10,6,2,3],[7,11,15,14]]],
   [5,[[0,1,2,7,6,5],[10,11,12,17,16,15,20,21,22],[23,18,13,8,3,4],[9,14,19,24]]],
-  [6,[[0,6,7,1,2,8],[14,15,9,3,4,5,11,10],[16,17,23,22,21,20,19,18],[12,13],[24,25,26,27,28,29,35,34,33,32,31,30]]]
+  [6,[[0,6,7,1,2,8],[14,15,9,3,4,5,11,10],[16,17,23,22,21,20,19,18],[12,13],[24,25,26,27,28,29,35,34,33,32,31,30]]],
+  ...extraFlows
 ];
 export const flowBoards=flows.map(([size,paths])=>({
   size,endpoints:paths.map(p=>[p[0],p.at(-1)])
@@ -65,7 +69,8 @@ export function extendFlow(board,paths,active,cell){
 const networks=[
   [3,3,[[3,4,1,2,5]],[[5,2]]],
   [4,4,[[4,5,6,7],[6,10,14,15]],[[7,2],[15,2]]],
-  [5,10,[[10,11,12,13,14],[12,7,2,1,0],[12,17,22,23,24]],[[14,2],[0,8],[24,2]]]
+  [5,10,[[10,11,12,13,14],[12,7,2,1,0],[12,17,22,23,24]],[[14,2],[0,8],[24,2]]],
+  ...extraCircuits
 ];
 export const circuitBoards=networks.map(([size,start,branches,terminals],index)=>{
   const masks=Array(size*size).fill(0);
