@@ -1,7 +1,7 @@
 import {vulnerable} from './guardia.mjs?v=2';
 import {fragmentPosition,hazardState,impactArea,projectileArea} from './contacte.mjs';
 
-export const W=900,H=507;
+const H=507;
 export const art=name=>'multivers/realitat21/art/'+name+'.webp';
 export const shared=name=>'multivers/art/'+name+'.webp?v=4';
 const known={squirrel:'esquirol',beaver:'castor',mole:'talp',deer:'cervol',rabbit:'conill',owl:'mussol',boar:'senglar'};
@@ -11,7 +11,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const options=[0,1,2,3,4,5];
 export function createScreen(canvas){
   const c=canvas.getContext('2d',{alpha:false});
-  let camera=0,scene='',maximum=0;
+  let W=canvas.width,camera=0,scene='',maximum=0;
+  const resize=new ResizeObserver(([{contentRect:{width,height}}])=>{
+    if(height>0&&width>0)W=Math.max(1,Math.round(H*width/height));
+  });
+  resize.observe(canvas);
   function get(source){
     if(!images.has(source)){
       const image=new Image();image.src=source;images.set(source,image);
@@ -42,7 +46,7 @@ export function createScreen(canvas){
     const stage=game.guard?5:options[theme];
     background(stage);
     const dirt=['#173f36','#4a332d','#24274b','#242039','#282438'][theme];
-    for(let i=0;i<5;i++){
+    for(let i=0;i<=Math.ceil(W/200);i++){
       const anchor=Math.floor((camera*.38)/200)*200+i*200;
       const x=anchor-camera*.38;
       const type=theme===2||theme===4?'fragment':'llanterna';
@@ -175,8 +179,10 @@ export function createScreen(canvas){
     c.globalAlpha=1;
   }
   return function paint(game,dt){
+    if(canvas.width!==W)canvas.width=W;
     if(scene!==game.map.id){scene=game.map.id;camera=0;}
     maximum=Math.max(0,game.map.width-W);
+    camera=Math.min(camera,maximum);
     const target=clamp(game.player.x-W*.43,0,maximum);
     if(Math.abs(target-camera)>850)camera=target;
     else camera+= (target-camera)*Math.min(1,dt*7.5);

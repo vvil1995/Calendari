@@ -1,37 +1,77 @@
 #adventure{width:min(100%,61rem)}
-.quest-header{gap:.4rem}#sound{min-height:44px}
-.gamebar{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font-size:.81rem;padding:.3rem .45rem;border:1px solid #735b80;background:#251d34;border-radius:.5rem;margin-bottom:.3rem}
-.gamebar button{font-size:.77rem;padding:.26rem .55rem}
-#help img{width:1.05rem;height:1.05rem;object-fit:contain;vertical-align:middle;margin-right:.18rem}
-#stage{color:#ffdc95}#lives{color:#ffc49f;letter-spacing:.03em}#fragments{color:#adeaff}
-.arena21{position:relative;background:#20293d;border-radius:.55rem;border:1px solid #80729b;overflow:hidden}
-.arena21 canvas{display:block;width:100%;height:auto;touch-action:none}
-#objective{font-size:.88rem;margin:.36rem 0;color:#e8dfff}
-#notice{position:absolute;bottom:.4rem;left:50%;transform:translateX(-50%);margin:0;max-width:96%;width:max-content;padding:.25rem .55rem;border-radius:.4rem;background:#1f173de7;color:#fff4cf;text-align:center;font-size:.84rem;pointer-events:none}
-#boss{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:min(87%,23rem);padding:.2rem .55rem;background:#271c3beb;border:1px solid #b98fda;text-align:center;border-radius:.45rem;font-size:.8rem;color:#ffe4fa}
-#boss label,#boss small{display:block}#boss progress{display:block;width:100%;height:.65rem;accent-color:#e094ef}
-.touchbar,.movement{display:flex;align-items:stretch;gap:.28rem}.touchbar{justify-content:space-between;padding:.25rem 0;user-select:none;-webkit-user-select:none;touch-action:none}
-.touchbar button{font-size:clamp(.65rem,2.1vw,.94rem);padding:.2rem clamp(.3rem,1.3vw,.78rem);touch-action:none;min-width:42px}
+.quest-header{gap:.4rem}
+
+body.playing21{overflow:hidden;overscroll-behavior:none}
+body.playing21 .quest-header{display:none}
+#platform{
+  --inset-top:max(.45rem,env(safe-area-inset-top));
+  --inset-left:max(.55rem,env(safe-area-inset-left));
+  --inset-right:max(.55rem,env(safe-area-inset-right));
+  --inset-bottom:max(.45rem,env(safe-area-inset-bottom));
+  position:fixed;inset:0;background:#192439
+}
+.arena21{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none}
+.arena21 canvas{display:block;width:100%;height:100%}
+.gamebar{
+  position:absolute;top:var(--inset-top);left:var(--inset-left);right:var(--inset-right);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem;pointer-events:none
+}
+.game-info{
+  max-width:min(32rem,72%);padding:.3rem .6rem;border:1px solid #735b80;
+  border-radius:.55rem;background:#171226eb;font-size:clamp(.65rem,2.4dvh,.87rem);line-height:1.25
+}
+.gamebar button{pointer-events:auto;font-size:.81rem;background:#251d34ed}
+.game-stats{display:flex;flex-wrap:wrap;column-gap:.7rem;row-gap:.1rem;margin-top:.18rem}
+#stage{color:#ffdc95}
+#lives{color:#ffc49f;white-space:nowrap}
+#fragments{color:#adeaff}
+#objective{margin:.16rem 0 0;color:#e8dfff;line-height:1.2}
+#notice{
+  position:absolute;bottom:calc(var(--inset-bottom) + 52px);left:50%;transform:translateX(-50%);
+  margin:0;max-width:85%;width:max-content;padding:.25rem .55rem;border-radius:.4rem;
+  background:#1f173de7;color:#fff4cf;text-align:center;font-size:.8rem;pointer-events:none
+}
+#boss{
+  position:absolute;top:calc(var(--inset-top) + 4.15rem);left:50%;transform:translateX(-50%);
+  width:min(66%,22rem);padding:.2rem .55rem;background:#271c3beb;border:1px solid #b98fda;
+  text-align:center;border-radius:.45rem;font-size:.75rem;color:#ffe4fa;pointer-events:none
+}
+#boss label,#boss small{display:block}
+#boss progress{display:block;width:100%;height:.65rem;accent-color:#e094ef}
+.touchbar,.movement{display:flex;align-items:stretch;gap:clamp(.22rem,1vw,.55rem)}
+.touchbar{
+  position:absolute;bottom:var(--inset-bottom);left:var(--inset-left);right:var(--inset-right);
+  justify-content:space-between;user-select:none;-webkit-user-select:none;pointer-events:none
+}
+.touchbar button{
+  font-size:clamp(.67rem,2.85vw,.95rem);min-width:44px;padding:.2rem clamp(.3rem,1.3vw,.78rem);
+  touch-action:none;pointer-events:auto;background:#292039ec
+}
 .touchbar [data-control=left],.touchbar [data-control=right]{font-size:1.2rem}
+.touchbar .primary{background:#ffda8b}
 .touchbar .held{background:#63456f;box-shadow:inset 0 0 0 2px #e8afed}
 .touchbar .primary.held{background:#ffc960;color:#392a0e}
-.touchbar #interact{max-width:8rem}
+.touchbar #interact{max-width:clamp(4.4rem,20vw,8rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+body.paused21 #screen{
+  position:fixed;z-index:1;inset:0;display:grid;place-items:start center;overflow:auto;
+  overscroll-behavior:contain;background:#130e20b8;
+  padding:max(.6rem,env(safe-area-inset-top)) max(.7rem,env(safe-area-inset-right))
+    max(.6rem,env(safe-area-inset-bottom)) max(.7rem,env(safe-area-inset-left))
+}
+body.paused21 #screen[hidden]{display:none}
+.pause-menu{width:min(100%,36rem);margin:auto}
+.pause-menu h1{font-size:clamp(1.3rem,6dvh,2rem)}
+.pause-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.pause-menu details{padding:.35rem 0}
+.pause-menu summary{cursor:pointer;min-height:44px;align-content:center}
+.pause-menu details p{margin:0 0 .4rem;font-size:.9rem}
+
 #screen .quest-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.45rem;margin-top:.7rem}
 #screen .transicio .scene-image{animation:obertura .65s ease-out}
 @keyframes obertura{from{filter:brightness(1.7) blur(4px);opacity:.2}to{opacity:1}}
-@media(max-width:550px) and (orientation:portrait){body:has(#platform:not([hidden])){overscroll-behavior:none}.arena21 canvas{min-height:13rem;object-fit:contain}}
-@media(orientation:landscape) and (max-height:550px){
- #adventure:has(#platform:not([hidden])){width:min(100%,calc((100dvh - 151px)*1.78 + 10rem));padding-top:.12rem;padding-bottom:max(.12rem,env(safe-area-inset-bottom))}
- #adventure:has(#platform:not([hidden])) .quest-header{margin-bottom:.14rem}
- .gamebar{margin-bottom:.14rem;padding:.15rem .3rem}
- .gamebar button,.quest-header button{min-height:33px;padding:.13rem .38rem}
- #objective{font-size:.72rem;margin:.12rem 0}
- .touchbar{padding:0}.touchbar button{min-height:44px}
- .arena21 canvas{width:100%;height:clamp(115px,calc(100dvh - 153px),330px);object-fit:contain}
-}
-body.playing21{overflow:hidden;overscroll-behavior:none}
-body.playing21 #adventure{width:100%;max-width:none;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-top:max(.12rem,env(safe-area-inset-top));padding-right:max(.4rem,env(safe-area-inset-right));padding-left:max(.4rem,env(safe-area-inset-left))}
-body.playing21 #platform{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
-body.playing21 .arena21 canvas{width:100%;height:100%;min-height:0;object-fit:contain}
-body.playing21 .touchbar{padding:0}
 #rotate21{margin:clamp(2rem,10vh,6rem) auto 0;text-align:center;max-width:28rem}
+@media(min-width:720px){
+  #boss{top:var(--inset-top);width:min(32%,22rem)}
+  .game-info{max-width:min(29rem,34%)}
+}

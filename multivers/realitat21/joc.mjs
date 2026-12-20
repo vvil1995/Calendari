@@ -2,7 +2,7 @@ import {progressStore} from '../progres.mjs?v=6';
 import {maps} from './mapes.mjs?v=2';
 import {Expedition,newStage} from './motor.mjs?v=2';
 import {phaseNames,guardStatus} from './guardia.mjs?v=2';
-import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=2';
+import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=3';
 import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs';
 
 const $=id=>document.getElementById(id);
@@ -25,24 +25,30 @@ let game=null,level=chapter.stage,replay=false,page='',noticeUntil=0,mode='',dia
 let audio,music,lastHud=0,stepMusic=0,last=0,carry=0;
 const landscape=matchMedia('(orientation: landscape)');
 const touchDevice=matchMedia('(pointer: coarse)');
-const orientationBlocked=()=>page==='playing'&&touchDevice.matches&&!landscape.matches;
+const inGame=()=>page==='playing'||page==='paused';
+const orientationBlocked=()=>inGame()&&touchDevice.matches&&!landscape.matches;
 const nativeFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fullRequest=()=>document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
+let triedFullscreen=false;
 function syncViewport(){
   const blocked=orientationBlocked();
-  platform.hidden=page!=='playing'||blocked;
+  platform.hidden=!inGame()||blocked;
+  platform.inert=page==='paused';
+  screen.hidden=page==='playing'||blocked;
   $('rotate21').hidden=!blocked;
-  document.body.classList.toggle('playing21',page==='playing'&&!blocked);
+  document.body.classList.toggle('playing21',inGame());
+  document.body.classList.toggle('paused21',page==='paused');
   const control=$('fullscreen21');
-  const present=typeof (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)==='function';
-  control.hidden=platform.hidden||!present;
-  control.textContent=nativeFullscreen()?'Surt de pantalla completa':'Pantalla completa';
-  control.setAttribute('aria-pressed',String(Boolean(nativeFullscreen())));
+  if(control){
+    control.textContent=nativeFullscreen()?'Surt de pantalla completa':'Pantalla completa';
+    control.setAttribute('aria-pressed',String(Boolean(nativeFullscreen())));
+  }
 }
 async function requestFull(){
-  const element=document.documentElement;
-  const request=element.requestFullscreen||element.webkitRequestFullscreen;
+  const request=fullRequest();
   if(!request||nativeFullscreen()||orientationBlocked())return;
-  try{await request.call(element);}catch{ /* The game still uses the available viewport. */ }
+  triedFullscreen=true;
+  try{await request.call(document.documentElement);}catch{ /* The game still uses the available viewport. */ }
 }
 
 const held=new Set(),pointers=new Map(),edges=new Set();
@@ -96,7 +102,7 @@ function save(){
   try{if(latest.completed.includes(21))localStorage.setItem(test?'opened-21-test':'opened-21','1');}catch{}
 }
 function view(next){
-  page=next;screen.hidden=next==='playing';syncViewport();
+  page=next;syncViewport();
   held.clear();pointers.clear();edges.clear();carry=0;
   document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));
   window.scrollTo(0,0);
@@ -212,43 +218,58 @@ function complete(){
 }
 function pause(){
   view('paused');
-  screen.innerHTML=`<article class="panel padded"><h1>Expedició en pausa</h1><p>El progrés queda desat a l’últim punt segur.</p>
-  <div class="actions">${btn('Continua','resume',primary)}${btn('Controls','controls')}</div>
-  <p>Teclat: fletxes o A/D per moure’t, Majúscules per córrer, espai per saltar, X per atacar, E per interactuar.</p></article>`;
+  const tip=game.guard&&!game.guard.defeated?guardStatus(game.guard):maps[level].goal;
+  screen.innerHTML=`<article class="panel padded pause-menu" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <h1 id="pause-title">Partida en pausa</h1>
+    <div class="pause-actions">
+      ${btn('Continua','resume',primary)}
+      ${btn('So','sound','id="pause-sound" aria-pressed="true"')}
+      ${fullRequest()?btn('Pantalla completa','fullscreen','id="fullscreen21" aria-pressed="false"'):''}
+      <a class="button" href="${$('back').getAttribute('href')}">Torna al calendari</a>
+    </div>
+    <details><summary>Controls</summary><p>Mòbil: mantén premudes les fletxes per caminar. Combina-les amb Corre, Salta o Ataca. Toca Salta una segona vegada a l’aire per fer un doble salt.</p><p>Teclat: fletxes o A/D per moure’t, Majúscules per córrer, espai per saltar, X per atacar, E per interactuar i Esc per pausar.</p></details>
+    <details><summary>Comunicador del Tonio</summary><p>${escape(tip)}</p></details>
+  </article>`;
+  setSound();syncViewport();
+  if(!orientationBlocked())screen.querySelector('[data-action="resume"]').focus();
   save();
 }
-function help(){
-  const message=game.guard?guardStatus(game.guard):maps[level].goal;
-  displayStory('help',[[level===4?'fortalesa':level===2?'cristall':'arribada','Tonio',message,'explicant']],0);
-}
-$('help').addEventListener('click',()=>{unlock();help();});
 $('pause').addEventListener('click',pause);
-$('fullscreen21').addEventListener('click',async()=>{
+platform.addEventListener('pointerup',event=>{
+  if(event.pointerType==='touch'&&page==='playing'&&!triedFullscreen&&event.target.closest('[data-control]'))requestFull();
+});
+async function toggleFullscreen(){
   if(nativeFullscreen()){
     const exit=document.exitFullscreen||document.webkitExitFullscreen;
     try{await exit?.call(document);}catch{}
   }else await requestFull();
   syncViewport();
-});
+}
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncViewport);
 for(const query of [landscape,touchDevice])query.addEventListener('change',()=>{
   if(page==='playing'){held.clear();pointers.clear();edges.clear();carry=0;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));}
   syncViewport();
 });
-$('sound').addEventListener('click',()=>{
+function toggleSound(){
   progress.sound=!progress.sound;setSound();save();
   if(progress.sound){unlock();sound([440]);}
   else audio?.suspend().catch(()=>{});
-});
+}
+$('sound').addEventListener('click',toggleSound);
 function setSound(){
-  $('sound').textContent=progress.sound?'So activat':'So silenciat';$('sound').setAttribute('aria-pressed',String(progress.sound));
+  for(const control of [$('sound'),$('pause-sound')]){
+    if(!control)continue;
+    control.textContent=progress.sound?'So activat':'So silenciat';
+    control.setAttribute('aria-pressed',String(progress.sound));
+  }
 }
 screen.addEventListener('click',event=>{
   const action=event.target.closest('[data-action]')?.dataset.action;
   if(!action)return;unlock();
   if(action==='next'){advance();return;}
   if(action==='resume'){view('playing');return;}
-  if(action==='controls'){help();return;}
+  if(action==='sound'){toggleSound();return;}
+  if(action==='fullscreen'){toggleFullscreen();return;}
   if(action.startsWith('replay-')){
     replay=true;const index=Number(action.slice(7)),record=newStage();
     record.optional=[...(chapter.levels[index]?.optional??[])];begin(index,record);return;
@@ -276,6 +297,7 @@ for(const button of document.querySelectorAll('[data-control]')){
   button.addEventListener('click',event=>{if(event.detail===0)press(control);});
 }
 window.addEventListener('keydown',event=>{
+  if(page==='paused'&&event.key==='Escape'&&!orientationBlocked()){view('playing');return;}
   if(page!=='playing'||orientationBlocked()||event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.key==='Escape'){pause();return;}
   if(event.key===' '&&event.target.closest('button,a'))return;
@@ -304,7 +326,7 @@ function frame(t){
     if(page==='playing')paint(game,dt);
     if(t-lastHud>110){hud();lastHud=t;}
     if(t>=noticeUntil)$('notice').hidden=true;
-  }
+  }else if(page==='paused'&&game&&!orientationBlocked())paint(game,0);
   requestAnimationFrame(frame);
 }
 

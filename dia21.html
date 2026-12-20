@@ -1,32 +1,35 @@
 <!doctype html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161627"><title>El multivers de Nadal · A la recerca del Hulk</title>
-<link rel="stylesheet" href="multivers/estils.css?v=6"><link rel="stylesheet" href="multivers/realitat21/estils.css?v=2">
-<script type="module" src="multivers/realitat21/joc.mjs?v=2"></script>
+<link rel="stylesheet" href="multivers/estils.css?v=6"><link rel="stylesheet" href="multivers/realitat21/estils.css?v=3">
+<script type="module" src="multivers/realitat21/joc.mjs?v=3"></script>
 </head><body>
 <main id="adventure">
-<header class="quest-header"><a id="back" href="index.html">← Calendari</a><button type="button" id="sound" aria-pressed="true">So activat</button><button type="button" id="fullscreen21" aria-pressed="false" hidden>Pantalla completa</button></header>
+<header class="quest-header"><a id="back" href="index.html">← Calendari</a><button type="button" id="sound" aria-pressed="true">So activat</button></header>
 <div id="screen"><p role="status">Comprovant el portal…</p></div>
 <section id="rotate21" class="panel padded" hidden role="status"><h1>Gira el mòbil</h1><p>Posa’l en horitzontal per jugar. La partida està aturada.</p></section>
 <section id="platform" hidden aria-label="Expedició a la realitat 21">
-  <div class="gamebar">
-    <strong id="stage"></strong><span id="lives" aria-live="polite"></span><span id="fragments"></span>
-    <div><button id="help" type="button"><img src="multivers/realitat21/art/comunicador.webp" alt="">Tonio</button> <button id="pause" type="button">Pausa</button></div>
-  </div>
   <div class="arena21">
     <canvas id="canvas" width="900" height="507" aria-label="Recorregut de plataformes de la Patri"></canvas>
+    <div class="gamebar">
+      <div class="game-info">
+        <strong id="stage"></strong>
+        <div class="game-stats"><span id="lives" aria-live="polite"></span><span id="fragments"></span></div>
+        <p id="objective"></p>
+      </div>
+      <button id="pause" type="button" aria-haspopup="dialog">Pausa</button>
+    </div>
     <div id="boss" hidden><label for="health" id="phase"></label><progress id="health" max="3" value="3"></progress><small id="attack-warning"></small></div>
     <p id="notice" role="status" hidden></p>
-  </div>
-  <p id="objective"></p>
-  <div class="touchbar" aria-label="Controls tàctils">
-    <div class="movement">
-      <button type="button" data-control="left" aria-label="Esquerra">←</button><button type="button" data-control="right" aria-label="Dreta">→</button>
-      <button type="button" data-control="run">Corre</button>
-    </div>
-    <div class="movement">
-      <button type="button" data-control="interact" id="interact">Interactua</button>
-      <button type="button" data-control="attack">Ataca</button><button type="button" data-control="jump" class="primary">Salta</button>
+    <div class="touchbar" aria-label="Controls tàctils">
+      <div class="movement">
+        <button type="button" data-control="left" aria-label="Esquerra">←</button><button type="button" data-control="right" aria-label="Dreta">→</button>
+        <button type="button" data-control="run">Corre</button>
+      </div>
+      <div class="movement">
+        <button type="button" data-control="interact" id="interact">Interactua</button>
+        <button type="button" data-control="attack">Ataca</button><button type="button" data-control="jump" class="primary">Salta</button>
+      </div>
     </div>
   </div>
 </section>
