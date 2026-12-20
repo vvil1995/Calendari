@@ -64,6 +64,7 @@ body.immersive22{overflow:hidden;overscroll-behavior:none}
 .archive-console button{padding:.75rem;text-align:left;background:linear-gradient(130deg,#364669,#283052)}
 .archive-console span{display:block;font-size:.79rem;margin-top:.25rem;color:#c3e9ff}
 .archive-puzzle{padding:clamp(.65rem,2vw,1.15rem)}
+.puzzle-tools{display:flex;flex-wrap:wrap;gap:.35rem}
 .archive-puzzle h1{font-size:clamp(1.45rem,4vw,2.15rem)}
 .puzzle-layout{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);align-items:start;gap:1rem}
 .puzzle-grid{
@@ -98,6 +99,13 @@ body.immersive22{overflow:hidden;overscroll-behavior:none}
 .command-queue{display:flex;flex-wrap:wrap;min-height:48px;gap:.24rem;padding:.3rem;margin-bottom:.6rem;background:#111b34;border-radius:.4rem}
 .command-queue span{min-width:1.6em;padding:.2rem .35rem;background:#304361;border-radius:.3rem;color:#e0eaff}
 @media(max-width:700px){.puzzle-layout{grid-template-columns:minmax(0,23rem);justify-content:center;gap:.65rem}}
-@media(orientation:landscape) and (max-height:520px){.puzzle-grid{max-width:min(100%,calc(100dvh - 7rem))}}
+@media(orientation:landscape) and (max-height:520px){
+  body.puzzle22 #adventure{padding-top:max(.25rem,env(safe-area-inset-top))}
+  .archive-puzzle{padding:.45rem}
+  .archive-puzzle header{margin-bottom:.2rem}
+  .archive-puzzle>p{margin:.2rem 0 .4rem}
+  .archive-puzzle .eyebrow,.archive-puzzle h1{margin-bottom:.1rem}
+  .puzzle-grid{max-width:min(100%,calc(100dvh - 7.9rem - env(safe-area-inset-top)))}
+}
 @media(prefers-reduced-motion:reduce){.story22 .scene-image img,.robot-token{animation:none}}
 .robot .tile:has(.robot-token){overflow:visible;z-index:1}

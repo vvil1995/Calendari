@@ -3,7 +3,7 @@ import {Team,otherActor} from './equip.mjs';
 import {city,gravityMaps,coopMaps} from './mapes.mjs';
 import {NeopolisRun,platformRecord} from './plataformes.mjs';
 import {tasks,validateArchive} from './arxiu.mjs';
-import {mountPuzzle} from './puzles.mjs';
+import {mountPuzzle} from './puzles.mjs?v=2';
 import {art,prior,createPainter} from './pantalla.mjs';
 import {story,picture,portraits,OPENING} from './historia.mjs';
 import {createSave} from './desament.mjs';
@@ -101,7 +101,7 @@ function orientation(){
 function resetView(){
   disposePuzzle?.();disposePuzzle=null;clearInput();
   area='';run=null;team=null;paused=false;blocking=false;
-  document.body.classList.remove('immersive22');
+  document.body.classList.remove('immersive22','puzzle22');
   nav.hidden=false;
   window.scrollTo(0,0);
 }
@@ -375,12 +375,14 @@ function archiveView(){
 function puzzleView(kind,index=chapter.puzzles[kind]){
   if(index>=3){archiveView();return;}
   resetView();chapter.view='puzzle';chapter.puzzle=kind;save();
+  document.body.classList.add('puzzle22');nav.hidden=true;
   disposePuzzle=mountPuzzle(view,kind,index,{
     onBack:archiveView,
     onNext:()=>index===2?archiveView():puzzleView(kind,index+1),
     onSolved:()=>{chapter.puzzles[kind]=Math.max(chapter.puzzles[kind],index+1);save();},
     onSound:effect
   });
+  syncSound();
 }
 view.addEventListener('click',event=>{
   const id=event.target.closest('[data-action]')?.dataset.action;

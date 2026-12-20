@@ -13,7 +13,7 @@ export function mountPuzzle(host,kind,index,{onSolved,onNext,onBack,onSound}){
   const {size}=board, life=new AbortController(), {signal}=life;
   let queue=[],frame,previousCell,paths=[],active=-1,turns=[],done=false,busy=false,timer,drag=null,feedback='';
   host.innerHTML=`<article class="panel archive-puzzle"><header><div><p class="eyebrow">Arxiu central · Prova ${index+1} de 3</p>
-  <h1>${tasks[kind].title}</h1></div>${button('Torna a l’arxiu','back')}</header>
+  <h1>${tasks[kind].title}</h1></div><div class="puzzle-tools"><button type="button" data-action="sound" id="pause-sound" aria-pressed="true">So activat</button>${button('Torna a l’arxiu','back')}</div></header>
   <p>${tasks[kind].subtitle} ${kind==='robot'&&board.chip!=null?'Recull primer el xip.':''}</p>
   <div class="puzzle-layout"><div id="grid22" class="puzzle-grid ${kind}" style="--cells:${size}" aria-label="Tauler de ${size} per ${size}"></div>
   <div><p id="feedback22" class="puzzle-feedback" role="status"></p><div id="puzzle-actions"></div></div></div></article>`;
