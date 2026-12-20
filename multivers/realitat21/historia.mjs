@@ -1,4 +1,4 @@
-export const opening='2026-12-21T00:00:00+01:00';
+export const opening='2026-12-20T00:00:00+01:00';
 export const intro=[
  ['portal-casa','Tonio','Patri! Ho he aconseguit! El portal de la realitat 21 ja està estable. La Màquina de Regals encara falla, però hauria d’aguantar.','alegre'],
  ['portal-casa','Patri','Has localitzat el Hulk?'],

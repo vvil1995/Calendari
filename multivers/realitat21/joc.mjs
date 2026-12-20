@@ -3,7 +3,7 @@ import {maps} from './mapes.mjs?v=2';
 import {Expedition,newStage} from './motor.mjs?v=4';
 import {phaseNames,guardStatus} from './guardia.mjs?v=4';
 import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=4';
-import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs';
+import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs?v=2';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
