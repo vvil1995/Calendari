@@ -26,7 +26,7 @@ export const circuits=layouts.map(({size,path},index)=>{
   return {size,masks,initial,start:path[0],end:path.at(-1),length:path.length};
 });
 export function energized(config,turns){
-  const {size,masks,start,end,length}=config;
+  const {size,masks,start,end,length,terminals=[[end,2]]}=config;
   const masksNow=masks.map((mask,i)=>rotate(mask,turns[i]));
   const lit=new Set(),pending=masksNow[start]&8?[start]:[];
   while(pending.length){
@@ -41,5 +41,5 @@ export function energized(config,turns){
       if(masksNow[j]&(1<<((d+2)%4)))pending.push(j);
     }
   }
-  return {lit,solved:lit.size===length&&lit.has(end)&&Boolean(masksNow[end]&2)};
+  return {lit,solved:lit.size===length&&terminals.every(([index,port])=>lit.has(index)&&Boolean(masksNow[index]&port))};
 }

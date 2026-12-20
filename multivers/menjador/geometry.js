@@ -12,15 +12,15 @@ function canWalk(x,y){
 function characterHeight(y){return 210+80*Math.max(0,Math.min(1,(y-550)/350));}
 // Col·lisions amb actors: fitting.js, adaptat a aquesta escena.
 function blockedByActor(x,y,actors=[]){return actors.some(p=>Math.pow((x-p.x)/(p.rx||52),2)+Math.pow((y-p.y)/(p.ry||28),2)<1);}
-function move(s,dx,dy,dt,actors=[],speed=230){
+function move(s,dx,dy,dt,actors=[],speed=230,walk=canWalk){
  const l=Math.hypot(dx,dy); if(!l)return false;
  s.facing=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');
  dt=Math.max(0,dt); const steps=Math.max(1,Math.ceil(speed*dt/8));
  dx=dx/l*speed*dt/steps;dy=dy/l*speed*dt/steps;
  const before={x:s.x,y:s.y};
  for(let i=0;i<steps;i++){
-  if(canWalk(s.x+dx,s.y)&&!blockedByActor(s.x+dx,s.y,actors))s.x+=dx;
-  if(canWalk(s.x,s.y+dy)&&!blockedByActor(s.x,s.y+dy,actors))s.y+=dy;
+  if(walk(s.x+dx,s.y)&&!blockedByActor(s.x+dx,s.y,actors))s.x+=dx;
+  if(walk(s.x,s.y+dy)&&!blockedByActor(s.x,s.y+dy,actors))s.y+=dy;
  }
  return s.x!==before.x||s.y!==before.y;
 }

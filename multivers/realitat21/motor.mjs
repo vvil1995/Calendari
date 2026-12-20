@@ -5,7 +5,7 @@ import {canCollect,enemyArea,fragmentPosition,guardianArea,hazardState,hitsPlaye
 
 const H=53,W=15,G=1040,J=450;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const touch=(p,x,y,w,h)=>p.x+W>x&&p.x-W<x+w&&p.y>y&&p.y-H<y+h;
+
 const overlap=(a,b,c,d)=>b>c&&a<d;
 const ranges={rabbit:1,owl:1,boar:2};
 const tile=p=>({...p,baseX:p.x,baseY:p.y,baseKind:p.kind,fall:0,active:true});
@@ -14,7 +14,7 @@ export function newStage(){return {checkpoint:null,missions:[],required:[],optio
 
 export class Expedition{
   constructor(map,record,emit=()=>{}){
-    this.map=map;this.record=record;this.emit=emit;this.time=0;this.particles=[];
+    this.map=map;this.record=record;this.gravity=1;this.actor='patri';this.emit=emit;this.time=0;this.particles=[];
     this.platforms=map.platforms.map(tile);
     this.crates=(map.crates??[]).map(c=>({...c,base:c.x,vy:0}));
     this.enemies=map.enemies.map(e=>({...e,baseX:e.x,baseY:e.y,hp:ranges[e.type],safe:record.freed.includes(e.id)}));
@@ -22,7 +22,16 @@ export class Expedition{
     if(this.guard&&record.boss==='won')this.guard.defeated=true;
     this.spawn();
   }
+  invertGravity(){
+    if(!this.map.invertible)return;
+    const p=this.player;
+    p.y-=H*this.gravity;
+    this.gravity*=-1;
+    Object.assign(p,{vy:0,ground:null,coyote:0,buffer:0,second:true});
+    this.emit('gravity');
+  }
   spawn(){
+    this.gravity=1;
     const checkpoint=this.map.points.find(p=>p.id===this.record.checkpoint);
     const x=this.guard&&!this.guard.defeated?4115:checkpoint?.x??84;
     this.player={x,y:checkpoint?.y??FLOOR,vx:0,vy:0,dir:1,ground:null,coyote:0,buffer:0,second:true,hurt:.68,cool:0,attack:0,land:0,action:0,glow:0};
@@ -42,7 +51,7 @@ export class Expedition{
     }else if(fall){
       this.spawn();
     }else{
-      p.hurt=1.35;p.vx=p.x<from?-180:180;p.vy=-210;p.ground=null;p.coyote=0;
+      p.hurt=1.35;p.vx=p.x<from?-180:180;p.vy=-210*this.gravity;p.ground=null;p.coyote=0;
     }
   }
   add(kind,id,x,y){
@@ -113,7 +122,8 @@ export class Expedition{
     if(o.kind==='cage')this.emit('cage');
   }
   step(dt,input){
-    const p=this.player;
+    const p=this.player, gravity=this.gravity;
+    const isHulk=this.actor==='hulk', halfWidth=isHulk?12:W, height=isHulk?27:H;
     this.time+=dt;
     for(const k of ['hurt','cool','attack','land','action','glow'])p[k]=Math.max(0,(p[k]??0)-dt);
     p.buffer=input.jump ? .14:Math.max(0,p.buffer-dt);
@@ -125,7 +135,7 @@ export class Expedition{
         const f=Math.sin(this.time*Math.PI*2/(s.period??4));
         s.x=s.baseX+f*(s.dx??0);s.y=s.baseY+f*(s.dy??0);
       }
-      s.active=s.kind!=='blink'||this.time%(s.period??4)<(s.period??4)*.69;
+      s.active=(!s.hideUntil||enabled)&&(s.kind!=='blink'||this.time%(s.period??4)<(s.period??4)*.69);
       if(s.kind==='fall'){
         if(p.ground===s||s.fall>0)s.fall+=dt;
         if(s.fall>.48)s.y=s.baseY+(s.fall-.48)**2*550;
@@ -134,26 +144,27 @@ export class Expedition{
       if(p.ground===s&&s.active){p.x+=s.x-beforeX;p.y+=s.y-beforeY;}
     }
     const direction=Number(input.right)-Number(input.left),sled=p.ground?.kind==='ice';
-    const target=direction*(input.run?335:210);
+    const target=direction*(isHulk?(input.run?400:265):(input.run?335:210));
     const acceleration=sled?430:p.ground?1420:1020;
     p.vx+=clamp(target-p.vx,-acceleration*dt,acceleration*dt);
     if(direction)p.dir=direction;
     if(p.buffer>0&&p.coyote>0){
-      p.vy=-J;p.ground=null;p.coyote=0;p.buffer=0;this.emit('jump');
-    }else if(input.jump&&!p.ground&&p.second){
-      p.vy=-414;p.second=false;p.buffer=0;
+      p.vy=-(isHulk?265:J)*gravity;p.ground=null;p.coyote=0;p.buffer=0;this.emit('jump');
+    }else if(!isHulk&&input.jump&&!p.ground&&p.second){
+      p.vy=-414*gravity;p.second=false;p.buffer=0;
       this.sparkle(p.x,p.y-18);this.emit('double');
     }
-    if(input.attack&&p.cool===0){
+    if(!isHulk&&input.attack&&p.cool===0){
       p.cool=.47;p.attack=.2;this.shots.push({x:p.x+p.dir*26,y:p.y-32,vx:p.dir*550,life:.67});this.emit('attack');
     }
     const oldY=p.y,oldX=p.x;
     const arena=this.guard&&!this.guard.defeated?arenaBounds():{left:18,right:this.map.width-18};
     p.x=clamp(p.x+p.vx*dt,arena.left,arena.right);
     for(const g of this.map.gates??[]){
-      if(this.fulfilled(g.requires)||!touch(p,g.x,g.y,g.w,g.h))continue;
-      if(oldX<=g.x)p.x=g.x-W;
-      else if(oldX>=g.x+g.w)p.x=g.x+g.w+W;
+      const top=gravity===1?p.y-height:p.y;
+      if(this.fulfilled(g.requires)||!overlaps(g,p.x-halfWidth,top,2*halfWidth,height))continue;
+      if(oldX<=g.x)p.x=g.x-halfWidth;
+      else if(oldX>=g.x+g.w)p.x=g.x+g.w+halfWidth;
       else p.x=oldX;
       p.vx=0;
     }
@@ -166,28 +177,28 @@ export class Expedition{
       }
       p.x=c.x+(oldX<c.x?-34:34);p.vx=0;
     }
-    p.vy+=G*dt;p.y+=p.vy*dt;
+    p.vy+=G*dt*gravity;p.y+=p.vy*dt;
     const beforeGround=p.ground;p.ground=null;
-    if(p.vy>=0){
+    if(p.vy*gravity>=0){
       let landing=null;
       for(const s of this.platforms){
-        if(!s.active||!overlap(p.x-W,p.x+W,s.x,s.x+s.w))continue;
-        if(oldY<=s.y+9&&p.y>=s.y&&(!landing||s.y<landing.y))landing=s;
+        if(!s.active||(s.face&&s.face!==gravity)||!overlap(p.x-halfWidth,p.x+halfWidth,s.x,s.x+s.w))continue;
+        if((oldY-s.y)*gravity<=9&&(p.y-s.y)*gravity>=0&&(!landing||(s.y-landing.y)*gravity<0))landing=s;
       }
-      for(const c of this.crates){
+      for(const c of gravity===1?this.crates:[]){
         const top=c.y-36;
         if(overlap(p.x-W,p.x+W,c.x-19,c.x+19)&&oldY<=top+3&&p.y>=top&&(!landing||top<landing.y))landing={y:top,active:true};
       }
       if(landing){
-        if(!beforeGround&&p.vy>125)p.land=.13;
+        if(!beforeGround&&p.vy*gravity>125)p.land=.13;
         p.y=landing.y;p.vy=0;p.ground=landing;p.second=true;
       }
     }
-    if(p.y>630){this.damage(p.x,true,'Caiguda al buit.');return;}
-    for(const h of this.map.hazards??[])if(this.hazard(h)&&hitsPlayer(p,h))this.damage(h.x+h.w/2,false,'Has tocat una esquerda activa.');
+    if(p.y>630||p.y<-130){this.damage(p.x,true,'Caiguda al buit.');return;}
+    for(const h of this.map.hazards??[])if(this.hazard(h)&&(gravity===1?hitsPlayer(p,h):overlaps(h,p.x-10,p.y+2,20,39)))this.damage(h.x+h.w/2,false,'Has tocat una esquerda activa.');
     for(const q of this.map.items){
       const point=fragmentPosition(q,this.platforms,this.time);
-      if(canCollect(p,point))this.add(q.required?'required':'optional',q.id,point.x,point.y);
+      if(canCollect(gravity===1?p:{x:p.x,y:p.y+H},point))this.add(q.required?'required':'optional',q.id,point.x,point.y);
     }
     for(const marker of this.map.points){
       if(marker.kind==='check'&&p.ground&&Math.abs(p.x-marker.x)<30&&Math.abs(p.y-marker.y)<24&&this.record.checkpoint!==marker.id){
