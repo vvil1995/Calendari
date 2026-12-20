@@ -74,14 +74,14 @@ export const scenes = {
 };
 
 export const clues=[
-  ['maquina','Màquina de Regals',53,48,'El nucli s’encén i s’apaga. Un dels conductes està buit.','Circuit d’energia interromput'],
-  ['diagnostic','Pantalla de diagnòstic',89,35,'La pantalla marca dos pics d’energia just abans de l’avaria.','Dos pics d’energia'],
-  ['xocolata','Rajola de xocolata',73,84,'Patri: «Per què hi ha una rajola aquí?» Tonio: «No hauria d’haver sortit del portal.»','Rajola fora del seu món'],
-  ['casino','Fitxa de casino',37,90,'El Hulk ensuma la fitxa. Té pols brillant, igual que el cable de la màquina.','Rastre de pols als objectes'],
-  ['llibre','Llibre antic',14,51,'En una pàgina hi diu que cada realitat té una signatura pròpia. La resta està ratllada.','Cada realitat té una signatura'],
-  ['victor','Víctor',35,51,'«He sentit un clac abans del fum. Això ja compta com a declaració oficial?»','El Víctor ha sentit un clac'],
-  ['hulk','Hulk',20,77,'El Hulk torna a ensumar els cables i recula amb les orelles dretes.','El Hulk detecta l’anomalia'],
-  ['tonio','Tonio',80,53,'«El detector només fa pampallugues quan l’energia va en el sentit contrari.»','Flux d’energia invertit']
+  ['maquina','Màquina de Regals','El nucli s’encén i s’apaga. Un dels conductes està buit.','Circuit d’energia interromput'],
+  ['diagnostic','Pantalla de diagnòstic','La pantalla marca dos pics d’energia just abans de l’avaria.','Dos pics d’energia'],
+  ['xocolata','Rajola de xocolata','Patri: «Per què hi ha una rajola aquí?» Tonio: «No hauria d’haver sortit del portal.»','Rajola fora del seu món'],
+  ['casino','Fitxa de casino','El Hulk ensuma la fitxa. Té pols brillant, igual que el cable de la màquina.','Rastre de pols als objectes'],
+  ['llibre','Llibre antic','En una pàgina hi diu que cada realitat té una signatura pròpia. La resta està ratllada.','Cada realitat té una signatura'],
+  ['victor','Víctor','«He sentit un clac abans del fum. Això ja compta com a declaració oficial?»','El Víctor ha sentit un clac'],
+  ['hulk','Hulk','El Hulk torna a ensumar els cables i recula amb les orelles dretes.','El Hulk detecta l’anomalia'],
+  ['tonio','Tonio','«El detector només fa pampallugues quan l’energia va en el sentit contrari.»','Flux d’energia invertit']
 ];
 
 export const worlds={

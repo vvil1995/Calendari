@@ -1,5 +1,6 @@
-import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=5';
-import {createChapter,progressStore} from './progres.mjs';
+import {OPENING,scenes,clues,worlds,rounds} from './capitol20.mjs?v=6';
+import {createChapter,progressStore} from './progres.mjs?v=6';
+import {mountRoom} from './menjador/exploracio.mjs';
 import {circuits,rotate,energized} from './circuits.mjs?v=3';
 
 const $=id=>document.getElementById(id);
@@ -11,7 +12,7 @@ const opened=test||Date.now()>=Date.parse(OPENING);
 const store=progressStore(test);
 const progress=store.load();
 let chapter=progress.chapters[20];
-let inspected=null,selected=null,feedback='',gesture=null,suppressDragClick=false;
+let room=null,selected=null,feedback='',gesture=null,suppressDragClick=false;
 let pulse=null,audio=null,ambient=null,ambientStep=0;
 const save=()=>store.save(progress);
 const art=name=>'multivers/art/'+name+'.webp?v=4';
@@ -48,8 +49,9 @@ function setSound(){
 }
 function discover(text){if(!progress.knowledge.includes(text))progress.knowledge.push(text);}
 function change(scene){
+  if(room){room.destroy();room=null;}
   chapter.scene=scene;chapter.line=0;
-  inspected=null;selected=null;feedback='';pulse=null;
+ selected=null;feedback='';pulse=null;
   if(scene==='mapa')discover('Els jocs del calendari són realitats paral·leles.');
   if(scene==='presencia')discover('Hi ha portals oberts sense autorització.');
   if(scene==='silenci'){
@@ -95,16 +97,39 @@ function story(){
 }
 
 function explore(){
-  const item=clues.find(clue=>clue[0]===inspected);
-  view.innerHTML=`<article class="panel"><div class="padded"><h1>Investiga el menjador</h1>
-    <p>Toca els objectes i parla amb la família. ${chapter.investigated.length} de ${clues.length} pistes.</p></div>
-    <div class="room">${image('investiga','Menjador amb escales, sofà, taula i la Màquina de Regals')}
-    ${clues.map(([id,name,x,y],i)=>btn(i+1,'inspect-'+id,`class="hotspot ${chapter.investigated.includes(id)?'seen':''}" style="--x:${x}%;--y:${y}%" aria-label="${name}"`)).join('')}</div>
-    <div class="padded">
-    <div class="objects">${clues.map(([id,name],i)=>btn((i+1)+'. '+name,'inspect-'+id,`aria-pressed="${inspected===id}" class="${chapter.investigated.includes(id)?'seen':''}"`)).join('')}</div>
-    <p class="feedback" aria-live="polite">${item?'<strong>'+item[1]+'</strong> · '+item[4]:''}</p>
-    ${btn('Repara el circuit','unlock',chapter.investigated.length===clues.length?primary:'disabled')}
+  view.innerHTML=`<article class="panel exploration"><div class="padded room-heading"><h1>Investiga el menjador</h1>
+    <p>Mou la Patri amb les fletxes i toca <strong>Investiga</strong> quan siguis a prop d’una pista.</p>
+    <p id="room-count"></p></div>
+    <div class="room-stage"><img src="multivers/menjador/art/menjador.webp" width="1672" height="941" alt=""><canvas width="1672" height="941" aria-label="Menjador familiar. Mou la Patri amb les fletxes i prem E per investigar." tabindex="0"></canvas></div>
+    <div class="padded room-tools">
+      <p data-room-status aria-live="polite"></p>
+      <div class="room-controls"><div class="room-dpad" aria-label="Controls de moviment">
+        <button type="button" data-dir="up" aria-label="Amunt">↑</button>
+        <button type="button" data-dir="left" aria-label="Esquerra">←</button>
+        <button type="button" data-dir="down" aria-label="Avall">↓</button>
+        <button type="button" data-dir="right" aria-label="Dreta">→</button>
+      </div><button type="button" data-room-action class="primary" disabled>Investiga</button></div>
+      <section id="room-note" hidden aria-labelledby="room-note-title"><h2 id="room-note-title"></h2>
+      <p id="room-note-text"></p>${btn('Continua investigant','close-note',primary)}</section>
+      <div class="actions room-unlock">${btn('Repara el circuit','unlock',primary+' disabled')}</div>
     </div></article>`;
+  function updateCount(){
+    $('room-count').textContent=chapter.investigated.length+' de '+clues.length+' pistes trobades';
+    view.querySelector('[data-action="unlock"]').disabled=chapter.investigated.length!==clues.length;
+  }
+  room=mountRoom(view,{
+    clues,visited:chapter.investigated,initial:chapter.room,
+    onSave(position){chapter.room=position;save();},
+    onInspect(id){
+      const item=clues.find(clue=>clue[0]===id);
+      if(!chapter.investigated.includes(id)){chapter.investigated.push(id);discover(item[3]);}
+      unlockAudio();playNotes(theme.click);save();updateCount();
+      $('room-note-title').textContent=item[1];$('room-note-text').textContent=item[2];
+      $('room-note').hidden=false;
+      view.querySelector('[data-action="close-note"]').focus();
+    }
+  });
+  updateCount();
 }
 
 function circuit(){
@@ -226,12 +251,6 @@ view.addEventListener('click',event=>{
   const action=event.target.closest('[data-action]')?.dataset.action;
   if(!action||suppressDragClick&&event.detail!==0)return;
   unlockAudio();
-  if(action.startsWith('inspect-')&&chapter.scene==='explora'){
-    inspected=action.slice(8);
-    const item=clues.find(c=>c[0]===inspected);
-    if(item&&!chapter.investigated.includes(inspected)){chapter.investigated.push(inspected);discover(item[5]);save();}
-    render();return;
-  }
   if(action.startsWith('turn-')&&chapter.scene==='circuit'){turn(Number(action.slice(5)));return;}
   if(action.startsWith('item-')&&chapter.scene==='objectes'){if(event.detail===0)selectObject(Number(action.slice(5)));return;}
   if(action.startsWith('portal-')&&chapter.scene==='objectes'){
@@ -241,6 +260,8 @@ view.addEventListener('click',event=>{
   }
   switch(action){
     case 'next':advance();break;
+    case 'close-note':
+      $('room-note').hidden=true;room.resume();view.querySelector('[data-room-action]').focus({preventScroll:true});break;
     case 'unlock':if(chapter.investigated.length===clues.length)change('abansCircuit');break;
     case 'hint':hint();break;
     case 'reset-circuit':chapter.circuit.turns=[...circuits[chapter.circuit.index].initial];feedback='';save();render();break;

@@ -1,5 +1,5 @@
 export function createChapter(){
-  return {scene:'error',line:0,dialogues:[],investigated:[],circuit:{index:0,turns:null},sort:{index:0,returned:[]},core:0,minigames:[]};
+  return {scene:'error',line:0,dialogues:[],investigated:[],room:null,circuit:{index:0,turns:null},sort:{index:0,returned:[]},core:0,minigames:[]};
 }
 export function createProgress(){
   return {version:1,chapter:20,chapters:{20:createChapter()},completed:[],family:{patri:'casa',jan:'casa',victor:'casa',hulk:'casa'},recovered:[],portals:{21:'tancat'},inventory:[],knowledge:[],sound:true};
