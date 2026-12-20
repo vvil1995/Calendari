@@ -1,5 +1,7 @@
-import {FLOOR} from './mapes.mjs';
-import {arenaBounds,createGuardian,strike,updateGuardian} from './guardia.mjs';
+import {FLOOR} from './mapes.mjs?v=2';
+import {arenaBounds,createGuardian,strike,updateGuardian} from './guardia.mjs?v=2';
+
+import {canCollect,enemyArea,fragmentPosition,guardianArea,hazardState,hitsPlayer,overlaps} from './contacte.mjs';
 
 const H=53,W=15,G=1040,J=450;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -29,10 +31,10 @@ export class Expedition{
     for(const c of this.crates){c.x=c.base;c.y=FLOOR;c.vy=0;}
     for(const p of this.platforms){p.fall=0;}
   }
-  damage(from,fall=false){
+  damage(from,fall=false,reason='Contacte amb un enemic corromput.'){
     const p=this.player;
     if(p.hurt>0&&!fall)return;
-    this.record.lives--;this.emit('hurt');
+    this.record.lives--;this.emit('hurt',reason);
     if(this.record.lives<=0){
       this.record.lives=3;
       if(this.guard&&!this.guard.defeated)this.guard=createGuardian();
@@ -181,10 +183,11 @@ export class Expedition{
         p.y=landing.y;p.vy=0;p.ground=landing;p.second=true;
       }
     }
-    if(p.y>630){this.damage(p.x,true);return;}
-    for(const h of this.map.hazards??[])if(this.hazard(h)&&touch(p,h.x,h.y,h.w,h.h))this.damage(h.x+h.w/2);
+    if(p.y>630){this.damage(p.x,true,'Caiguda al buit.');return;}
+    for(const h of this.map.hazards??[])if(this.hazard(h)&&hitsPlayer(p,h))this.damage(h.x+h.w/2,false,'Has tocat una esquerda activa.');
     for(const q of this.map.items){
-      if(Math.abs(p.x-q.x)<28&&Math.abs((p.y-28)-q.y)<33)this.add(q.required?'required':'optional',q.id,q.x,q.y);
+      const point=fragmentPosition(q,this.platforms,this.time);
+      if(canCollect(p,point))this.add(q.required?'required':'optional',q.id,point.x,point.y);
     }
     for(const marker of this.map.points){
       if(marker.kind==='check'&&p.ground&&Math.abs(p.x-marker.x)<30&&Math.abs(p.y-marker.y)<24&&this.record.checkpoint!==marker.id){
@@ -199,24 +202,25 @@ export class Expedition{
     for(const a of this.particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;}
     this.particles=this.particles.filter(a=>a.life>0);
   }
-  hazard(h){return this.time%h.period>h.period*.52;}
+  hazard(h){return hazardState(h,this.time)==='active';}
   combat(dt,oldY){
     const p=this.player;
     for(const e of this.enemies){
       if(e.safe)continue;
       e.x=e.baseX+Math.sin(this.time*(e.type==='owl'?1.5:1.12)+e.baseX*.003)*e.range;
       e.y=e.baseY+(e.type==='owl'?Math.sin(this.time*2.7)*29:0);
-      if(!touch(p,e.x-22,e.y-48,44,48))continue;
-      if(e.type==='rabbit'&&p.vy>0&&oldY<=e.y-32){this.purify(e);p.vy=-296;p.ground=null;p.second=true;}
-      else this.damage(e.x);
+      const area=enemyArea(e);
+      if(e.type==='rabbit'&&p.vy>0&&oldY<=area.y+6&&p.y>=area.y&&overlaps(area,p.x-11,p.y-10,22,10)){
+        this.purify(e);p.vy=-296;p.ground=null;p.second=true;
+      }else if(hitsPlayer(p,area))this.damage(e.x);
     }
     if(this.guard&&!this.guard.defeated){
       const b=this.guard;
-      updateGuardian(b,dt,p,x=>this.damage(x),this.emit);
-      if(touch(p,b.x-55,b.y-115,110,115)){
-        if(b.phase!==1&&p.vy>0&&oldY<=b.y-96&&strike(b,this.emit)){p.vy=-325;p.ground=null;p.second=true;}
-        else this.damage(b.x);
-      }
+      updateGuardian(b,dt,p,(x,reason)=>this.damage(x,false,reason),this.emit);
+      const area=guardianArea(b);
+      if(b.phase!==1&&p.vy>0&&oldY<=area.y+6&&p.y>=area.y&&overlaps(area,p.x-11,p.y-10,22,10)&&strike(b,this.emit)){
+        p.vy=-325;p.ground=null;p.second=true;
+      }else if(hitsPlayer(p,area))this.damage(b.x,false,'Has tocat el Guardià.');
     }
     for(const s of this.shots){
       s.x+=s.vx*dt;s.life-=dt;

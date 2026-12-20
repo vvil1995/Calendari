@@ -1,8 +1,8 @@
 import {progressStore} from '../progres.mjs?v=6';
-import {maps} from './mapes.mjs';
-import {Expedition,newStage} from './motor.mjs';
-import {phaseNames,guardStatus} from './guardia.mjs';
-import {art,shared,actorArt,createScreen} from './pantalla.mjs';
+import {maps} from './mapes.mjs?v=2';
+import {Expedition,newStage} from './motor.mjs?v=2';
+import {phaseNames,guardStatus} from './guardia.mjs?v=2';
+import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=2';
 import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs';
 
 const $=id=>document.getElementById(id);
@@ -23,6 +23,28 @@ const primary='class="primary"';
 const known={Patri:'patri',Jan:'jan'};
 let game=null,level=chapter.stage,replay=false,page='',noticeUntil=0,mode='',dialog=null,puzzle=[];
 let audio,music,lastHud=0,stepMusic=0,last=0,carry=0;
+const landscape=matchMedia('(orientation: landscape)');
+const touchDevice=matchMedia('(pointer: coarse)');
+const orientationBlocked=()=>page==='playing'&&touchDevice.matches&&!landscape.matches;
+const nativeFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function syncViewport(){
+  const blocked=orientationBlocked();
+  platform.hidden=page!=='playing'||blocked;
+  $('rotate21').hidden=!blocked;
+  document.body.classList.toggle('playing21',page==='playing'&&!blocked);
+  const control=$('fullscreen21');
+  const present=typeof (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)==='function';
+  control.hidden=platform.hidden||!present;
+  control.textContent=nativeFullscreen()?'Surt de pantalla completa':'Pantalla completa';
+  control.setAttribute('aria-pressed',String(Boolean(nativeFullscreen())));
+}
+async function requestFull(){
+  const element=document.documentElement;
+  const request=element.requestFullscreen||element.webkitRequestFullscreen;
+  if(!request||nativeFullscreen()||orientationBlocked())return;
+  try{await request.call(element);}catch{ /* The game still uses the available viewport. */ }
+}
+
 const held=new Set(),pointers=new Map(),edges=new Set();
 const notes={
  jump:[350,500],double:[500,740],attack:[240,570],required:[466,650,880],optional:[523,780],missions:[300,440,620],
@@ -74,7 +96,7 @@ function save(){
   try{if(latest.completed.includes(21))localStorage.setItem(test?'opened-21-test':'opened-21','1');}catch{}
 }
 function view(next){
-  page=next;screen.hidden=next==='playing';platform.hidden=next!=='playing';
+  page=next;screen.hidden=next==='playing';syncViewport();
   held.clear();pointers.clear();edges.clear();carry=0;
   document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));
   window.scrollTo(0,0);
@@ -93,7 +115,7 @@ function line(){
   if(ahead&&ahead[0]!==picture){const im=new Image();im.src=art(ahead[0]);}
 }
 function storyDone(){
-  if(mode==='intro'){chapter.view='map';chapter.line=0;save();begin(0);return;}
+  if(mode==='intro'){chapter.view='map';chapter.line=0;save();begin(0);if(touchDevice.matches)requestFull();return;}
   if(mode==='crystal'||mode==='guardian'||mode==='npc'||mode==='rescue'||mode==='help'){view('playing');return;}
   if(mode==='transition'){if(replay){complete();return;}chapter.view='map';chapter.line=0;chapter.stage=level+1;save();begin(chapter.stage);return;}
   if(mode==='ending'){
@@ -149,6 +171,7 @@ function onEvent(kind,data){
   if(notes[kind])sound(notes[kind]);
   if(kind==='notice'){notice(data);return;}
   if(kind==='checkpoint'){notice(data);save();return;}
+  if(kind==='hurt'){notice(data);save();return;}
   if(kind==='phase'){
     notice(game.guard.phase===1?'Desactiva les dues àncores de l’escut.':'El Guardià combina esquerdes i impactes.');return;
   }
@@ -177,7 +200,7 @@ function onEvent(kind,data){
     displayStory('ending',ending,0);return;
   }
   if(replay&&kind==='optional'&&chapter.levels[level])chapter.levels[level].optional=copyUnique(chapter.levels[level].optional,[data]);
-  if(!replay&&['required','optional','missions','talked','freed','hurt'].includes(kind)||replay&&kind==='optional')save();
+  if(!replay&&['required','optional','missions','talked','freed'].includes(kind)||replay&&kind==='optional')save();
 }
 function complete(){
   view('complete');
@@ -200,6 +223,18 @@ function help(){
 }
 $('help').addEventListener('click',()=>{unlock();help();});
 $('pause').addEventListener('click',pause);
+$('fullscreen21').addEventListener('click',async()=>{
+  if(nativeFullscreen()){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    try{await exit?.call(document);}catch{}
+  }else await requestFull();
+  syncViewport();
+});
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncViewport);
+for(const query of [landscape,touchDevice])query.addEventListener('change',()=>{
+  if(page==='playing'){held.clear();pointers.clear();edges.clear();carry=0;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));}
+  syncViewport();
+});
 $('sound').addEventListener('click',()=>{
   progress.sound=!progress.sound;setSound();save();
   if(progress.sound){unlock();sound([440]);}
@@ -230,7 +265,7 @@ function press(control){if(!['left','right','run'].includes(control))edges.add(c
 for(const button of document.querySelectorAll('[data-control]')){
   const control=button.dataset.control;
   button.addEventListener('pointerdown',event=>{
-    if(page!=='playing'||event.button!==0||button.disabled)return;
+    if(page!=='playing'||orientationBlocked()||event.button!==0||button.disabled)return;
     event.preventDefault();button.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId,control);button.classList.add('held');press(control);unlock();
   });
@@ -241,7 +276,7 @@ for(const button of document.querySelectorAll('[data-control]')){
   button.addEventListener('click',event=>{if(event.detail===0)press(control);});
 }
 window.addEventListener('keydown',event=>{
-  if(page!=='playing'||event.ctrlKey||event.metaKey||event.altKey)return;
+  if(page!=='playing'||orientationBlocked()||event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.key==='Escape'){pause();return;}
   if(event.key===' '&&event.target.closest('button,a'))return;
   const key=event.key.length===1?event.key.toLowerCase():event.key;
@@ -258,7 +293,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='pl
 window.addEventListener('pagehide',save);
 function frame(t){
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-  if(page==='playing'&&game){
+  if(page==='playing'&&game&&!orientationBlocked()){
     carry+=dt;
     while(carry>=1/120&&page==='playing'){
       const active=new Set([...held,...pointers.values()]);

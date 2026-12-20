@@ -1,4 +1,5 @@
-import {vulnerable} from './guardia.mjs';
+import {vulnerable} from './guardia.mjs?v=2';
+import {fragmentPosition,hazardState,impactArea,projectileArea} from './contacte.mjs';
 
 export const W=900,H=507;
 export const art=name=>'multivers/realitat21/art/'+name+'.webp';
@@ -63,9 +64,17 @@ export function createScreen(canvas){
     }
     for(const g of map.gates??[])if(!game.fulfilled(g.requires))draw(art('porta'),g.x-camera-8,g.y,52,g.h);
     for(const h of map.hazards??[]){
-      const glow=game.hazard(h)?'.86':'.25';
-      c.save();c.globalAlpha=Number(glow);
-      for(let x=h.x;x<h.x+h.w;x+=25)sprite(art('fragment'),x-camera,h.y+16,27+Math.sin(time*8+x)*5);
+      const state=hazardState(h,time);
+      const x=h.x-camera;
+      const style={safe:'#78b5cd48',warning:'#ffbe59c0',active:'#ff5375ed'}[state];
+      c.save();c.fillStyle=style;c.fillRect(x,h.y,h.w,h.h);
+      c.strokeStyle=style;c.lineWidth=2;c.strokeRect(x,h.y,h.w,h.h);
+      if(state!=='safe'){
+        c.beginPath();c.rect(x,h.y,h.w,h.h);c.clip();
+        for(let l=x-h.h;l<x+h.w;l+=13){
+          c.beginPath();c.moveTo(l,h.y+h.h);c.lineTo(l+h.h,h.y);c.strokeStyle='#ffecdd93';c.stroke();
+        }
+      }
       c.restore();
     }
     if(map.id==='corromput'){
@@ -100,13 +109,13 @@ export function createScreen(canvas){
     }
     for(const q of map.items){
       if(record[q.required?'required':'optional'].includes(q.id))continue;
-      const x=q.x-camera;
+      const {x:worldX,y}=fragmentPosition(q,game.platforms,time);
+      const x=worldX-camera;
       if(x<-30||x>W+30)continue;
-      const bob=Math.sin(q.x*.021+time*3.1)*5;
       if(q.required){
         c.save();c.shadowColor='#ffe4a8';c.shadowBlur=15;
-        sprite(art('fragment'),x,q.y+15+bob,34);c.restore();
-      }else sprite(art('fragment'),x,q.y+13+bob,29,1,.78);
+        sprite(art('fragment'),x,y+16,34);c.restore();
+      }else sprite(art('fragment'),x,y+14,29,1,.78);
     }
     for(const box of game.crates)sprite(art('caixa'),box.x-camera,box.y,42);
   }
@@ -128,13 +137,21 @@ export function createScreen(canvas){
         sprite(art('portal'),edge-camera,428,118,1,b.clock<1.6?.7:.32);
         if(b.phase===2)sprite(art('portal'),9200-edge-camera,420,135,1,b.clock<2.1?.58:.25);
       }
-      if(b.clock<.95&&b.mark!=null){
-        c.fillStyle='#dca0f87a';c.fillRect(b.mark-camera-60,421,120,7);
+      if(b.phase!==1&&b.clock<1.38&&b.mark!=null){
+        const {x,y,w,h}=impactArea(b);
+        c.fillStyle=b.clock>=1.17?'#ff558dd9':'#ffb65c75';
+        c.fillRect(x-camera,y,w,h);
+        c.strokeStyle='#ffe2ab';c.strokeRect(x-camera,y,w,h);
       }
       c.save();c.shadowColor=vulnerable(b)?'#fff399':'#c56fff';c.shadowBlur=18;
       sprite(art(b.y<419?'guardia-salt':'guardia'),b.x-camera,b.y,167,p.x<b.x?1:-1,b.hit>0&&Math.floor(time*23)%2?.58:1);
       c.restore();
-      for(const q of b.projectiles)sprite(art(q.type==='creature'?'conill':'fragment'),q.x-camera,q.y+10,q.type==='wave'?30:40);
+      for(const q of b.projectiles){
+        if(q.life<=0)continue;
+        const {x,y,w,h}=projectileArea(q);
+        if(q.type==='wave'){c.fillStyle='#ff96e0aa';c.fillRect(x-camera,y,w,h);}
+        draw(art(q.type==='creature'?'conill':'fragment'),x-camera-3,y-3,w+6,h+6);
+      }
     }
     let pose='repos';
     if(p.hurt>.75)pose='cop';

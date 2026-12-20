@@ -1,3 +1,5 @@
+import {hitsPlayer,impactArea,projectileArea} from './contacte.mjs';
+
 export const phaseNames=['El guardià','Les esquerdes','La sobrecàrrega'];
 const arena={left:4090,right:5100};
 export const arenaBounds=()=>arena;
@@ -29,7 +31,6 @@ export function updateGuardian(b,dt,player,damage,emit){
   if(old<1.17&&b.clock>=1.17){
     if(b.phase!==1){
       for(const dir of [-1,1])b.projectiles.push({x:b.mark,y:412,vx:dir*290,life:2.6,type:'wave'});
-      if(Math.abs(player.x-b.mark)<62&&player.y>372)damage(b.mark);
       emit('slam');
     }
     if(b.phase!==0){
@@ -40,9 +41,14 @@ export function updateGuardian(b,dt,player,damage,emit){
       emit('portal');
     }
   }
+  if(b.phase!==1&&b.clock>=1.17&&b.clock<1.38&&hitsPlayer(player,impactArea(b)))damage(b.mark,'T’ha tocat l’impacte marcat al terra.');
   for(const s of b.projectiles){
+    if(s.life<=0)continue;
     s.x+=s.vx*dt;s.life-=dt;
-    if(Math.abs(s.x-player.x)<24&&s.y>player.y-54&&s.y<player.y){damage(s.x);s.life=0;}
+    if(s.life>0&&hitsPlayer(player,projectileArea(s))){
+      damage(s.x,s.type==='creature'?'T’ha tocat una criatura del portal.':'T’ha tocat un projectil del Guardià.');
+      s.life=0;
+    }
   }
   b.projectiles=b.projectiles.filter(s=>s.life>0&&s.x>arena.left-70&&s.x<arena.right+70);
 }

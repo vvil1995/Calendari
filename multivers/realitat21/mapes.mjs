@@ -2,7 +2,7 @@ export const FLOOR=430;
 const floor=(x,w,kind='solid')=>({x,y:FLOOR,w,h:130,kind});
 const ledge=(x,y,w,kind='one',extra={})=>({x,y,w,h:24,kind,...extra});
 const foe=(id,x,y,type,range=65)=>({id,x,y,type,range});
-const item=(id,x,y,required=false)=>({id,x,y,required});
+const item=(id,x,y,required=false,follow=false)=>({id,x,y,required,follow});
 const point=(id,x,y,kind,options={})=>({id,x,y,kind,...options});
 const check=(id,x)=>point(id,x,FLOOR,'check');
 const npc=(id,x,name,actor,line)=>point(id,x,FLOOR,'npc',{name,actor,line});
@@ -17,7 +17,7 @@ export const maps=[
   ledge(185,350,120),ledge(575,330,145),ledge(1000,318,165),ledge(1310,257,148),ledge(1840,347,148),
   ledge(2125,265,185,'moving',{dy:46,period:3.4}),ledge(2660,350,185),ledge(2910,277,145),ledge(3600,330,160),ledge(3750,248,175)],
  enemies:[foe('ba',1000,FLOOR,'rabbit'),foe('bb',1420,257,'rabbit',33),foe('bc',1960,285,'owl',125),foe('bd',2750,FLOOR,'rabbit'),foe('be',3670,FLOOR,'rabbit')],
- items:[item('b1',1090,285,true),item('b2',2230,238,true),item('b3',3680,295,true),item('b-extra1',1365,220),item('b-extra2',2960,242),item('b-extra3',3870,210)],
+ items:[item('b1',1090,285,true),item('b2',2230,238,true,true),item('b3',3680,295,true),item('b-extra1',1365,220),item('b-extra2',2960,242),item('b-extra3',3870,210)],
  points:[npc('esquirol',340,'Biel, esquirol explorador','squirrel','He vist passar un gos petit, més valent que tot el meu equip. Recupera les tres peces del detector i podré seguir el seu rastre.'),
   check('bc1',950),check('bc2',2580),point('sortida',4140,FLOOR,'exit',{name:'Travessa el portal'})]
 },
@@ -51,7 +51,7 @@ export const maps=[
  gates:[{x:1760,y:276,w:34,h:154,requires:'m1'},{x:2745,y:275,w:34,h:155,requires:'m2'}],
  hazards:[{x:1110,y:414,w:130,h:16,period:3.6},{x:3450,y:413,w:145,h:17,period:3.1}],
  enemies:[foe('ma',1050,FLOOR,'rabbit',29),foe('mb',1510,FLOOR,'boar'),foe('mc',2420,302,'owl',100),foe('md',3360,FLOOR,'rabbit',60)],
- items:[item('m-extra1',1450,220),item('m-extra2',2650,243),item('m-extra3',4500,145)],
+ items:[item('m-extra1',1450,220,false,true),item('m-extra2',2650,243),item('m-extra3',4500,145)],
  points:[npc('talp',294,'Roc, talp miner','mole','Pots obrir el rail a dalt, empènyer una caixa cap a la placa i activar l’ascensor més endavant. Els cristalls tenen els seus propis ritmes.'),
   mechanic('m1',1630,260,'Senyal del rail'),mechanic('m2',2530,FLOOR,'Placa del contrapes',{weight:'m-caixa'}),
   mechanic('m3',3710,204,'Control de l’ascensor'),point('cristall',3200,FLOOR,'crystal',{name:'Cristall apagat'}),
