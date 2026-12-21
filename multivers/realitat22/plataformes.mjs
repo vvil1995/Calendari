@@ -1,3 +1,4 @@
+import {hazardState} from '../realitat21/contacte.mjs?v=4';
 import {Expedition,newStage} from '../realitat21/motor.mjs?v=neopolis1';
 import {Team} from './equip.mjs';
 
@@ -7,6 +8,11 @@ export class NeopolisRun extends Expedition{
     this.cooperative=cooperative;
     if(cooperative)this.team=new Team(this.player,{...this.player,x:128});
   }
+  fieldState(field){
+    if(field.constant)return 'active';
+    return hazardState(field,this.time+(field.offset??0)*field.period);
+  }
+  hazard(field){return this.fieldState(field)==='active';}
   swap(){
     if(!this.team)return;
     this.player=this.team.swap();

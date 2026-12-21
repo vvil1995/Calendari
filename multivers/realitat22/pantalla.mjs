@@ -1,5 +1,5 @@
-import {fragmentPosition,hazardState} from '../realitat21/contacte.mjs?v=4';
-import {city} from './mapes.mjs?v=4';
+import {fragmentPosition} from '../realitat21/contacte.mjs?v=4';
+import {city} from './mapes.mjs?v=5';
 
 export const art=name=>'multivers/realitat22/art/'+name+'.webp';
 export const prior=name=>'multivers/realitat21/art/'+name+'.webp';
@@ -92,11 +92,11 @@ export function createPainter(canvas,cityMode){
       picture(art('porta'),gate.x-2,gate.y,gate.w+4,gate.h);
     }
     for(const h of map.hazards??[]){
-      const state=hazardState(h,time);
+      const state=game.fieldState(h);
       ctx.fillStyle=state==='active'?'#ff536de1':state==='warning'?'#ffb156b0':'#70dafa39';
       ctx.fillRect(h.x,h.y,h.w,h.h);
       ctx.strokeStyle='#fff0c8aa';ctx.strokeRect(h.x,h.y,h.w,h.h);
-      if(state!=='safe')label(state==='active'?'Descàrrega':'Avís',h.x+h.w/2,h.y+(h.y<200?60:-11),false);
+      if(state!=='safe')label(h.constant?'Corrent continu':state==='active'?'Descàrrega':'Avís',h.x+h.w/2,h.y+(h.y<200?60:-11),false);
     }
     for(const o of map.points){
       if(o.kind==='exit'){

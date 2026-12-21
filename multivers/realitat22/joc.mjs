@@ -1,10 +1,10 @@
 import '../menjador/geometry.js?v=neopolis1';
 import {Team,otherActor} from './equip.mjs';
-import {city,gravityMaps,coopMaps} from './mapes.mjs?v=4';
-import {NeopolisRun,platformRecord} from './plataformes.mjs?v=4';
+import {city,gravityMaps,coopMaps} from './mapes.mjs?v=5';
+import {NeopolisRun,platformRecord} from './plataformes.mjs?v=5';
 import {challengeCount,tasks,validateArchive} from './arxiu.mjs?v=3';
 import {mountPuzzle} from './puzles.mjs?v=3';
-import {art,prior,createPainter} from './pantalla.mjs?v=4';
+import {art,prior,createPainter} from './pantalla.mjs?v=5';
 import {story,picture,portraits,OPENING} from './historia.mjs?v=3';
 import {createSave} from './desament.mjs';
 
@@ -234,9 +234,10 @@ function platformView(kind,index=chapter[kind],reset=false){
   const maps=kind==='gravetat'?gravityMaps:coopMaps;
   roomIndex=Math.max(0,Math.min(index,maps.length-1));
   const map=maps[roomIndex];
-  if(reset||roomIndex>=3&&chapter.rooms[map.id]?.layout!==2)delete chapter.rooms[map.id];
+  const layout=['g6','g8','g10'].includes(map.id)?3:2;
+  if(reset||roomIndex>=3&&chapter.rooms[map.id]?.layout!==layout)delete chapter.rooms[map.id];
   const record=chapter.rooms[map.id]??=platformRecord();
-  if(roomIndex>=3)record.layout=2;
+  if(roomIndex>=3)record.layout=layout;
   if(kind==='fabrica'){
     // Els mecanismes són cooperatius: reprendre una sala la torna al seu estat inicial.
     const empty=platformRecord();

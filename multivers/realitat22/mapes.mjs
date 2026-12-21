@@ -76,6 +76,12 @@ export const coopMaps=[
 
 const lock=(id,x,y,name,needs)=>point(id,'switch',x,y,name,{needs});
 const pulse=(x,y,w,period)=>field(x,y,w,24,period);
+const rails=(x,w,period,offset=0)=>[
+  {...pulse(x,406,w,period),offset},
+  {...pulse(x,82,w,period),offset:offset+.5}
+];
+// Un tram amb les dues cares energitzades deixa el corredor central lliure.
+const liveRails=(x,w)=>[82,406].map(y=>({...pulse(x,y,w,1),constant:true}));
 const lift=(x,y,w,dx,dy,period)=>shelf(x,y,w,{kind:'moving',dx,dy,period});
 const blink=(x,y,w,period)=>shelf(x,y,w,{kind:'blink',period});
 const link=(id,x,y,toX,toY,needs)=>point(id,'duct',x,y,'Portal de calibratge',{needs,to:{x:toX,y:toY}});
@@ -94,10 +100,10 @@ gravityMaps.push(
     [lift(332,316,132,0,66,4.4),shelf(492,211,162)],
     [sw('alt',567,211,'Relé elevat'),check(714)],['alt'],
     {gates:[barrier(222,82,50,203)],items:[]}),
-  trial(6,'Sota tensió','Alterna terra i sostre per esquivar les descàrregues i recuperar els fragments.',1300,
-    [shelf(729,278,155)],
-    [check(660),sw('sortida-baixa',981,430,'Relé de retorn')],['lliure','aeri','sortida-baixa'],
-    {hazards:[pulse(270,406,174,3.8),pulse(539,82,154,4.1),pulse(922,82,139,3.5)],
+  trial(6,'Sota tensió','Les dues cares del tram vermell tenen corrent. Inverteix la gravetat a mig aire i recull els fragments.',1300,
+    [shelf(619,262,95),shelf(729,278,155)],
+    [check(897),sw('sortida-baixa',981,430,'Relé de retorn')],['lliure','aeri','sortida-baixa'],
+    {hazards:[pulse(270,406,174,3.8),...liveRails(563,142),...rails(922,139,2.9)],
       items:[pickup('lliure',405,117),pickup('aeri',798,250)],
       gates:[barrier(190,229,48,201),barrier(520,82,42,164)]}),
   trial(7,'El portal partit','Obre el portal superior i troba el relé a l’altra banda.',1310,
@@ -105,23 +111,23 @@ gravityMaps.push(
     [sw('calibratge',324,82,'Calibrador del portal'),link('salt',514,82,773,137,'calibratge'),link('retorn',764,82,521,130),
       check(910),lock('receptor',865,306,'Receptor','calibratge')],
     ['calibratge','receptor'],{gates:[barrier(234,268,47,162),barrier(606,82,80,348)]}),
-  trial(8,'Passarel·les intermitents','Espera que apareguin les plataformes. Canvia de gravetat si perds peu.',1430,
+  trial(8,'Passarel·les intermitents','Les descàrregues salten del terra al sostre. Aprofita els replans intermitents i inverteix a mig aire.',1430,
     [blink(467,343,133,2.7),blink(595,255,140,3.8),shelf(732,176,145)],
     [sw('control',802,176,'Control de fase'),check(960),lock('inferior',1083,430,'Relé inferior','control')],
-    ['control','inferior'],{hazards:[pulse(436,406,318,3.3),pulse(683,82,171,3.9)]}),
+    ['control','inferior'],{hazards:[...rails(409,288,2.9),...rails(698,207,2.6,.25),...liveRails(1114,98)]}),
   trial(9,'Relés en cascada','Activa en ordre el relé superior, el del pont i el de terra.',1540,
     [lift(420,277,168,45,49,4.9),shelf(744,249,153),blink(977,208,122,3.1)],
     [sw('superior',303,82,'Primer relé'),lock('mig',825,249,'Segon relé','superior'),check(1024),
       lock('baix',1244,430,'Tercer relé','mig')],['superior','mig','baix'],
     {gates:[barrier(195,253,45,177),barrier(609,82,49,153)],hazards:[pulse(879,406,103,3.7),pulse(1115,82,104,4.1)]}),
-  trial(10,'Sincronització de Neòpolis','Calibra el portal, recull tres fragments i sincronitza el relé final.',1590,
+  trial(10,'Sincronització de Neòpolis','Recull els tres fragments i activa el relé. Quan terra i sostre estiguin carregats, travessa pel mig.',1590,
     [shelf(347,299,157),lift(698,268,144,0,61,4.4),shelf(966,234,160),blink(1169,332,137,3.5)],
     [sw('calibratge',290,82,'Calibrador'),link('salt',514,82,746,137,'calibratge'),link('retorn',742,82,523,135),
       check(917),lock('receptor',1049,234,'Relé final','calibratge')],
     ['calibratge','receptor','f-a','f-b','f-c'],
     {gates:[barrier(188,240,41,190),barrier(580,82,69,348)],
       items:[pickup('f-a',421,269),pickup('f-b',900,111),pickup('f-c',1252,402)],
-      hazards:[pulse(790,406,91,3.6),pulse(1136,82,112,3.8),pulse(1309,406,70,4.3)]})
+      hazards:[...rails(789,94,2.8),...rails(1122,85,2.35,.2),...liveRails(1309,105)]})
 );
 
 const hulkSwitch=(id,x,name,needs)=>point(id,'switch',x,FLOOR,name,{actor:'hulk',needs});
