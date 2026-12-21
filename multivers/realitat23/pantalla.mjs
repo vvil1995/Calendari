@@ -1,6 +1,6 @@
 import '../menjador/geometry.js?v=neopolis1';
 import {Family} from './equip.mjs';
-import {laneX,circuit} from './arcade.mjs';
+import {laneX,circuit} from './arcade.mjs?v=2';
 
 export const art=id=>'multivers/realitat23/art/'+id+'.webp';
 export const prior=id=>'multivers/realitat21/art/'+id+'.webp';
@@ -44,38 +44,78 @@ export function artist(canvas){
   function halo(x,y,r,colour,tall=1){
     c.strokeStyle=colour;c.lineWidth=3;c.beginPath();c.ellipse(x,y,r,r*tall,0,0,Math.PI*2);c.stroke();
   }
-  function player(id,p,active,time,move,side=false){
-    const h=id==='hulk'?44:86;
+  function player(id,p,active,time,move,side=false,city=false){
+    const h=city?(id==='hulk'?33:68):(id==='hulk'?44:86);
     if(active)halo(p.x,p.y+2,id==='hulk'?19:28,'#a7f1ff',.26);
     const dir=p.dir??(p.facing==='left'?-1:1);
     const patriPose=p.attack?'atac':side&&!p.ground?'salt':move?'corre':'repos';
-    const source=id==='victor'?art('victor'):id==='patri'?art('patri-'+patriPose):prior('hulk-'+(move?'corre':'repos'));
-    sprite(source,p.x,p.y+(move&&p.ground?Math.sin(time*23)*2:0),h,dir);
+    const vertical=city&&['up','down'].includes(p.facing);
+    const source=vertical?art(id+'-'+p.facing):id==='victor'?art('victor'):id==='patri'?art('patri-'+patriPose):prior('hulk-'+(move?'corre':'repos'));
+    sprite(source,p.x,p.y+(move&&(p.ground||city)?Math.sin(time*23)*2:0),h,vertical?1:dir);
+  }
+  function masonry(x,y,w,h,gate){
+    box(x+3,y+6,w+1,h,'#171313af');
+    box(x,y,w,h,gate?'#73504d':'#4c4542','#ae9170');
+    box(x+2,y+2,w-4,9,gate?'#b9845a':'#777066');
+    box(x+2,y+h-8,w-4,6,'#29282d');
+    for(let j=12;j<h-9;j+=10){
+      box(x+2,y+j,w-4,1,'#89716180');
+      for(let i=12+(j%20);i<w-3;i+=19)box(x+i,y+j,1,10,'#89716180');
+    }
+    if(gate)for(let i=5;i<w-3;i+=10)box(x+i,y+7,2,h-15,'#2d272f');
   }
   function top(world){
     background(art(world.map.bg));
-    for(const [x,y,w,h] of world.walls())box(x,y,w,h,'#342349aa','#a96bcf');
-    for(const p of world.map.points){
-      if(p.fragment&&world.flags.has(p.key))continue;
-      if(p.fragment)sprite(prior('fragment'),p.x,p.y+Math.sin(world.time*5)*6,41);
-      else if(p.npc)sprite(art('nura'),p.x,p.y,77);
-      else if(p.to)sprite(neop(p.actor==='hulk'?'conducte':'passarella'),p.x,p.y,47);
-      else if(p.next!=null)sprite(prior('portal'),p.x,p.y,65);
-      else sprite(neop('interruptor'),p.x,p.y,47);
-      if(world.near()?.label===p.label)halo(p.x,p.y,23,'#fff291',.35);
-      if(p.next!=null)label(p.label,p.x,p.y+27);
+    const city=!!world.map.hint,maze=world.map.maze;
+    if(maze){
+      const [l,r,t,b]=world.map.bounds;
+      box(l-5,t-5,r-l+10,b-t+10,'#51433d','#bda180');
+      const furniture=get(art('planta'));
+      if(furniture){c.globalAlpha=.27;c.drawImage(furniture,l,t,r-l,b-t);c.globalAlpha=1;}
+      for(let x=l;x<=r;x+=48)box(x,t,1,b-t,'#e1ba7e14');
+      for(let y=t;y<=b;y+=45)box(l,y,r-l,1,'#e1ba7e14');
+      for(const [x,y,w,h] of world.map.walls)masonry(x,y,w,h,false);
+      for(const g of world.map.gates)if(!world.flags.has(g.key))masonry(...g.box,true);
+    }else if(!city){
+      for(const [x,y,w,h] of world.walls())box(x,y,w,h,'#342349aa','#a96bcf');
     }
+    const nearest=world.near();
+    for(const p of world.map.points){
+      if((p.fragment||p.loot)&&world.flags.has(p.key))continue;
+      if(p.fragment)sprite(prior('fragment'),p.x,p.y+Math.sin(world.time*5)*5,29);
+      else if(p.loot){sprite(art('nota'),p.x,p.y+2,29);halo(p.x,p.y,16,'#ffe0a2',.36);}
+      else if(p.prop==='sortida'){halo(p.x,p.y,22,'#bea17a',.28);if(!maze||nearest?.label===p.label)label(p.label,p.x,p.y+23);}
+      else if(p.prop)sprite(art(p.prop),p.x,p.y,28);
+      else if(p.to)sprite(maze?art(p.actor==='hulk'?'reixa':'pestell'):neop(p.actor==='hulk'?'conducte':'passarella'),p.x,p.y,maze?30:47);
+      else if(p.next!=null)sprite(prior('portal'),p.x,p.y,65);
+      else if(!p.sprite)sprite(maze?art('pestell'):neop('interruptor'),p.x,p.y,maze?25:47);
+      if(nearest?.label===p.label)halo(p.x,p.y,20,'#fff291',.35);
+      if(!maze&&!city&&p.next!=null)label(p.label,p.x,p.y+27);
+    }
+    const occluders=world.walls();
     for(const g of world.guards()){
       c.beginPath();c.moveTo(g.x,g.y);
-      for(let angle=g.angle-.49;angle<=g.angle+.51;angle+=.07){
-        const {x,y}=world.beamEnd(g.x,g.y,angle);
-        c.lineTo(x,y);
+      for(let angle=g.angle-.49;angle<=g.angle+.51;angle+=.035){
+        const {x,y}=world.beamEnd(g.x,g.y,angle,occluders);c.lineTo(x,y);
       }
-      c.closePath();c.fillStyle='#ff629340';c.fill();
-      sprite(art('robot'),g.x,g.y+14,58);
+      c.closePath();c.fillStyle='#ffcf666b';c.fill();
+      const pose=Math.floor(world.time*9)%3;
+      sprite(art(pose?'vigilant-pas-'+pose:'vigilant'),g.x,g.y+8+Math.sin(world.time*16)*2,53,Math.cos(g.angle)<0?-1:1);
     }
-    for(const id of Object.keys(world.team.members).sort((a,b)=>world.team.members[a].y-world.team.members[b].y)){
-      player(id,world.team.members[id],world.team.active===id,world.time,world.team.active===id&&world.moving);
+    const layers=[
+      ...Object.entries(world.team.members).map(([id,p])=>({id,p,y:p.y})),
+      ...world.map.points.filter(p=>p.sprite).map(p=>({p,y:p.y})),
+      ...(world.map.props??[]).map(([id,x,y,w,h])=>({prop:{id,x,y,w,h},y:y+h}))
+    ];
+    for(const entry of layers.sort((a,b)=>a.y-b.y)){
+      if(entry.prop){
+        const {id,x,y,w,h}=entry.prop;image(art(id),x,y-6,w,h+6);
+      }else if(entry.id){
+        player(entry.id,entry.p,world.team.active===entry.id,world.time,world.team.active===entry.id&&world.moving,false,city||maze);
+      }else{
+        const p=entry.p;sprite(art(p.sprite),p.x,p.y,68);
+        if(nearest?.label===p.label)label(p.label,p.x,p.y-68);
+      }
     }
   }
   function platform(run){
@@ -104,16 +144,30 @@ export function artist(canvas){
     c.restore();
   }
   function targets(run){
-    background(art('baixos'));
-    for(const o of run.items){
+    background(art('enfrontament'));
+    const drawOrder=[...run.items].sort((a,b)=>run.position(a).y-run.position(b).y);
+    for(const o of drawOrder){
       const p=run.position(o);
-      const color=o.decoy?'#ffcd76':o.robot?'#ff83b7':'#98efff';
-      halo(p.x,p.y,o.robot?36:29,color);
-      if(o.robot)sprite(art('robot'),p.x,p.y+28,57);
-      else sprite(prior('fragment'),p.x,p.y+19,40);
-      if(o.decoy)label('No tocar',p.x,p.y+50);
+      if(p.pop<=0)continue;
+      const source=o.decoy?(o.variant?'botiguer':'civil'):(o.variant?'banda-2':'banda-1');
+      c.save();c.beginPath();c.rect(p.x-p.height/2,80,p.height,p.y-p.cover-80);c.clip();
+      sprite(art(source),p.x,p.foot,p.height);c.restore();
+      if(p.visible){
+        const y=p.y-p.cover;
+        halo(p.x,y,23,o.decoy?'#8bf7ed':p.urgent?'#ffcd85':'#fd94d9',.28);
+        label(o.decoy?'Civil':p.urgent?'A punt d’atacar':'Banda',p.x,y+21);
+      }
     }
-    for(const s of run.sparks)halo(s.x,s.y,15+(run.time-s.time)*104,s.bad?'#ffcf80':'#afffe9');
+    for(const s of run.sparks){
+      const a=(run.time-s.time)/.38;
+      halo(s.x,s.y,12+a*48,s.bad?'#ffcf80':'#afffe9');
+      halo(s.x,s.y,7+a*32,s.bad?'#ff9877':'#9aeefa',.8);
+    }
+    if(run.cursor){
+      halo(run.cursor.x,run.cursor.y,13,'#fff0c7');
+      box(run.cursor.x-4,run.cursor.y-1,8,2,'#fff0c7');
+      box(run.cursor.x-1,run.cursor.y-4,2,8,'#fff0c7');
+    }
   }
   function rush(run){
     background(art('ciutat'));
@@ -157,19 +211,39 @@ export function artist(canvas){
 }
 
 export class Street{
-  constructor(map,flags,stealth=false){
+  constructor(map,flags,stealth=false,entry){
     this.map=map;this.flags=flags;this.stealth=stealth;
-    const [x,y]=map.spawn;
-    this.team=new Family({x,y,facing:'right'},{x:x+38,y:y+21,facing:'right'});
+    const [x,y]=entry&&this.canWalk(...entry)?entry:map.spawn;
+    const [hx,hy]=map.companion??(this.canWalk(x-33,y+12)?[x-33,y+12]:[x+38,y+21]);
+    this.team=new Family({x,y,facing:'right'},{x:hx,y:hy,facing:'right'});
+    if(!this.canWalk(hx,hy))Object.assign(this.team.members.hulk,{x,y});
     this.time=0;this.moving=false;
   }
   walls(){return [...this.map.walls,...(this.map.gates??[]).filter(g=>!this.flags.has(g.key)).map(g=>g.box)];}
   canWalk(x,y){
-    return x>=35&&x<=864&&y>=92&&y<=450&&!this.walls().some(([l,t,w,h])=>x>l-11&&x<l+w+11&&y>t-8&&y<t+h+8);
+    const [left,right,top,bottom]=this.map.bounds??[35,864,92,450];
+    return x>=left&&x<=right&&y>=top&&y<=bottom&&!this.walls().some(([l,t,w,h])=>x>l-10&&x<l+w+10&&y>t-7&&y<t+h+7);
+  }
+  rayDistance(x,y,dx,dy,limit,walls=this.walls()){
+    for(const [left,top,w,h] of walls){
+      if(!dx&&(x<left||x>left+w)||!dy&&(y<top||y>top+h))continue;
+      const a=dx?(left-x)/dx:-Infinity,b=dx?(left+w-x)/dx:Infinity;
+      const c=dy?(top-y)/dy:-Infinity,d=dy?(top+h-y)/dy:Infinity;
+      const entry=Math.max(0,Math.min(a,b),Math.min(c,d));
+      const exit=Math.min(Math.max(a,b),Math.max(c,d));
+      if(entry<=exit&&entry<limit)limit=entry;
+    }
+    return limit;
+  }
+  clearLine(x,y,tx,ty){
+    const distance=Math.hypot(tx-x,ty-y);
+    return distance===0||this.rayDistance(x,y,(tx-x)/distance,(ty-y)/distance,distance)>=distance;
   }
   near(){
     return globalThis.RoomGeometry.nearest(this.team.current,this.map.points
-      .filter(p=>!p.fragment||!this.flags.has(p.key)).map(p=>({...p,name:p.label,r:61})));
+      .filter(p=>!p.key||!this.flags.has(p.key)||p.lines||p.text)
+      .filter(p=>!(this.map.maze||this.map.hint)||this.clearLine(this.team.current.x,this.team.current.y,p.x,p.y))
+      .map(p=>({...p,name:p.label,r:this.map.maze?31:61})));
   }
   guards(){
     return (this.map.guards??[]).map(([a,b,period])=>{
@@ -178,12 +252,10 @@ export class Street{
       return {x:a[0]+(b[0]-a[0])*frac,y:a[1]+(b[1]-a[1])*frac,angle:Math.atan2((b[1]-a[1])*dir,(b[0]-a[0])*dir)};
     });
   }
-  beamEnd(x,y,angle){
-    for(let length=9;length<=106;length+=5){
-      const nx=x+Math.cos(angle)*length,ny=y+Math.sin(angle)*length;
-      if(!this.canWalk(nx,ny))return {x:nx,y:ny};
-    }
-    return {x:x+Math.cos(angle)*106,y:y+Math.sin(angle)*106};
+  beamEnd(x,y,angle,walls){
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    const length=this.rayDistance(x,y,dx,dy,106,walls);
+    return {x:x+dx*length,y:y+dy*length};
   }
   update(dt,input){
     this.time+=dt;
@@ -191,10 +263,10 @@ export class Street{
     this.moving=globalThis.RoomGeometry.move(p,Number(input.right)-Number(input.left),Number(input.down)-Number(input.up),dt,[],
       this.team.active==='hulk'?233:191,(x,y)=>this.canWalk(x,y));
     if(!this.stealth)return false;
-    return Object.entries(this.team.members).some(([id,p])=>this.guards().some(g=>{
+    const guards=this.guards();
+    return Object.entries(this.team.members).some(([id,p])=>guards.some(g=>{
       const angle=Math.atan2(p.y-g.y,p.x-g.x),d=Math.hypot(p.x-g.x,p.y-g.y);
-      const edge=this.beamEnd(g.x,g.y,angle);
-      return d<(id==='hulk'?86:106)&&Math.cos(angle-g.angle)>Math.cos(.49)&&d<Math.hypot(edge.x-g.x,edge.y-g.y);
+      return d<(id==='hulk'?86:106)&&Math.cos(angle-g.angle)>Math.cos(.49)&&this.clearLine(g.x,g.y,p.x,p.y);
     }));
   }
 }

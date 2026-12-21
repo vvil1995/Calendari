@@ -1,9 +1,11 @@
 import {progressStore} from '../progres.mjs?v=6';
-import {OPENING,script} from './guio.mjs';
-import {city,stealth,rescue,rooms} from './mapes.mjs';
-import {artist,Street,art,prior} from './pantalla.mjs';
+import {OPENING,script} from './guio.mjs?v=2';
+import {rescue,rooms} from './mapes.mjs?v=2';
+import {city,stealth} from './barri.mjs';
+import {artist,Street,art,prior} from './pantalla.mjs?v=2';
 import {FactoryRun} from './equip.mjs';
-import {Targets,Rush,Drive} from './arcade.mjs';
+import {Rush,Drive} from './arcade.mjs?v=2';
+import {Targets} from './punteria.mjs';
 import {mountPuzzle} from './puzles.mjs';
 
 const $=id=>document.getElementById(id);
@@ -22,13 +24,13 @@ const ctl=(text,id,extra='')=>`<button type="button" data-input="${id}" ${extra}
 const image=(src,cls='',alt='')=>`<img class="${cls}" src="${src}" alt="${alt}" draggable="false">`;
 const primary='class="primary"';
 const uniq=(values,more)=>[...new Set([...(values??[]),...more])];
-const paths={intro:'ciutat',entrada:'sigil',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
+const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
 const actors={patri:'Patri',hulk:'Hulk',victor:'Víctor'};
-const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Víctor:'multivers/art/victor.webp',Tonio:'multivers/art/tonio-explicant.webp',Nura:art('nura')};
+const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Víctor:'multivers/art/victor.webp',Tonio:'multivers/art/tonio-explicant.webp',Sira:art('informant'),Quim:art('quim'),Remei:art('civil'),Bruc:art('bruc'),Dídac:art('didac'),Mar:art('policia'),'Banda del Moll':art('banda-1')};
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Shift:'run',' ':'jump',e:'interact',x:'attack',q:'swap'};
 const continuous=new Set(['left','right','up','down','run']);
 const held=new Set(),pointers=new Map(),edges=new Set();
-let game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=false;
+let cityEntry,game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=false;
 let audio,music,soundEnabled=progress.sound;
 const coarse=matchMedia('(pointer:coarse)');
 function save(){
@@ -109,13 +111,19 @@ function cover(){
 function startStory(id){
   chapter.mode='story';chapter.scene=id;chapter.line=0;save();story();
 }
+function conversation(){
+  return city[chapter.city].points[chapter.conversation];
+}
+function storyLines(){
+  return chapter.scene==='conversa'?conversation().lines.map(([who,line])=>[city[chapter.city].bg,who,line]):script[chapter.scene];
+}
 function story(){
   viewMode='story';
   if(!view.querySelector('.story23')){
     cleanup();
     view.innerHTML=`<article class="panel story23">${btn('<img draggable="false" alt="">','continue','class="scene-image" aria-label="Avança el diàleg"')}<div class="dialogue" aria-live="polite"></div></article>`;
   }
-  const lines=script[chapter.scene],[scene,speaker,text]=lines[chapter.line];
+  const lines=storyLines(),[scene,speaker,text]=lines[chapter.line];
   const illustration=view.querySelector('.scene-image img');
   const source=scene==='menjador'?'multivers/menjador/art/menjador.webp':art(scene);
   if(illustration.getAttribute('src')!==source)illustration.src=source;
@@ -123,7 +131,13 @@ function story(){
     <div><h1>${speaker}</h1><p>${text}</p></div></div><footer><small>${chapter.line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
 }
 function nextLine(){
-  if(++chapter.line<script[chapter.scene].length){save();story();return;}
+  if(++chapter.line<storyLines().length){save();story();return;}
+  if(chapter.scene==='conversa'){
+    const p=conversation();
+    if(p.key&&!chapter.flags.includes(p.key))chapter.flags.push(p.key);
+    if(p.scene){startStory(p.scene);return;}
+    enter('ciutat');return;
+  }
   if(chapter.scene==='retrobament'){chapter.power=true;save();}
   if(chapter.scene==='final'){chapter.done=true;save();}
   enter(paths[chapter.scene]);
@@ -178,10 +192,17 @@ function render(){
   makeGame();
 }
 
+const findings={
+  carrega:'La nota caiguda duu un peix blau i la paraula «arxiu».',
+  peix:'La Remei reconeix el segell del Vell Moll i ha vist passar el Víctor.',
+  comanda:'El Bruc ha trobat un tiquet de la Sira. Comanda 17, sense olives.',
+  resguard:'El resguard de la comanda 17 porta la signatura de la Sira.',
+  confiança:'El Dídac ens deixa entrar al Vell Moll per parlar amb la Sira.'
+};
 const instructions={
-  ciutat:'Parla amb els veïns i segueix el rastre fins a la pista del subsòl.',
-  punteria:'Toca els orbes blaus i els robots. Deixa estar els orbes ambre.',
-  sigil:'Esquiva els feixos. Canvia al Hulk quan calgui activar un relé petit.',
+  ciutat:'Recull pistes i contrasta-les amb els veïns fins a trobar la Sira.',
+  punteria:'Neutralitza els qui amenacen amb energia violeta. Deixa passar els civils. Tens tres vides.',
+  sigil:'Recull les peces abans de sortir. Els feixos s’aturen a les parets. Al tercer laberint necessitaràs el Hulk.',
   cursa:'Mou-te entre carrils. Fixa’t en els obstacles llunyans per anticipar-te.',
   conduccio:'Mantén Accelera i gira. Frena als revolts. Els punts de control reparen el vehicle.',
   rescat:'El Hulk passa pel conducte i apaga el relé. Després la Patri pot arribar al Víctor.',
@@ -189,7 +210,11 @@ const instructions={
 };
 function makeGame(){
   const i=chapter.index;
-  if(viewMode==='ciutat')game=new Street(city[chapter.city],new Set([...chapter.flags,...chapter.fragments]));
+  if(viewMode==='ciutat'){
+    if(chapter.barri!==2){chapter.barri=2;chapter.city=0;save();}
+    game=new Street(city[chapter.city],new Set([...chapter.flags,...chapter.fragments]),false,cityEntry);
+    cityEntry=null;
+  }
   if(viewMode==='sigil')game=new Street(stealth[i],new Set(),true);
   if(viewMode==='rescat')game=new Street(rescue,new Set());
   if(viewMode==='punteria')game=new Targets(i);
@@ -231,37 +256,56 @@ function notice(text,timeout=3200){
 }
 function changeCity(index){
   const previous=chapter.city;
+  if(index<previous){
+    const returnDoor=city[index].points.find(p=>p.next===previous);
+    cityEntry=[returnDoor.x-74,returnDoor.y];
+  }
   chapter.city=index;save();render();
-  if(index<previous)for(const p of Object.values(game.team.members))p.x+=625;
 }
 function interact(){
   if(!(game instanceof Street))return;
   const p=game.near();
   if(!p)return;
   if(p.actor&&p.actor!==game.team.active){notice('Cal controlar '+(p.actor==='hulk'?'el Hulk':'la Patri')+'.');return;}
-  if(p.requires&&!game.flags.has(p.requires)){notice('Falta activar el relé o parlar amb el contacte.');return;}
+  if(p.requires&&!game.flags.has(p.requires)){notice(p.missing??'Et falta una pista o obrir el pas.');return;}
   if(p.to){
     Object.assign(game.team.current,{x:p.to[0],y:p.to[1]});notes('portal');return;
   }
-  if(p.npc){
-    if(p.key&&!chapter.flags.includes(p.key)){chapter.flags.push(p.key);game.flags.add(p.key);save();}
-    notice(p.label+' · '+p.text,6200);return;
+  if(p.lines){
+    if(game.team.active==='hulk'){notice('Canvia a la Patri per parlar-hi.');return;}
+    if(p.scene){
+      if(!chapter.flags.includes(p.key))chapter.flags.push(p.key);
+      startStory(p.scene);return;
+    }
+    chapter.conversation=game.map.points.findIndex(o=>o.label===p.label);
+    cityEntry=[game.team.current.x,game.team.current.y];
+    startStory('conversa');return;
+  }
+  if(p.text){
+    if(!game.flags.has(p.key)){game.flags.add(p.key);chapter.flags.push(p.key);save();}
+    notice(p.text,4800);return;
+  }
+  if(p.loot){
+    game.flags.add(p.key);notice(p.label+' recollida.');notes('hit');return;
   }
   if(p.fragment){
     chapter.fragments.push(p.key);game.flags.add(p.key);save();notes('hit');notice('Fragment quàntic recuperat.');return;
   }
   if(typeof p.next==='number'){changeCity(p.next);return;}
-  if(p.next==='punteria'){enter('punteria');return;}
-  if(p.next==='next'){advance();return;}
+
+  if(p.next==='next'){
+    if(game.map.goals?.some(id=>!game.flags.has(id))){notice('Recull totes les peces i obre el pas abans de sortir.');return;}
+    advance();return;
+  }
   if(p.key){game.flags.add(p.key);notes('hit');notice('Relé actiu. Ja podeu continuar.');}
 }
 function updateHUD(){
   const stat=$('stat23');if(!stat)return;
-  if(viewMode==='ciutat')stat.textContent='Barri '+(chapter.city+1)+'/4 · '+chapter.fragments.length+' fragments';
-  if(viewMode==='sigil')stat.textContent='Escenari '+(chapter.index+1)+'/3';
+  if(viewMode==='ciutat')stat.textContent='Barri '+(chapter.city+1)+'/4 · '+chapter.fragments.length+' fragments · '+game.map.hint;
+  if(viewMode==='sigil')stat.textContent='Laberint '+(chapter.index+1)+'/3 · '+game.map.goals.filter(id=>game.flags.has(id)).length+'/'+game.map.goals.length+' objectius';
   if(viewMode==='sales')stat.textContent='Sala '+(chapter.index+1)+'/3 · '+game.map.goals.filter(x=>game.fulfilled(x)).length+'/'+game.map.goals.length+' portes';
   if(viewMode==='rescat')stat.textContent=game.flags.has('llum')?'Barrera desactivada':'Busca el relé de la barrera';
-  if(viewMode==='punteria')stat.textContent=game.points+'/'+game.config.target+' · '+Math.ceil(Math.max(0,game.config.seconds-game.time))+' s · '+game.misses+'/6 errors';
+  if(viewMode==='punteria')stat.textContent='Ronda '+(chapter.index+1)+'/3 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
   if(viewMode==='cursa'||viewMode==='conduccio'){
     if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
     const total=viewMode==='cursa'?42:5900;
@@ -300,6 +344,8 @@ function pause(message){
     ${btn(viewMode==='conduccio'?'Torna al punt de control':'Reinicia la prova','retry')}
     ${btn('So','sound','id="pause-sound23"')}${fullscreenAvailable()?btn('Pantalla completa','fullscreen'):''}
     <a class="button" href="${calendar}">Torna al calendari</a></div>
+    ${viewMode==='ciutat'?'<details><summary>Quadern de pistes</summary>'+
+      (chapter.flags.filter(id=>findings[id]).map(id=>'<p>'+findings[id]+'</p>').join('')||'<p>Encara no tens pistes.</p>')+'</details>':''}
     <details><summary>Controls de teclat</summary><p>Fletxes o WASD, espai per saltar, Majúscules per córrer, E per interactuar, Q per canviar de personatge i X per atacar.</p></details></article>`;
   view.querySelector('.controls23').inert=true;
   view.querySelector('.gamebar23').inert=true;
@@ -345,6 +391,7 @@ function wire(){
   canvas.addEventListener('pointerdown',e=>{
     if(paused||viewMode!=='punteria')return;
     const rect=canvas.getBoundingClientRect();
+    game.cursor=null;
     const result=game.hit((e.clientX-rect.x)*900/rect.width,(e.clientY-rect.y)*500/rect.height);
     unlock();notes(result);
   },{signal});
@@ -402,10 +449,18 @@ function tick(t){
       }
     }else{
       if(viewMode==='cursa')game.change(Number(edges.delete('right'))-Number(edges.delete('left')));
-      if(viewMode==='punteria'&&(edges.delete('interact')||edges.delete('jump'))){
-        const aim=game.items.find(o=>!o.decoy);if(aim){const p=game.position(aim);notes(game.hit(p.x,p.y));}
+      if(viewMode==='punteria'){
+        const dx=Number(input.right)-Number(input.left),dy=Number(input.down)-Number(input.up);
+        const fire=edges.delete('interact')||edges.delete('jump');
+        if(dx||dy||fire){
+          game.cursor??={x:450,y:260};
+          game.cursor.x=Math.min(865,Math.max(35,game.cursor.x+dx*dt*365));
+          game.cursor.y=Math.min(450,Math.max(82,game.cursor.y+dy*dt*365));
+          if(fire)notes(game.hit(game.cursor.x,game.cursor.y));
+        }
       }
       const result=game.update(dt,input);
+      if(game.flash==='attack'){game.flash=null;notice('T’han tocat amb un pols d’energia.',950);notes('bad');}
       if(result==='pass')advance();
       if(result==='fail')pause(viewMode==='conduccio'?'El vehicle necessita una reparació.':'La prova s’ha acabat. Torna-ho a intentar.');
       if(result==='checkpoint'){chapter.drive=game.checkpoint;save();notice('Punt de control. Vehicle reparat.');notes('hit');}

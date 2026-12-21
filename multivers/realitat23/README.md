@@ -12,3 +12,13 @@ Afegeix `&prova=ciutat`, `punteria`, `sigil`, `colors`, `memory`, `symbols`, `cu
 - `pantalla.mjs` reutilitza el moviment i la interacció per proximitat del menjador del dia 20.
 - `arcade.mjs` adapta la projecció de carrils de Fasia Rush i defineix les dianes i la conducció amb punts de control.
 - `logica.mjs` i `puzles.mjs` defineixen la lògica i els controls de les proves de l’arxiu.
+
+## Revisió del barri
+
+- [Investigació als suburbis](https://vvil1995.github.io/Calendari/dia23.html?test=1&prova=ciutat)
+- [Enfrontament al carrer](https://vvil1995.github.io/Calendari/dia23.html?test=1&prova=punteria)
+- [Vestíbul](https://vvil1995.github.io/Calendari/dia23.html?test=1&prova=sigil&nivell=1)
+- [Arxiu i passadissos](https://vvil1995.github.io/Calendari/dia23.html?test=1&prova=sigil&nivell=2)
+- [Zona restringida](https://vvil1995.github.io/Calendari/dia23.html?test=1&prova=sigil&nivell=3)
+
+`barri.mjs` defineix el guió ramificat dels veïns, els quatre mapes urbans i les tres plantes dibuixades a mà. `punteria.mjs` conté els patrons i els punts fixos d’aparició. Les partides antigues que encara eren al barri comencen la investigació al primer carrer i conserven els fragments. Les partides en fases posteriors reprenen la fase desada.

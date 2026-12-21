@@ -61,3 +61,10 @@ body{background:radial-gradient(ellipse at 75% 4%,#452543,#141427 70%);overscrol
   #notice23{bottom:3.55rem}
   .dpad23{grid-template-rows:repeat(2,44px)}
 }
+.objective23 p{display:block}
+.objective23 progress{vertical-align:middle;margin-left:.4rem}
+@media (max-width:510px) and (orientation:portrait){
+  .objective23{max-width:72%}
+  .objective23 p{font-size:.64rem;line-height:1.16}
+  .gamebar23 button{min-height:44px}
+}

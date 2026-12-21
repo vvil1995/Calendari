@@ -5,49 +5,6 @@ const lanes=[-.58,0,.58];
 // a la profunditat actual de l’obstacle.
 export const laneX=(lane,z)=>450+lanes[lane]*(72+z*405);
 const runnerWaves=[[0],[1],[2],[0,2],[0],[1,2],[1],[0,1],[2],[0,2],[1],[1,2],[0,1],[0,2],[0],[1,2]];
-export const targetRounds=[
-  {name:'Punteria i precisió',target:10,seconds:40,spawn:1.55,life:2.55},
-  {name:'Velocitat de reacció',target:13,seconds:41,spawn:1.24,life:1.6},
-  {name:'Onada de robots',target:16,seconds:43,spawn:1.05,life:2.25}
-];
-export class Targets{
-  constructor(index){
-    this.config=targetRounds[index];this.index=index;this.time=0;this.next=.6;
-    this.points=0;this.misses=0;this.serial=0;this.items=[];this.sparks=[];
-  }
-  update(dt){
-    this.time+=dt;
-    if(this.time>=this.next){
-      const i=this.serial++,decoy=i%4===2,robot=this.index===2&&i%3!==0&&!decoy;
-      this.items.push({id:i,baseX:118+(i*197)%650,baseY:108+(i*101)%265,
-        start:this.time,life:this.config.life,decoy,robot,hits:robot?2:1});
-      this.next+=this.config.spawn;
-    }
-    this.items=this.items.filter(o=>{
-      if(this.time<o.start+o.life)return true;
-      if(o.robot)this.misses++;
-      return false;
-    });
-    this.sparks=this.sparks.filter(o=>this.time-o.time<.38);
-    if(this.points>=this.config.target)return 'pass';
-    if(this.time>=this.config.seconds||this.misses>=6)return 'fail';
-  }
-  position(o){
-    const t=this.time-o.start;
-    return {x:o.baseX+Math.sin(t*2.7+o.id)*({0:34,1:54,2:76}[this.index]),y:o.baseY+(o.robot?t*58:Math.cos(t*2.4)*20)};
-  }
-  hit(x,y){
-    const o=[...this.items].reverse().find(item=>{
-      const p=this.position(item);return Math.hypot(p.x-x,p.y-y)<(item.robot?37:30);
-    });
-    if(!o)return '';
-    this.sparks.push({x,y,time:this.time,bad:o.decoy});
-    if(--o.hits>0)return 'hit';
-    this.items=this.items.filter(p=>p!==o);
-    if(o.decoy){this.misses++;return 'bad';}
-    this.points++;return 'hit';
-  }
-}
 export class Rush{
   constructor(){
     this.distance=0;this.wave=0;this.lane=1;this.cars=[];this.lives=3;this.flash=0;

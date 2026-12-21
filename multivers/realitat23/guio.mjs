@@ -1,14 +1,22 @@
 export const OPENING='2026-12-23T00:00:00+01:00';
 export const script={
   intro:[
-    ['ciutat','Tonio','La realitat 23 es diu Voltombra. El senyal del Víctor hi és, però se superposa amb centenars de senyals més.'],
-    ['ciutat','Patri','Llavors els escoltarem un per un. Hulk, tu comença pels que fan olor de Víctor.'],
-    ['ciutat','Tonio','Busca la Nura, la missatgera. Els seus repartidors coneixen millor aquests carrers que el meu detector. Una vegada em va confondre amb un calefactor.']
+    ['rasa','Tonio','Això és Voltombra. El senyal del Víctor s’ha perdut entre el trànsit i les parets del barri.'],
+    ['rasa','Patri','D’acord. Busquem algú que hagi vist la furgoneta de les coordenades. Hulk, nas a terra.'],
+    ['rasa','Tonio','I apunta les pistes abans de continuar. Un detall petit val més que el meu detector, que ara mateix està convençut que el Víctor és una cabina de telèfon.']
+  ],
+  conflicte:[
+    ['conflicte','Sira','Aquest és el meu resguard. El Víctor va passar per aquí. L’ordre del trasllat la guarden a la fortalesa: és l’antiga sucursal de pedra, a l’altra banda del barri.'],
+    ['conflicte','Patri','Ens hi pots acompanyar?'],
+    ['conflicte','Banda del Moll','Sira! Ja t’havíem dit que els papers de l’arxiu no es comenten a la barra.'],
+    ['conflicte','Sira','Patri, deixa’m el Jan al reservat. És darrere la paret interior, lluny del carrer. El Hulk es queda amb nosaltres.'],
+    ['conflicte','Patri','D’acord. Tanco la porta i surto al carrer. Només energia del comunicador. Els veïns no tenen res a veure amb això.']
   ],
   entrada:[
-    ['volta','Nura','Amb les tres peces puc sintonitzar l’entrada del dipòsit dimensional. La fortalesa enregistra els trasllats entre mons.'],
-    ['volta','Tonio','Els guardians segueixen patrons. Observa el feix abans de passar. Si algun et veu, tornaràs al principi del passadís.'],
-    ['volta','Patri','I si em quedo encallada? Hulk, et toca fer de peça petita del pla.']
+    ['conflicte','Sira','Gràcies, Patri. Estem bé, tots dos. El Hulk volia sortir però l’he convençut amb una punta de pa.'],
+    ['banc','Sira','El resguard és d’una fitxa de trasllat. Busca-la a l’arxiu de la fortalesa. El passatge de manteniment comunica amb la cambra restringida.'],
+    ['banc','Tonio','Els vigilants segueixen el seu recorregut. Espera al darrere de les parets, recull les peces i surt quan trobis el pas lliure.'],
+    ['banc','Patri','Tinc el Jan amb mi. Hulk, si hi ha un conducte petit, busca’n l’entrada.']
   ],
   alarma:[
     ['dades','Patri','Aquí! «Trasllat de Víctor. Destinació: la fàbrica vella.» Tonio, guarda les coordenades.'],
