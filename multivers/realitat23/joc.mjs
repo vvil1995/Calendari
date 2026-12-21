@@ -1,0 +1,428 @@
+import {progressStore} from '../progres.mjs?v=6';
+import {OPENING,script} from './guio.mjs';
+import {city,stealth,rescue,rooms} from './mapes.mjs';
+import {artist,Street,art,prior} from './pantalla.mjs';
+import {FactoryRun} from './equip.mjs';
+import {Targets,Rush,Drive} from './arcade.mjs';
+import {mountPuzzle} from './puzles.mjs';
+
+const $=id=>document.getElementById(id);
+const view=$('chapter23'),header=$('calendar23').parentElement;
+const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const stages=['ciutat','punteria','sigil','colors','memory','symbols','cursa','conduccio','rescat','sales','final'];
+const shortcut=test&&stages.includes(params.get('prova'))?params.get('prova'):'';
+const opened=test||Date.now()>=Date.parse(OPENING);
+const store=progressStore(test),progress=store.load();
+const fresh=()=>({version:1,mode:'cover',scene:'intro',line:0,index:0,city:0,drive:0,flags:[],fragments:[],victor:false,power:false,done:false});
+const chapter=shortcut?fresh():progress.chapters[23]??fresh();
+const calendar='index.html'+(test?'?test=1':'');
+$('calendar23').href=calendar;
+const btn=(text,action,attrs='')=>`<button type="button" data-action="${action}" ${attrs}>${text}</button>`;
+const ctl=(text,id,extra='')=>`<button type="button" data-input="${id}" ${extra}>${text}</button>`;
+const image=(src,cls='',alt='')=>`<img class="${cls}" src="${src}" alt="${alt}" draggable="false">`;
+const primary='class="primary"';
+const uniq=(values,more)=>[...new Set([...(values??[]),...more])];
+const paths={intro:'ciutat',entrada:'sigil',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
+const actors={patri:'Patri',hulk:'Hulk',victor:'Víctor'};
+const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Víctor:'multivers/art/victor.webp',Tonio:'multivers/art/tonio-explicant.webp',Nura:art('nura')};
+const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Shift:'run',' ':'jump',e:'interact',x:'attack',q:'swap'};
+const continuous=new Set(['left','right','up','down','run']);
+const held=new Set(),pointers=new Map(),edges=new Set();
+let game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=false;
+let audio,music,soundEnabled=progress.sound;
+const coarse=matchMedia('(pointer:coarse)');
+function save(){
+  if(!opened||shortcut)return;
+  const latest=store.load();
+  latest.chapters[23]=chapter;
+  latest.chapter=Math.max(latest.chapter,23);
+  latest.sound=soundEnabled;
+  latest.inventory=uniq(latest.inventory,chapter.fragments.map(id=>'quantum-23-'+id));
+  if(chapter.victor)latest.recovered=uniq(latest.recovered,['hulk','victor']);
+  if(chapter.power){
+    const existing=latest.abilities??{};
+    latest.abilities={...existing,victor:uniq(existing.victor,['superforça']),hulk:uniq(existing.hulk,['conductes']),patri:uniq(existing.patri,['doble salt','energia'])};
+    latest.knowledge=uniq(latest.knowledge,['El Devorador ha buscat senyals daurats del Jan.']);
+  }
+  if(chapter.done){
+    latest.completed=uniq(latest.completed,[23]);
+    if(latest.chapter===23){
+      latest.family={...latest.family,patri:'casa',jan:'casa',hulk:'casa',victor:'casa'};
+      latest.portals={...latest.portals,23:'retornat',24:'tancat'};
+    }
+    latest.knowledge=uniq(latest.knowledge,['El Devorador volia que la família es reunís. Ha parlat a través de la Màquina de Regals.']);
+    try{localStorage.setItem(test?'opened-23-test':'opened-23','1');}catch{}
+  }
+  store.save(latest);
+}
+function notes(kind,variant=0){
+  if(!soundEnabled||audio?.state!=='running')return;
+  const tracks={hit:[430,740],bad:[195,143],win:[330,440,587,784],portal:[210,320,480,740],jump:[365,510],note:[[366,454,532,648,727,820][variant]]};
+  (tracks[kind]??[]).forEach((frequency,i)=>{
+    const t=audio.currentTime+i*.07,o=audio.createOscillator(),g=audio.createGain();
+    o.type='sine';o.frequency.value=frequency;
+    g.gain.setValueAtTime(.052,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);
+    o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.21);
+  });
+}
+function unlock(){
+  if(!soundEnabled)return;
+  try{
+    audio??=new AudioContext();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+    let beat=0;
+    music??=setInterval(()=>{
+      if(document.hidden||paused)return;
+      const track=['cursa','conduccio','sigil'].includes(viewMode)?[164,220,196,233]:[248,330,294,369];
+      if(!soundEnabled||audio?.state!=='running')return;
+      const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+      o.frequency.value=track[beat++%track.length];g.gain.setValueAtTime(.012,t);
+      g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.25);
+    },680);
+  }catch{ /* El joc continua sense àudio. */ }
+}
+function syncSound(){
+  for(const node of [$('sound23'),$('pause-sound23')])if(node){node.textContent=soundEnabled?'So activat':'So silenciat';node.setAttribute('aria-pressed',String(soundEnabled));}
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;syncSound();save();
+  if(soundEnabled)unlock();else audio?.suspend().catch(()=>{});
+}
+function clear(){
+  held.clear();pointers.clear();edges.clear();carry=0;
+  view.querySelectorAll('.held').forEach(e=>e.classList.remove('held'));
+}
+function cleanup(){
+  disposePuzzle?.();disposePuzzle=null;controls?.abort();controls=null;
+  clearTimeout(noticeTimer);clear();
+  game=null;paused=false;failed=false;header.hidden=false;
+  document.body.classList.remove('game23');
+  window.scrollTo(0,0);
+}
+function cover(){
+  cleanup();viewMode='cover';
+  view.innerHTML=`<article class="panel cover23"><div class="cover-hero23">
+    ${image(art('portada'),'','La Patri i el Hulk arriben a la ciutat nocturna de Voltombra')}
+    <div><p>DIA 23</p><p>EL MULTIVERS DE NADAL</p><h1>L’equip al complet</h1></div></div>
+    <div class="padded">${btn('Jugar','start',primary)}</div></article>`;
+}
+function startStory(id){
+  chapter.mode='story';chapter.scene=id;chapter.line=0;save();story();
+}
+function story(){
+  viewMode='story';
+  if(!view.querySelector('.story23')){
+    cleanup();
+    view.innerHTML=`<article class="panel story23">${btn('<img draggable="false" alt="">','continue','class="scene-image" aria-label="Avança el diàleg"')}<div class="dialogue" aria-live="polite"></div></article>`;
+  }
+  const lines=script[chapter.scene],[scene,speaker,text]=lines[chapter.line];
+  const illustration=view.querySelector('.scene-image img');
+  const source=scene==='menjador'?'multivers/menjador/art/menjador.webp':art(scene);
+  if(illustration.getAttribute('src')!==source)illustration.src=source;
+  view.querySelector('.dialogue').innerHTML=`<div class="speech">${portrait[speaker]?image(portrait[speaker],'portrait'):''}
+    <div><h1>${speaker}</h1><p>${text}</p></div></div><footer><small>${chapter.line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
+}
+function nextLine(){
+  if(++chapter.line<script[chapter.scene].length){save();story();return;}
+  if(chapter.scene==='retrobament'){chapter.power=true;save();}
+  if(chapter.scene==='final'){chapter.done=true;save();}
+  enter(paths[chapter.scene]);
+}
+function finish(){
+  cleanup();viewMode='complete';
+  view.innerHTML=`<article class="panel last23"><div class="padded"><p class="kicker23">Dia 23 completat</p>
+    <h1>Equip recuperat · 4/4</h1><div class="family23">${Object.entries({...portrait,Jan:'multivers/art/jan.webp'}).filter(([id])=>['Patri','Jan','Hulk','Víctor'].includes(id)).map(([id,src])=>`<div>${image(src)}<span>${id} ✓</span></div>`).join('')}</div>
+    <h2>Continuarà…</h2><a href="${calendar}" class="button primary">Torna al calendari</a></div></article>`;
+}
+
+function enter(mode,index=0){
+  chapter.mode=mode;chapter.index=index;save();render();
+}
+function advance(){
+  notes('win');
+  const i=chapter.index,kind=chapter.mode;
+  if(kind==='punteria'){
+    if(i<2)enter(kind,i+1);else startStory('entrada');
+  }
+  if(kind==='sigil'){
+    if(i<2)enter(kind,i+1);else enter('colors');
+  }
+  if(['colors','memory','symbols'].includes(kind)){
+    if(i<2){enter(kind,i+1);return;}
+    if(kind==='colors')enter('memory');
+    if(kind==='memory')enter('symbols');
+    if(kind==='symbols')startStory('alarma');
+  }
+  if(kind==='cursa')enter('conduccio');
+  if(kind==='conduccio')startStory('fabrica');
+  if(kind==='rescat'){chapter.victor=true;save();startStory('retrobament');}
+  if(kind==='sales'){
+    if(i<2)enter(kind,i+1);else startStory('final');
+  }
+}
+function render(){
+  const mode=chapter.mode;
+  if(mode==='cover'){cover();return;}
+  if(mode==='story'){story();return;}
+  if(mode==='complete'){finish();return;}
+  cleanup();viewMode=mode;
+  if(mode==='power'){
+    view.innerHTML=`<article class="panel story23">${image(art('forca'),'banner','El Víctor aparta un bloc pesant')}
+    <div class="padded"><p class="kicker23">Nova habilitat</p><h1>Superforça</h1>
+    <p>Canvia al Víctor per moure blocs amb el botó d’interacció. La Patri pot fer un doble salt i el Hulk pot passar pels conductes.</p>
+    ${btn('Entrem a la fàbrica','factory',primary)}</div></article>`;return;
+  }
+  if(['colors','memory','symbols'].includes(mode)){
+    disposePuzzle=mountPuzzle(view,mode,chapter.index,advance,notes);return;
+  }
+  makeGame();
+}
+
+const instructions={
+  ciutat:'Parla amb els veïns i segueix el rastre fins a la pista del subsòl.',
+  punteria:'Toca els orbes blaus i els robots. Deixa estar els orbes ambre.',
+  sigil:'Esquiva els feixos. Canvia al Hulk quan calgui activar un relé petit.',
+  cursa:'Mou-te entre carrils. Fixa’t en els obstacles llunyans per anticipar-te.',
+  conduccio:'Mantén Accelera i gira. Frena als revolts. Els punts de control reparen el vehicle.',
+  rescat:'El Hulk passa pel conducte i apaga el relé. Després la Patri pot arribar al Víctor.',
+  sales:'Víctor mou els blocs, Patri arriba a les terminals elevades i Hulk obre la sortida. Reuniu-vos al final.'
+};
+function makeGame(){
+  const i=chapter.index;
+  if(viewMode==='ciutat')game=new Street(city[chapter.city],new Set([...chapter.flags,...chapter.fragments]));
+  if(viewMode==='sigil')game=new Street(stealth[i],new Set(),true);
+  if(viewMode==='rescat')game=new Street(rescue,new Set());
+  if(viewMode==='punteria')game=new Targets(i);
+  if(viewMode==='cursa')game=new Rush();
+  if(viewMode==='conduccio')game=new Drive(chapter.drive);
+  if(viewMode==='sales')game=new FactoryRun(rooms[i],(event,data)=>{
+    if(event==='exit'){advance();return;}
+    if(event==='notice')notice(data);
+    notes(event);
+  });
+  const title=game.map?.name??game.map?.title??game.config?.name??(viewMode==='cursa'?'La gran fugida':'Circuit industrial');
+  const top=game instanceof Street,car=viewMode==='conduccio',factory=viewMode==='sales',runner=viewMode==='cursa';
+  document.body.classList.add('game23');header.hidden=true;
+  view.innerHTML=`<section class="arena23" aria-label="${title}">
+  <div class="arena-art23"><canvas id="canvas23" width="900" height="500" aria-label="${title}" tabindex="0"></canvas>
+  <div class="gamebar23"><div class="objective23"><h1>${title}</h1><p id="stat23"></p></div>${btn('Pausa','pause','aria-haspopup="dialog"')}</div>
+  <p id="notice23" role="status" hidden></p></div>
+  <div class="controls23" aria-label="Controls del joc">
+    <div class="group23 ${top?'dpad23':''}">
+    ${top?ctl('↑','up','aria-label="Amunt"'):''}
+    ${top||car||runner||factory?ctl('←','left','aria-label="Esquerra"')+ctl('→','right','aria-label="Dreta"'):''}
+    ${top?ctl('↓','down','aria-label="Avall"'):''}
+    ${factory?ctl('Corre','run'):''}
+    </div>
+    <div class="group23">
+    ${top||factory?`<span id="party23"></span>${ctl('Interactua','interact','id="interact23"')}`:''}
+    ${factory?ctl('Ataca','attack','id="attack23"')+ctl('Salta','jump',primary):''}
+    ${car?ctl('Frena','down')+ctl('Accelera','up',primary):''}
+    </div></div>
+    <p class="tip23">${instructions[viewMode]}</p><div id="modal23" hidden></div></section>`;
+  painter=artist($('canvas23'));wire();updateHUD();renderGame();
+  if(i===0&&viewMode!=='ciutat')notice(instructions[viewMode],3300);
+}
+function notice(text,timeout=3200){
+  const node=$('notice23');if(!node)return;
+  clearTimeout(noticeTimer);
+  node.textContent=text;node.hidden=false;
+  noticeTimer=setTimeout(()=>{node.hidden=true;},timeout);
+}
+function changeCity(index){
+  const previous=chapter.city;
+  chapter.city=index;save();render();
+  if(index<previous)for(const p of Object.values(game.team.members))p.x+=625;
+}
+function interact(){
+  if(!(game instanceof Street))return;
+  const p=game.near();
+  if(!p)return;
+  if(p.actor&&p.actor!==game.team.active){notice('Cal controlar '+(p.actor==='hulk'?'el Hulk':'la Patri')+'.');return;}
+  if(p.requires&&!game.flags.has(p.requires)){notice('Falta activar el relé o parlar amb el contacte.');return;}
+  if(p.to){
+    Object.assign(game.team.current,{x:p.to[0],y:p.to[1]});notes('portal');return;
+  }
+  if(p.npc){
+    if(p.key&&!chapter.flags.includes(p.key)){chapter.flags.push(p.key);game.flags.add(p.key);save();}
+    notice(p.label+' · '+p.text,6200);return;
+  }
+  if(p.fragment){
+    chapter.fragments.push(p.key);game.flags.add(p.key);save();notes('hit');notice('Fragment quàntic recuperat.');return;
+  }
+  if(typeof p.next==='number'){changeCity(p.next);return;}
+  if(p.next==='punteria'){enter('punteria');return;}
+  if(p.next==='next'){advance();return;}
+  if(p.key){game.flags.add(p.key);notes('hit');notice('Relé actiu. Ja podeu continuar.');}
+}
+function updateHUD(){
+  const stat=$('stat23');if(!stat)return;
+  if(viewMode==='ciutat')stat.textContent='Barri '+(chapter.city+1)+'/4 · '+chapter.fragments.length+' fragments';
+  if(viewMode==='sigil')stat.textContent='Escenari '+(chapter.index+1)+'/3';
+  if(viewMode==='sales')stat.textContent='Sala '+(chapter.index+1)+'/3 · '+game.map.goals.filter(x=>game.fulfilled(x)).length+'/'+game.map.goals.length+' portes';
+  if(viewMode==='rescat')stat.textContent=game.flags.has('llum')?'Barrera desactivada':'Busca el relé de la barrera';
+  if(viewMode==='punteria')stat.textContent=game.points+'/'+game.config.target+' · '+Math.ceil(Math.max(0,game.config.seconds-game.time))+' s · '+game.misses+'/6 errors';
+  if(viewMode==='cursa'||viewMode==='conduccio'){
+    if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
+    const total=viewMode==='cursa'?42:5900;
+    stat.firstElementChild.textContent=(game.lives??game.health)+' vides · '+Math.min(100,Math.floor(game.distance/total*100))+'%';
+    stat.lastElementChild.value=game.distance/total*100;
+  }
+  if(game.team){
+    const node=$('party23'),ids=Object.keys(game.team.members);
+    if(node.dataset.active!==game.team.active){
+      node.dataset.active=game.team.active;
+      node.innerHTML=ids.map(id=>btn(actors[id],'select-'+id,`aria-pressed="${id===game.team.active}"`)).join('');
+    }
+    const p=game.near();
+    $('interact23').disabled=!p;
+    $('interact23').textContent=p?.label??p?.name??'Interactua';
+    const attack=$('attack23');
+    if(attack)attack.hidden=game.team.active!=='patri';
+  }
+}
+function renderGame(){
+  if(game instanceof Street)painter.top(game);
+  if(viewMode==='sales')painter.platform(game);
+  if(viewMode==='punteria')painter.targets(game);
+  if(viewMode==='cursa')painter.rush(game);
+  if(viewMode==='conduccio')painter.drive(game);
+}
+
+function pause(message){
+  if(!game)return;
+  clear();paused=true;failed=Boolean(message);
+  const panel=$('modal23');panel.hidden=false;
+  panel.innerHTML=`<article class="panel padded" role="dialog" aria-modal="true" aria-labelledby="paused23">
+    <h1 id="paused23">${message?'Torna-ho a provar':'Partida en pausa'}</h1>
+    <p>${message??instructions[viewMode]}</p><div class="actions">
+    ${message?'':btn('Continua','resume',primary)}
+    ${btn(viewMode==='conduccio'?'Torna al punt de control':'Reinicia la prova','retry')}
+    ${btn('So','sound','id="pause-sound23"')}${fullscreenAvailable()?btn('Pantalla completa','fullscreen'):''}
+    <a class="button" href="${calendar}">Torna al calendari</a></div>
+    <details><summary>Controls de teclat</summary><p>Fletxes o WASD, espai per saltar, Majúscules per córrer, E per interactuar, Q per canviar de personatge i X per atacar.</p></details></article>`;
+  view.querySelector('.controls23').inert=true;
+  view.querySelector('.gamebar23').inert=true;
+  panel.querySelector('button').focus({preventScroll:true});syncSound();
+}
+function resume(){
+  if(failed)return;
+  paused=false;$('modal23').hidden=true;
+  view.querySelector('.controls23').inert=false;view.querySelector('.gamebar23').inert=false;
+  $('canvas23').focus({preventScroll:true});
+}
+function fullscreenAvailable(){return document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;}
+async function fullscreen(toggle=false){
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      if(toggle)await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document);
+    }else if(fullscreenAvailable()){
+      fullTried=true;await fullscreenAvailable().call(document.documentElement);
+    }
+  }catch{ /* El visor del navegador continua disponible. */ }
+}
+function press(id){
+  if(!continuous.has(id)||viewMode==='cursa')edges.add(id);
+}
+function wire(){
+  controls=new AbortController();
+  const {signal}=controls;
+  for(const b of view.querySelectorAll('[data-input]')){
+    const name=b.dataset.input;
+    b.addEventListener('pointerdown',e=>{
+      if(paused||b.disabled||e.button!==0)return;
+      e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,name);b.classList.add('held');
+      press(name);unlock();
+    },{signal});
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{
+      pointers.delete(e.pointerId);
+      if(![...pointers.values()].includes(name))b.classList.remove('held');
+      if(type==='pointerup'&&e.pointerType==='touch'&&!fullTried&&innerWidth>innerHeight)fullscreen();
+    },{signal});
+    b.addEventListener('click',e=>{if(e.detail===0&&!paused)press(name);},{signal});
+  }
+  const canvas=$('canvas23');
+  canvas.addEventListener('pointerdown',e=>{
+    if(paused||viewMode!=='punteria')return;
+    const rect=canvas.getBoundingClientRect();
+    const result=game.hit((e.clientX-rect.x)*900/rect.width,(e.clientY-rect.y)*500/rect.height);
+    unlock();notes(result);
+  },{signal});
+}
+function select(id){
+  if(!game?.team||paused)return;
+  if(game instanceof FactoryRun)game.select(id);
+  else game.team.select(id);
+  updateHUD();
+}
+view.addEventListener('click',e=>{
+  const id=e.target.closest('[data-action]')?.dataset.action;
+  if(!id)return;
+  unlock();
+  if(id.startsWith('select-'))select(id.slice(7));
+  if(id==='start')startStory('intro');
+  if(id==='continue')nextLine();
+  if(id==='factory')enter('sales');
+  if(id==='pause')pause();
+  if(id==='resume')resume();
+  if(id==='retry')render();
+  if(id==='sound')toggleSound();
+  if(id==='fullscreen')fullscreen(true);
+});
+$('sound23').addEventListener('click',toggleSound);
+window.addEventListener('keydown',e=>{
+  if(!game||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'){e.preventDefault();if(paused)resume();else pause();return;}
+  if(paused||e.key===' '&&e.target.closest('button,a'))return;
+  let key=keys[e.key.length===1?e.key.toLowerCase():e.key];
+  if(game instanceof FactoryRun&&key==='up')key='jump';
+  if(!key)return;
+  e.preventDefault();unlock();held.add(key);if(!e.repeat)press(key);
+});
+window.addEventListener('keyup',e=>held.delete(keys[e.key.length===1?e.key.toLowerCase():e.key]));
+window.addEventListener('blur',clear);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!paused)pause();});
+function tick(t){
+  const dt=Math.min(.045,(t-(last||t))/1000);last=t;
+  if(game&&!paused){
+    const current=game;
+    const active=new Set([...held,...pointers.values()]);
+    const input=Object.fromEntries([...continuous].map(key=>[key,active.has(key)]));
+    if(edges.delete('swap')&&game.team){
+      const ids=Object.keys(game.team.members);
+      select(ids[(ids.indexOf(game.team.active)+1)%ids.length]);
+    }
+    if(game instanceof Street){
+      if(edges.delete('interact'))interact();
+      if(game===current&&game.update(dt,input)){notes('bad');pause('Un guardià us ha detectat. Podeu repetir aquest escenari.');}
+    }else if(game instanceof FactoryRun){
+      carry+=dt;
+      while(carry>=1/120&&game===current){
+        carry-=1/120;game.step(1/120,{...input,jump:edges.delete('jump'),attack:edges.delete('attack'),interact:edges.delete('interact')});
+      }
+    }else{
+      if(viewMode==='cursa')game.change(Number(edges.delete('right'))-Number(edges.delete('left')));
+      if(viewMode==='punteria'&&(edges.delete('interact')||edges.delete('jump'))){
+        const aim=game.items.find(o=>!o.decoy);if(aim){const p=game.position(aim);notes(game.hit(p.x,p.y));}
+      }
+      const result=game.update(dt,input);
+      if(result==='pass')advance();
+      if(result==='fail')pause(viewMode==='conduccio'?'El vehicle necessita una reparació.':'La prova s’ha acabat. Torna-ho a intentar.');
+      if(result==='checkpoint'){chapter.drive=game.checkpoint;save();notice('Punt de control. Vehicle reparat.');notes('hit');}
+    }
+    if(game&&t-lastHUD>=83){updateHUD();lastHUD=t;}
+  }
+  if(game)renderGame();
+  requestAnimationFrame(tick);
+}
+syncSound();
+if(!opened){
+  $('sound23').hidden=true;
+  view.innerHTML='<article class="panel padded"><h1>Realitat 23</h1><p>El portal s’obre el 23 de desembre de 2026 a les 00.00 h, hora de Barcelona.</p></article>';
+}else{
+  const index=Math.max(0,Math.min(2,(parseInt(params.get('nivell'),10)||1)-1));
+  if(shortcut==='final')startStory('final');
+  else if(shortcut)enter(shortcut,index);
+  else render();
+  requestAnimationFrame(tick);
+}
