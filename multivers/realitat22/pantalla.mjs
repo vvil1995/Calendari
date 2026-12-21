@@ -1,5 +1,5 @@
 import {fragmentPosition,hazardState} from '../realitat21/contacte.mjs?v=4';
-import {city} from './mapes.mjs?v=3';
+import {city} from './mapes.mjs?v=4';
 
 export const art=name=>'multivers/realitat22/art/'+name+'.webp';
 export const prior=name=>'multivers/realitat21/art/'+name+'.webp';
@@ -110,10 +110,11 @@ export function createPainter(canvas,cityMode){
         sprite(art(key),o.x,o.y,h,1,o.y<100?-1:1);
         if(game.fulfilled(o.id))highlight(o.x,o.y,22,'#90ffc9');
       }
-      if(o.kind==='duct')sprite(art('conducte'),o.x,o.y,55);
-      if(o.kind==='plate'){
+      if(o.kind==='duct')sprite(o.actor==='hulk'?art('conducte'):prior('portal'),o.x,o.y,55,1,o.y<100?-1:1);
+      if(o.kind==='plate'||o.kind==='hold'){
         picture(art('placa'),o.x-34,o.y-8,68,13);
-        if(Object.values(game.team.members).some(p=>game.onPlate(o,p)))highlight(o.x,o.y,32,'#7bfbd1');
+        if(o.actor)label(o.actor==='hulk'?'Hulk':'Patri',o.x,o.y-23);
+        if(Object.keys(game.team.members).some(id=>game.plateOccupied(o,id)))highlight(o.x,o.y,32,'#7bfbd1');
       }
     }
     for(const q of map.items){

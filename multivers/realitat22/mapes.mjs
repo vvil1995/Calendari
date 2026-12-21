@@ -74,65 +74,103 @@ export const coopMaps=[
   ],['terminal','nucli'],{gates:[gate(310,'pont-1'),gate(713,'terminal')],core:true})
 ];
 
-const gravityTrials=[
-  ['Polaritat creuada',[1,-1,1]],
-  ['Cambra de suspensió',[-1,1,-1]],
-  ['Relés alterns',[1,-1,1,-1]],
-  ['El corredor de càrrega',[-1,-1,1,-1]],
-  ['Doble ressonància',[1,-1,-1,1,1]],
-  ['El laberint polar',[-1,1,-1,1,-1]],
-  ['Sincronització de Neòpolis',[1,-1,1,-1,1,-1]]
-];
-for(const [i,[title,faces]] of gravityTrials.entries()){
-  const platforms=[],points=[],gates=[],goals=[],items=[],hazards=[];
-  for(const [j,face] of faces.entries()){
-    const x=260+j*380, y=face===1?FLOOR:CEILING, id='relé-'+j;
-    // Cal passar per la cara del relé. El cantó oposat queda bloquejat.
-    gates.push(face===1?barrier(x-105,CEILING,48,150):barrier(x-105,281,48,FLOOR-281));
-    points.push(sw(id,x,y,face===1?'Relé inferior':'Relé superior'));
-    goals.push(id);
-    if(i>=2&&j%2===1){
-      const fragment='fragment-'+j;
-      items.push(pickup(fragment,x+72,y-face*27));
-      goals.push(fragment);
-    }
-    if(i>=3&&j%2===0)hazards.push(field(x+125,face===1?405:CEILING,62,25,3.8+j*.2));
-    if(i>=4&&j%2===0&&j<faces.length-1)platforms.push(shelf(x+205,252,95,{kind:'moving',dy:45,period:3.9+j*.15}));
+const lock=(id,x,y,name,needs)=>point(id,'switch',x,y,name,{needs});
+const pulse=(x,y,w,period)=>field(x,y,w,24,period);
+const lift=(x,y,w,dx,dy,period)=>shelf(x,y,w,{kind:'moving',dx,dy,period});
+const blink=(x,y,w,period)=>shelf(x,y,w,{kind:'blink',period});
+const link=(id,x,y,toX,toY,needs)=>point(id,'duct',x,y,'Portal de calibratge',{needs,to:{x:toX,y:toY}});
+const trial=(n,title,tip,w,platforms,points,goals,extra={})=>gravity(
+  'g'+n,title,tip,w,platforms,[...points,exit(w-80)],goals,{
+    ...extra,gates:[...(extra.gates??[]),gate(w-160,'obert')]
   }
-  const end=faces.length*380+125;
-  gates.push(gate(end-120,'obert'));
-  points.push(check(540),exit(end));
-  gravityMaps.push(gravity('g'+(i+4),title,items.length?'Activa els relés i recull els fragments abans de sortir.':'Activa els relés a les dues cares abans de sortir.',
-    end+105,platforms,points,goals,{gates,items,hazards}));
-}
+);
 
-const factoryTrials=[
-  ['Clau de manteniment',[false]],
-  ['Cinta de diagnòstic',[true]],
-  ['Dos sectors en cadena',[false,false]],
-  ['El túnel de retorn',[true,false]],
-  ['Muntatge en paral·lel',[false,true]],
-  ['Línia de muntatge triple',[true,true,true]],
-  ['Reactor de Neòpolis',[true,true,true,true]]
-];
-for(const [i,[title,high]] of factoryTrials.entries()){
-  const platforms=[],points=[],gates=[],goals=[];
-  for(const [j,upper] of high.entries()){
-    const x=160+j*680, trigger='pont-'+j, unlock='terminal-'+j;
-    points.push(duct('tub-'+j,x+32,x+250),duct('retorn-'+j,x+250,x+32));
-    points.push(point(trigger,'switch',x+326,FLOOR,'Polsador del Hulk',{actor:'hulk'}));
-    gates.push(gate(x+136,trigger),gate(x+570,unlock));
-    const top=upper?255:344;
-    platforms.push(shelf(x+292,344,210,{requires:trigger,hideUntil:true}));
-    if(upper)platforms.push(shelf(x+393,255,140,{requires:trigger,hideUntil:true}));
-    points.push(terminal(unlock,x+465,top,trigger));
-    goals.push(unlock);
-  }
-  const end=160+(high.length-1)*680+805;
-  points.push(plate('placa-a',end-65,FLOOR),plate('placa-b',end+65,FLOOR),exit(end));
-  coopMaps.push(stage('f'+(i+4),title,'El Hulk obre els conductes i activa els ponts. La Patri obre les terminals. Acabeu a les plaques.',
-    end+150,platforms,points,goals,{gates,core:i===6}));
-}
+gravityMaps.push(
+  trial(4,'El sostre trencat','Travessa el sostre, baixa a la passarel·la i activa el relé.',1090,
+    [shelf(529,275,166)],
+    [lock('pont',606,275,'Relé de la passarel·la','sostre'),sw('sostre',389,82,'Relé superior')],
+    ['sostre','pont'],{gates:[barrier(245,254,45,176)]}),
+  trial(5,'Ascensor de prova','Puja al relé per l’ascensor o baixa-hi invertint la gravetat.',1120,
+    [lift(332,316,132,0,66,4.4),shelf(492,211,162)],
+    [sw('alt',567,211,'Relé elevat'),check(714)],['alt'],
+    {gates:[barrier(222,82,50,203)],items:[]}),
+  trial(6,'Sota tensió','Alterna terra i sostre per esquivar les descàrregues i recuperar els fragments.',1300,
+    [shelf(729,278,155)],
+    [check(660),sw('sortida-baixa',981,430,'Relé de retorn')],['lliure','aeri','sortida-baixa'],
+    {hazards:[pulse(270,406,174,3.8),pulse(539,82,154,4.1),pulse(922,82,139,3.5)],
+      items:[pickup('lliure',405,117),pickup('aeri',798,250)],
+      gates:[barrier(190,229,48,201),barrier(520,82,42,164)]}),
+  trial(7,'El portal partit','Obre el portal superior i troba el relé a l’altra banda.',1310,
+    [shelf(798,306,124)],
+    [sw('calibratge',324,82,'Calibrador del portal'),link('salt',514,82,773,137,'calibratge'),link('retorn',764,82,521,130),
+      check(910),lock('receptor',865,306,'Receptor','calibratge')],
+    ['calibratge','receptor'],{gates:[barrier(234,268,47,162),barrier(606,82,80,348)]}),
+  trial(8,'Passarel·les intermitents','Espera que apareguin les plataformes. Canvia de gravetat si perds peu.',1430,
+    [blink(467,343,133,2.7),blink(595,255,140,3.8),shelf(732,176,145)],
+    [sw('control',802,176,'Control de fase'),check(960),lock('inferior',1083,430,'Relé inferior','control')],
+    ['control','inferior'],{hazards:[pulse(436,406,318,3.3),pulse(683,82,171,3.9)]}),
+  trial(9,'Relés en cascada','Activa en ordre el relé superior, el del pont i el de terra.',1540,
+    [lift(420,277,168,45,49,4.9),shelf(744,249,153),blink(977,208,122,3.1)],
+    [sw('superior',303,82,'Primer relé'),lock('mig',825,249,'Segon relé','superior'),check(1024),
+      lock('baix',1244,430,'Tercer relé','mig')],['superior','mig','baix'],
+    {gates:[barrier(195,253,45,177),barrier(609,82,49,153)],hazards:[pulse(879,406,103,3.7),pulse(1115,82,104,4.1)]}),
+  trial(10,'Sincronització de Neòpolis','Calibra el portal, recull tres fragments i sincronitza el relé final.',1590,
+    [shelf(347,299,157),lift(698,268,144,0,61,4.4),shelf(966,234,160),blink(1169,332,137,3.5)],
+    [sw('calibratge',290,82,'Calibrador'),link('salt',514,82,746,137,'calibratge'),link('retorn',742,82,523,135),
+      check(917),lock('receptor',1049,234,'Relé final','calibratge')],
+    ['calibratge','receptor','f-a','f-b','f-c'],
+    {gates:[barrier(188,240,41,190),barrier(580,82,69,348)],
+      items:[pickup('f-a',421,269),pickup('f-b',900,111),pickup('f-c',1252,402)],
+      hazards:[pulse(790,406,91,3.6),pulse(1136,82,112,3.8),pulse(1309,406,70,4.3)]})
+);
+
+const hulkSwitch=(id,x,name,needs)=>point(id,'switch',x,FLOOR,name,{actor:'hulk',needs});
+const heldPlate=(id,x,y,actor)=>point(id,'hold',x,y,'Placa de '+(actor==='hulk'?'Hulk':'la Patri'),{actor});
+const typedPlate=(id,x,y,actor)=>({...plate(id,x,y),actor});
+const raisedDuct=(id,x,y,to,needs)=>point(id,'duct',x,y,'Conducte del Hulk',{actor:'hulk',to:{x:to,y:FLOOR},needs});
+const teamTrial=(n,title,tip,w,platforms,points,goals,extra={})=>stage(
+  'f'+n,title,tip,w,platforms,points,goals,extra
+);
+coopMaps.push(
+  teamTrial(4,'Mantén el pont','Deixa el Hulk sobre la placa. Activa la terminal amb la Patri i retrobeu-vos a la sortida.',1030,
+    [shelf(408,344,180,{requires:'pressio',hideUntil:true})],
+    [duct('tub',230,390),duct('retorn',390,230),heldPlate('pressio',335,430,'hulk'),
+      terminal('obrir',530,344,'pressio'),exit(946)],['obrir'],{gates:[gate(301,'pressio'),gate(734,'obrir')]}),
+  teamTrial(5,'La Patri dona pas','La Patri obre el conducte des de dalt. El Hulk acciona el relé a l’altre costat.',1140,
+    [shelf(204,348,154),shelf(349,259,155)],
+    [terminal('segell',425,259),duct('tub',491,713,'segell'),duct('retorn',713,491,'segell'),
+      hulkSwitch('pas',776,'Obre el passatge','segell'),exit(1050)],['segell','pas'],
+    {gates:[gate(607,'pas')]}),
+  teamTrial(6,'Plaques a doble altura','Deixa el Hulk a la placa inferior. La sortida s’activa des de la placa elevada de la Patri.',1120,
+    [shelf(419,345,151),shelf(555,258,177,{requires:'pas',hideUntil:true}),shelf(720,258,223)],
+    [duct('tub',204,400),duct('retorn',400,204),hulkSwitch('pas',484,'Connecta el segon replà'),
+      typedPlate('a',870,258,'patri'),typedPlate('b',805,430,'hulk'),exit(929,258)],['pas'],
+    {gates:[gate(300,'pas')]}),
+  teamTrial(7,'El conducte elevat','El Hulk ha de pujar amb l’ascensor abans de passar pel conducte. La Patri obre l’última porta.',1270,
+    [lift(269,337,134,0,69,4.2),shelf(388,293,115),shelf(709,343,177)],
+    [raisedDuct('tub',452,293,665,'enllac'),duct('retorn',665,230),terminal('enllac',184,430),
+      hulkSwitch('pont',752,'Allibera el vestíbul','enllac'),terminal('fi',812,343,'pont'),exit(1182)],
+    ['pont','fi'],{gates:[gate(538,'pont'),gate(1002,'fi')]}),
+  teamTrial(8,'Relleu de pressió','Primer la Patri manté la placa. Després el Hulk manté la segona mentre la Patri puja a la terminal.',1300,
+    [shelf(725,347,172,{requires:'segona',hideUntil:true}),shelf(879,263,176,{requires:'segona',hideUntil:true})],
+    [heldPlate('primera',325,430,'patri'),duct('tub',238,523,'primera'),duct('retorn',523,238),
+      hulkSwitch('pas',612,'Obre el vestíbul','primera'),heldPlate('segona',693,430,'hulk'),
+      terminal('cel',956,263,'segona'),exit(1210)],['pas','cel'],{gates:[gate(425,'pas'),gate(1111,'cel')]}),
+  teamTrial(9,'Túnels entrellaçats','El Hulk necessita dues rutes. La Patri ha de sintonitzar el segon conducte des del replà.',1470,
+    [shelf(425,343,153),blink(554,257,129,4),shelf(670,237,154)],
+    [duct('tub-a',210,399),duct('retorn-a',399,210),hulkSwitch('pas-a',465,'Relé de l’andana'),
+      terminal('sintonia',735,237,'pas-a'),duct('tub-b',826,1121,'sintonia'),duct('retorn-b',1121,826),
+      hulkSwitch('pas-b',1215,'Relé de sortida','sintonia'),exit(1388)],['pas-a','sintonia','pas-b'],
+    {gates:[gate(305,'pas-a'),gate(959,'pas-b')]}),
+  teamTrial(10,'Reactor de Neòpolis','Coordina plaques, conductes i una terminal elevada. Acabeu a les dues plaques de sortida.',1560,
+    [shelf(698,345,178,{requires:'suport',hideUntil:true}),lift(841,322,118,0,51,4.5),shelf(940,253,170)],
+    [heldPlate('primera',338,430,'patri'),duct('tub-a',249,510,'primera'),duct('retorn-a',510,249),
+      hulkSwitch('pas-a',596,'Obre el reactor','primera'),heldPlate('suport',675,430,'hulk'),
+      terminal('terminal-final',1023,253,'suport'),duct('tub-b',1089,1310,'terminal-final'),duct('retorn-b',1310,1089),
+      hulkSwitch('reunio',1341,'Obre l’accés final','terminal-final'),
+      typedPlate('a',1412,430,'patri'),typedPlate('b',1510,430,'hulk'),exit(1460)],['pas-a','terminal-final','reunio'],
+    {gates:[gate(425,'pas-a'),gate(1215,'reunio')],core:true})
+);
 
 export const city={
   width:1600,height:900,

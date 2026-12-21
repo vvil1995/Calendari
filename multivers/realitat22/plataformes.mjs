@@ -19,17 +19,23 @@ export class NeopolisRun extends Expedition{
   platesReady(){
     const plates=this.map.points.filter(o=>o.kind==='plate');
     if(!plates.length)return !this.team||Math.abs(this.team.other.x-this.player.x)<145&&Math.abs(this.team.other.y-this.player.y)<56;
-    const {patri,hulk}=this.team.members;
-    return this.onPlate(plates[0],patri)&&this.onPlate(plates[1],hulk)||
-      this.onPlate(plates[1],patri)&&this.onPlate(plates[0],hulk);
+    const occupies=(plate,id)=>this.plateOccupied(plate,id);
+    return occupies(plates[0],'patri')&&occupies(plates[1],'hulk')||
+      occupies(plates[1],'patri')&&occupies(plates[0],'hulk');
+  }
+  plateOccupied(plate,id){
+    const actor=this.team?.members[id];
+    return Boolean(actor&&(!plate.actor||plate.actor===id)&&this.onPlate(plate,actor));
   }
   fulfilled(id){
+    const contact=this.map.points.find(p=>p.kind==='hold'&&p.id===id);
+    if(contact)return this.plateOccupied(contact,contact.actor);
     if(id==='obert')return this.eligible();
     return super.fulfilled(id);
   }
   near(){
     const p=this.player;
-    return this.map.points.filter(o=>!['check','plate'].includes(o.kind)&&Math.abs(o.x-p.x)<(o.kind==='exit'?80:64)&&Math.abs(o.y-p.y)<(o.kind==='exit'?38:43))
+    return this.map.points.filter(o=>!['check','plate','hold'].includes(o.kind)&&Math.abs(o.x-p.x)<(o.kind==='exit'?80:64)&&Math.abs(o.y-p.y)<(o.kind==='exit'?38:43))
       .sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
   }
   interact(){
