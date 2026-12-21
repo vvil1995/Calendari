@@ -33,6 +33,15 @@ const held=new Set(),pointers=new Map(),edges=new Set();
 let cityEntry,game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=false;
 let audio,music,soundEnabled=progress.sound;
 const coarse=matchMedia('(pointer:coarse)');
+const landscape=matchMedia('(orientation:landscape)');
+const rotationBlocked=()=>Boolean(game&&coarse.matches&&!landscape.matches);
+function syncRotation(){
+  const blocked=rotationBlocked(), arena=view.querySelector('.arena23'), prompt=$('rotate23');
+  if(!arena)return;
+  arena.hidden=blocked;prompt.hidden=!blocked;
+  clear();
+}
+for(const query of [coarse,landscape])query.addEventListener('change',syncRotation);
 function save(){
   if(!opened||shortcut)return;
   const latest=store.load();
@@ -74,7 +83,7 @@ function unlock(){
     if(audio.state==='suspended')audio.resume().catch(()=>{});
     let beat=0;
     music??=setInterval(()=>{
-      if(document.hidden||paused)return;
+      if(document.hidden||paused||rotationBlocked())return;
       const track=['cursa','conduccio','sigil'].includes(viewMode)?[164,220,196,233]:[248,330,294,369];
       if(!soundEnabled||audio?.state!=='running')return;
       const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
@@ -232,7 +241,10 @@ function makeGame(){
   const title=game.map?.name??game.map?.title??game.config?.name??(viewMode==='cursa'?'La gran fugida':'Circuit industrial');
   const top=game instanceof Street,car=viewMode==='conduccio',factory=viewMode==='sales',runner=viewMode==='cursa';
   document.body.classList.add('game23');header.hidden=true;
-  view.innerHTML=`<section class="arena23" aria-label="${title}">
+  view.innerHTML=`<section id="rotate23" class="panel padded" hidden role="status">
+    <h1>Gira el mòbil</h1><p>Posa’l en horitzontal per jugar. La partida està aturada.</p>
+    <a class="button" href="${calendar}">Torna al calendari</a></section>
+  <section class="arena23" aria-label="${title}">
   <div class="arena-art23"><canvas id="canvas23" width="900" height="500" aria-label="${title}" tabindex="0"></canvas>
   <div class="gamebar23"><div class="objective23"><h1>${title}</h1><p id="stat23"></p></div>${btn('Pausa','pause','aria-haspopup="dialog"')}</div>
   <p id="notice23" role="status" hidden></p></div>
@@ -249,7 +261,7 @@ function makeGame(){
     ${car?ctl('Frena','down')+ctl('Accelera','up',primary):''}
     </div></div>
     <p class="tip23">${instructions[viewMode]}</p><div id="modal23" hidden></div></section>`;
-  painter=artist($('canvas23'));wire();updateHUD();renderGame();
+  painter=artist($('canvas23'));wire();updateHUD();syncRotation();if(!rotationBlocked())renderGame();
   if(i===0&&viewMode!=='ciutat')notice(instructions[viewMode],3300);
 }
 function notice(text,timeout=3200){
@@ -366,6 +378,7 @@ function resume(){
 }
 function fullscreenAvailable(){return document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;}
 async function fullscreen(toggle=false){
+  if(rotationBlocked())return;
   try{
     if(document.fullscreenElement||document.webkitFullscreenElement){
       if(toggle)await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document);
@@ -383,20 +396,22 @@ function wire(){
   for(const b of view.querySelectorAll('[data-input]')){
     const name=b.dataset.input;
     b.addEventListener('pointerdown',e=>{
-      if(paused||b.disabled||e.button!==0)return;
+      if(paused||rotationBlocked()||b.disabled||e.button!==0)return;
       e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,name);b.classList.add('held');
       press(name);unlock();
     },{signal});
     for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{
       pointers.delete(e.pointerId);
       if(![...pointers.values()].includes(name))b.classList.remove('held');
-      if(type==='pointerup'&&e.pointerType==='touch'&&!fullTried&&innerWidth>innerHeight)fullscreen();
     },{signal});
-    b.addEventListener('click',e=>{if(e.detail===0&&!paused)press(name);},{signal});
+    b.addEventListener('click',e=>{if(e.detail===0&&!paused&&!rotationBlocked())press(name);},{signal});
   }
+  view.querySelector('.arena23').addEventListener('pointerup',e=>{
+    if(!paused&&e.pointerType==='touch'&&!fullTried&&e.target.closest('[data-input],canvas,[data-action^="select-"]'))fullscreen();
+  },{signal});
   const canvas=$('canvas23');
   canvas.addEventListener('pointerdown',e=>{
-    if(paused||viewMode!=='punteria')return;
+    if(paused||rotationBlocked()||viewMode!=='punteria')return;
     const rect=canvas.getBoundingClientRect();
     game.cursor=null;
     const result=game.hit((e.clientX-rect.x)*900/rect.width,(e.clientY-rect.y)*500/rect.height);
@@ -425,7 +440,7 @@ view.addEventListener('click',e=>{
 });
 $('sound23').addEventListener('click',toggleSound);
 window.addEventListener('keydown',e=>{
-  if(!game||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(!game||rotationBlocked()||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Escape'){e.preventDefault();if(paused)resume();else pause();return;}
   if(paused||e.key===' '&&e.target.closest('button,a'))return;
   let key=keys[e.key.length===1?e.key.toLowerCase():e.key];
@@ -438,7 +453,7 @@ window.addEventListener('blur',clear);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!paused)pause();});
 function tick(t){
   const dt=Math.min(.045,(t-(last||t))/1000);last=t;
-  if(game&&!paused){
+  if(game&&!paused&&!rotationBlocked()){
     const current=game;
     const active=new Set([...held,...pointers.values()]);
     const input=Object.fromEntries([...continuous].map(key=>[key,active.has(key)]));
@@ -474,7 +489,7 @@ function tick(t){
     }
     if(game&&t-lastHUD>=83){updateHUD();lastHUD=t;}
   }
-  if(game)renderGame();
+  if(game&&!rotationBlocked())renderGame();
   requestAnimationFrame(tick);
 }
 syncSound();
