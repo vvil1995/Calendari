@@ -1,4 +1,4 @@
-export const OPENING='2026-12-22T00:00:00+01:00';
+export const OPENING='2026-12-21T00:00:00+01:00';
 
 export const story={
   intro:[

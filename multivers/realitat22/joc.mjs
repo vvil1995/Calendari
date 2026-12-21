@@ -5,7 +5,7 @@ import {NeopolisRun,platformRecord} from './plataformes.mjs?v=5';
 import {challengeCount,tasks,validateArchive} from './arxiu.mjs?v=3';
 import {mountPuzzle} from './puzles.mjs?v=3';
 import {art,prior,createPainter} from './pantalla.mjs?v=5';
-import {story,picture,portraits,OPENING} from './historia.mjs?v=3';
+import {story,picture,portraits,OPENING} from './historia.mjs?v=4';
 import {createSave} from './desament.mjs';
 
 const $=id=>document.getElementById(id);
