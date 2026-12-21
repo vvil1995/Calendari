@@ -1,6 +1,11 @@
 import {colours,paint,codes,lightSequences,dimensions,compare} from './logica.mjs';
 
 const names={colors:'Codi de colors',memory:'Seqüència de memòria',symbols:'Símbols dimensionals'};
+const context={
+  colors:'Primer pany. Troba la combinació de colors per desbloquejar el pany de llums.',
+  memory:'Segon pany. Repeteix la seqüència que encén la caixa per recuperar-ne les marques.',
+  symbols:'Últim pany. Ordena les marques gravades a la porta per obrir la caixa i recuperar el registre del Víctor.'
+};
 const marks=['◆','●','▲','■','✦'];
 const button=(text,action,attrs='')=>`<button type="button" data-puzzle="${action}" ${attrs}>${text}</button>`;
 export function mountPuzzle(host,kind,index,advance,sound){
@@ -8,8 +13,9 @@ export function mountPuzzle(host,kind,index,advance,sound){
   const sequence=lightSequences[index],order=dimensions[index],code=codes[index];
   const answer=kind==='colors'?code:kind==='memory'?sequence:order.answer;
   const choices=kind==='symbols'?order.names:colours.slice(0,kind==='memory'?4:5);
-  host.innerHTML=`<article class="panel padded puzzle23"><p class="kicker23">Cambra secreta · prova ${index+1} de 3</p>
+  host.innerHTML=`<article class="panel padded puzzle23"><p class="kicker23">Caixa forta · prova ${index+1} de 3</p>
   <h1>${names[kind]}</h1>
+  <p>${context[kind]}</p>
   <p>${kind==='colors'?'Tria colors diferents. Després de cada intent sabràs quants són al lloc correcte i quants cal moure.':
    kind==='memory'?'Mira les llums i toca-les en el mateix ordre. Pots tornar a veure la seqüència les vegades que calgui.':'Toca els símbols en l’ordre que marquen les pistes.'}</p>
   ${kind==='symbols'?'<ul>'+order.clues.map(clue=>'<li>'+clue+'</li>').join('')+'</ul>':''}
@@ -33,7 +39,7 @@ export function mountPuzzle(host,kind,index,advance,sound){
       `<p>${attempt.map(c=>choices[c]).join(' · ')} <strong>${exact} al lloc · ${other} per moure</strong></p>`).join('');
   }
   function finish(){
-    solved=true;info='Fragment d’arxiu desxifrat.';sound('win');
+    solved=true;info=index===2?(kind==='symbols'?'Caixa oberta. Recupera el registre.':'Pany desbloquejat. Continua amb el següent.'):'Pas confirmat.';sound('win');
     host.querySelector('.puzzle-actions23').innerHTML=button('Continua','next','class="primary"');
     render();
   }

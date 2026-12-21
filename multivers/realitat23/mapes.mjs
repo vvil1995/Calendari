@@ -2,11 +2,25 @@
 const door=(x,y,label,next,requires)=>({x,y,label,next,requires});
 const tunnel=(x,y,to)=>({x,y,label:'Conducte del Hulk',actor:'hulk',to});
 const relay=(x,y,key,actor)=>({x,y,label:'Relé dimensional',actor,key});
-export const rescue={name:'La fàbrica dels ecos',bg:'fabrica',spawn:[87,385],walls:[[330,88,37,363]],guards:[],
-  gates:[{box:[690,87,37,362],key:'llum'}],
-  points:[tunnel(280,388,[426,403]),tunnel(426,403,[281,388]),relay(579,400,'llum','hulk'),
-    {x:270,y:149,label:'Passarel·la de manteniment',actor:'patri',requires:'llum',to:[770,150]},
-    door(812,153,'Allibera el Víctor','next','llum')]};
+export const rescue=[
+  {name:'Recepció de mercaderies',bg:'andana',spawn:[102,375],hint:'El registre del torn pot dir on han portat el Víctor.',
+   walls:[[32,78,834,107],[301,180,48,107],[301,381,48,70],[445,254,113,62]],
+   props:[['contenidor',445,254,113,62]],
+   gates:[{box:[301,287,48,94],key:'llum'}],goals:['llum','registre'],
+   points:[tunnel(247,402,[398,404]),tunnel(398,404,[247,402]),
+    relay(439,400,'llum','hulk'),
+    {x:644,y:288,label:'Llibre de torns',key:'registre',actor:'patri',prop:'nota',
+     text:'Torn de nit. El Víctor és a la sala de bombes. «No desconnecteu les dues alimentacions alhora.»'},
+    door(813,375,'Sala de bombes','next','registre')]},
+  {name:'Sala de bombes',bg:'bombes',spawn:[103,380],hint:'La barrera té dues alimentacions. Treu-les i arriba al Víctor.',
+   walls:[[34,78,832,102],[403,179,114,22],[402,247,118,22],[499,198,20,71],[612,216,44,100],[612,389,44,62]],
+   props:[['contenidor',402,247,118,22]],
+   gates:[{box:[612,316,44,73],key:'lliure'}],goals:['retorn','lliure'],
+   points:[tunnel(238,396,[444,212]),tunnel(444,212,[238,396]),
+    relay(477,220,'retorn','hulk'),
+    {x:542,y:363,label:'Tall principal',actor:'patri',key:'lliure',requires:'retorn'},
+    {x:754,y:349,label:'Víctor',sprite:'victor',actor:'patri',requires:'lliure',next:'next'}]}
+];
 
 const block=(x,key)=>({x,y:430,kind:'block',id:key,name:'Mou el bloc',actor:'victor'});
 const platform=(x,y,w,requires)=>({x,y,w,kind:'ledge',requires,hideUntil:!!requires});

@@ -23,10 +23,20 @@ export const script={
     ['dades','Tonio','Ja les tinc. I l’arxiu acaba de fer el soroll que fan les coses quan no volen que te les enduguis.'],
     ['ciutat','Patri','Sortim per la calçada. Després agafarem el vehicle de la Nura a la rambla.']
   ],
+  caixa:[
+    ['caixa','Patri','L’arxiu de trasllats és dins d’aquesta caixa forta. Aquí hi deu haver el nom del lloc on han portat el Víctor.'],
+    ['caixa','Tonio','Té tres panys. El primer reconeix colors, el segon llums i el tercer símbols. Les marques que hi ha al costat són les pistes.'],
+    ['caixa','Patri','Obrim els tres i busquem el registre del Víctor. Hulk, si sents passos, avisa’m fluixet.']
+  ],
   fabrica:[
-    ['fabrica','Patri','Víctor?'],
-    ['fabrica','Víctor','Patri? He sentit el Hulk! Soc darrere d’aquesta llum violeta.'],
-    ['fabrica','Tonio','La barrera té un relé al conducte. Hulk, busca la reixa petita. Patri, un cop s’apagui, acosta’t al Víctor.']
+    ['andana','Patri','El cotxe ja és fora de la vista. Aquesta és l’adreça, però la fàbrica té més portes que finestres.'],
+    ['andana','Tonio','El senyal surt i entra amb els motors. Comença pel llibre de torns de recepció. Ens dirà a quina sala l’han portat.'],
+    ['andana','Patri','El Hulk ha trobat una reixa oberta. Si pot aixecar la persiana des de dins, podré arribar al llibre.']
+  ],
+  veu:[
+    ['bombes','Víctor','Patri? He sentit el Hulk! Soc darrere de la barrera.'],
+    ['bombes','Patri','Et sento. Queda’t on ets. Primer obrirem pas.'],
+    ['bombes','Tonio','Una alimentació passa pel conducte i l’altra pel quadre exterior. Hulk, tu a dins. Patri, espera que s’aturi el retorn abans de tocar el tall principal.']
   ],
   retrobament:[
     ['retrobament','Víctor','Patri? Hulk? Però què feu aquí?'],

@@ -1,17 +1,17 @@
 import {progressStore} from '../progres.mjs?v=6';
-import {OPENING,script} from './guio.mjs?v=2';
-import {rescue,rooms} from './mapes.mjs?v=2';
+import {OPENING,script} from './guio.mjs?v=3';
+import {rescue,rooms} from './mapes.mjs?v=3';
 import {city,stealth} from './barri.mjs';
-import {artist,Street,art,prior} from './pantalla.mjs?v=2';
+import {artist,Street,art,prior} from './pantalla.mjs?v=3';
 import {FactoryRun} from './equip.mjs';
 import {Rush,Drive} from './arcade.mjs?v=2';
 import {Targets} from './punteria.mjs';
-import {mountPuzzle} from './puzles.mjs';
+import {mountPuzzle} from './puzles.mjs?v=3';
 
 const $=id=>document.getElementById(id);
 const view=$('chapter23'),header=$('calendar23').parentElement;
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
-const stages=['ciutat','punteria','sigil','colors','memory','symbols','cursa','conduccio','rescat','sales','final'];
+const stages=['ciutat','punteria','sigil','caixa','colors','memory','symbols','cursa','conduccio','rescat','sales','final'];
 const shortcut=test&&stages.includes(params.get('prova'))?params.get('prova'):'';
 const opened=test||Date.now()>=Date.parse(OPENING);
 const store=progressStore(test),progress=store.load();
@@ -24,7 +24,7 @@ const ctl=(text,id,extra='')=>`<button type="button" data-input="${id}" ${extra}
 const image=(src,cls='',alt='')=>`<img class="${cls}" src="${src}" alt="${alt}" draggable="false">`;
 const primary='class="primary"';
 const uniq=(values,more)=>[...new Set([...(values??[]),...more])];
-const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
+const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',caixa:'colors',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
 const actors={patri:'Patri',hulk:'Hulk',victor:'Víctor'};
 const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Víctor:'multivers/art/victor.webp',Tonio:'multivers/art/tonio-explicant.webp',Sira:art('informant'),Quim:art('quim'),Remei:art('civil'),Bruc:art('bruc'),Dídac:art('didac'),Mar:art('policia'),'Banda del Moll':art('banda-1')};
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Shift:'run',' ':'jump',e:'interact',x:'attack',q:'swap'};
@@ -140,6 +140,7 @@ function nextLine(){
   }
   if(chapter.scene==='retrobament'){chapter.power=true;save();}
   if(chapter.scene==='final'){chapter.done=true;save();}
+  if(chapter.scene==='veu'){enter('rescat',1);return;}
   enter(paths[chapter.scene]);
 }
 function finish(){
@@ -159,7 +160,7 @@ function advance(){
     if(i<2)enter(kind,i+1);else startStory('entrada');
   }
   if(kind==='sigil'){
-    if(i<2)enter(kind,i+1);else enter('colors');
+    if(i<2)enter(kind,i+1);else startStory('caixa');
   }
   if(['colors','memory','symbols'].includes(kind)){
     if(i<2){enter(kind,i+1);return;}
@@ -169,7 +170,10 @@ function advance(){
   }
   if(kind==='cursa')enter('conduccio');
   if(kind==='conduccio')startStory('fabrica');
-  if(kind==='rescat'){chapter.victor=true;save();startStory('retrobament');}
+  if(kind==='rescat'){
+    if(i===0){startStory('veu');return;}
+    chapter.victor=true;save();startStory('retrobament');
+  }
   if(kind==='sales'){
     if(i<2)enter(kind,i+1);else startStory('final');
   }
@@ -205,7 +209,7 @@ const instructions={
   sigil:'Recull les peces abans de sortir. Els feixos s’aturen a les parets. Al tercer laberint necessitaràs el Hulk.',
   cursa:'Mou-te entre carrils. Fixa’t en els obstacles llunyans per anticipar-te.',
   conduccio:'Mantén Accelera i gira. Frena als revolts. Els punts de control reparen el vehicle.',
-  rescat:'El Hulk passa pel conducte i apaga el relé. Després la Patri pot arribar al Víctor.',
+  rescat:'Segueix la pista del registre i combina la mobilitat del Hulk amb els mecanismes de la Patri.',
   sales:'Víctor mou els blocs, Patri arriba a les terminals elevades i Hulk obre la sortida. Reuniu-vos al final.'
 };
 function makeGame(){
@@ -216,7 +220,7 @@ function makeGame(){
     cityEntry=null;
   }
   if(viewMode==='sigil')game=new Street(stealth[i],new Set(),true);
-  if(viewMode==='rescat')game=new Street(rescue,new Set());
+  if(viewMode==='rescat')game=new Street(rescue[Math.min(i,1)],new Set());
   if(viewMode==='punteria')game=new Targets(i);
   if(viewMode==='cursa')game=new Rush();
   if(viewMode==='conduccio')game=new Drive(chapter.drive);
@@ -282,7 +286,10 @@ function interact(){
     startStory('conversa');return;
   }
   if(p.text){
-    if(!game.flags.has(p.key)){game.flags.add(p.key);chapter.flags.push(p.key);save();}
+    if(!game.flags.has(p.key)){
+      game.flags.add(p.key);
+      if(viewMode==='ciutat'){chapter.flags.push(p.key);save();}
+    }
     notice(p.text,4800);return;
   }
   if(p.loot){
@@ -304,7 +311,7 @@ function updateHUD(){
   if(viewMode==='ciutat')stat.textContent='Barri '+(chapter.city+1)+'/4 · '+chapter.fragments.length+' fragments · '+game.map.hint;
   if(viewMode==='sigil')stat.textContent='Laberint '+(chapter.index+1)+'/3 · '+game.map.goals.filter(id=>game.flags.has(id)).length+'/'+game.map.goals.length+' objectius';
   if(viewMode==='sales')stat.textContent='Sala '+(chapter.index+1)+'/3 · '+game.map.goals.filter(x=>game.fulfilled(x)).length+'/'+game.map.goals.length+' portes';
-  if(viewMode==='rescat')stat.textContent=game.flags.has('llum')?'Barrera desactivada':'Busca el relé de la barrera';
+  if(viewMode==='rescat')stat.textContent=game.map.hint;
   if(viewMode==='punteria')stat.textContent='Ronda '+(chapter.index+1)+'/3 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
   if(viewMode==='cursa'||viewMode==='conduccio'){
     if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
@@ -476,7 +483,7 @@ if(!opened){
   view.innerHTML='<article class="panel padded"><h1>Realitat 23</h1><p>El portal s’obre el 23 de desembre de 2026 a les 00.00 h, hora de Barcelona.</p></article>';
 }else{
   const index=Math.max(0,Math.min(2,(parseInt(params.get('nivell'),10)||1)-1));
-  if(shortcut==='final')startStory('final');
+  if(shortcut==='final'||shortcut==='caixa')startStory(shortcut);
   else if(shortcut)enter(shortcut,index);
   else render();
   requestAnimationFrame(tick);

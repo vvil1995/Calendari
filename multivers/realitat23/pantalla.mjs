@@ -67,6 +67,10 @@ export function artist(canvas){
   function top(world){
     background(art(world.map.bg));
     const city=!!world.map.hint,maze=world.map.maze;
+    if(city&&!maze&&world.map.goals){
+      for(const [x,y,w,h] of world.map.walls)if(w<170)masonry(x,y,w,h,false);
+      for(const g of world.map.gates??[])if(!world.flags.has(g.key))masonry(...g.box,true);
+    }
     if(maze){
       const [l,r,t,b]=world.map.bounds;
       box(l-5,t-5,r-l+10,b-t+10,'#51433d','#bda180');
@@ -87,7 +91,7 @@ export function artist(canvas){
       else if(p.prop==='sortida'){halo(p.x,p.y,22,'#bea17a',.28);if(!maze||nearest?.label===p.label)label(p.label,p.x,p.y+23);}
       else if(p.prop)sprite(art(p.prop),p.x,p.y,28);
       else if(p.to)sprite(maze?art(p.actor==='hulk'?'reixa':'pestell'):neop(p.actor==='hulk'?'conducte':'passarella'),p.x,p.y,maze?30:47);
-      else if(p.next!=null)sprite(prior('portal'),p.x,p.y,65);
+      else if(p.next!=null&&!p.sprite)sprite(prior('portal'),p.x,p.y,65);
       else if(!p.sprite)sprite(maze?art('pestell'):neop('interruptor'),p.x,p.y,maze?25:47);
       if(nearest?.label===p.label)halo(p.x,p.y,20,'#fff291',.35);
       if(!maze&&!city&&p.next!=null)label(p.label,p.x,p.y+27);
@@ -187,26 +191,59 @@ export function artist(canvas){
     if(run.flash<=0||Math.floor(run.flash*17)%2)sprite(art('vehicle'),laneX(run.lane,.9),477,104);
   }
   function drive(run){
-    background(art('ciutat'));
-    c.fillStyle='#28283c';c.beginPath();
+    const shift=run.distance%H;
+    box(0,0,W,H,'#15141c');
+    image(art('carretera'),0,shift-H,W,H);
+    image(art('carretera'),0,shift,W,H);
+    const surface=c.createLinearGradient(255,0,660,0);
+    surface.addColorStop(0,'#1a1b29');surface.addColorStop(.4,'#36323c');
+    surface.addColorStop(.64,'#262531');surface.addColorStop(1,'#151722');
+    c.fillStyle=surface;c.beginPath();
     for(let y=0;y<=500;y+=10){
       const x=run.center(run.distance+390-y)-155;
       if(!y)c.moveTo(x,y);else c.lineTo(x,y);
     }
     for(let y=500;y>=0;y-=10)c.lineTo(run.center(run.distance+390-y)+155,y);
-    c.closePath();c.fill();c.strokeStyle='#b976e0';c.lineWidth=3;c.stroke();
-    for(let d=Math.floor(run.distance/55)*55-130;d<run.distance+440;d+=55){
-      const y=390-(d-run.distance);
-      box(run.center(d)-2,y,4,26,'#ffdfa1');
+    c.closePath();c.fill();
+    c.strokeStyle='#c9a68c';c.lineWidth=4;c.stroke();
+    c.save();c.clip();
+    for(let d=Math.floor(run.distance/57)*57-130;d<run.distance+440;d+=57){
+      const y=390-(d-run.distance),x=run.center(d);
+      box(x-1,y,3,28,'#e5bf8f9c');
+      box(x+150,y,6,25,'#d7ad8a85');
+      box(x-156,y,6,25,'#d7ad8a85');
     }
+    for(let d=1450;d<5900;d+=1450){
+      const y=390-(d-run.distance);
+      if(y<-25||y>525)continue;
+      c.strokeStyle='#84f1e7';c.lineWidth=2;c.setLineDash([12,6]);
+      c.beginPath();c.moveTo(run.center(d)-154,y);c.lineTo(run.center(d)+154,y);c.stroke();
+      c.setLineDash([]);label('Punt de control',run.center(d),y-13);
+    }
+    c.restore();
     for(const [d,x] of circuit){
       const y=390-(d-run.distance);
       if(y<-45||y>550)continue;
-      sprite(art('bloc'),x,y+18,43);
+      c.save();c.translate(x,y);c.rotate(Math.PI*.5);image(art('cotxe'),-15,-22,30,44);c.restore();
+      box(x-12,y+16,4,3,'#ec737e');box(x+8,y+16,4,3,'#ec737e');
     }
-    sprite(art('patrulla'),run.center(run.distance-run.guardGap),Math.min(540,436+run.guardGap),77);
-    if(run.flash<=0||Math.floor(run.flash*15)%2)sprite(art('vehicle'),run.x,427,80);
+    const guardY=Math.min(565,395+run.guardGap),guardX=run.center(run.distance-run.guardGap);
+    sprite(art('patrulla'),guardX,guardY+40,72);
+    if(guardY<520){
+      c.save();c.shadowBlur=14;c.shadowColor=Math.floor(run.distance/33)%2?'#fb75a1':'#7e94ff';
+      box(guardX-11,guardY,22,4,c.shadowColor);c.restore();
+    }
+    if(run.flash<=0||Math.floor(run.flash*15)%2){
+      const beams=c.createLinearGradient(0,300,0,374);
+      beams.addColorStop(0,'#ffdea500');beams.addColorStop(1,'#ffdea56b');
+      c.fillStyle=beams;
+      for(const x of [run.x-11,run.x+11]){
+        c.beginPath();c.moveTo(x,373);c.lineTo(x-23,302);c.lineTo(x+23,302);c.fill();
+      }
+      sprite(art('vehicle'),run.x,427,80);
+    }
   }
+
   return {top,platform,targets,rush,drive};
 }
 
