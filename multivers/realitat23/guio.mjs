@@ -1,4 +1,4 @@
-export const OPENING='2026-12-23T00:00:00+01:00';
+export const OPENING='2026-12-22T23:38:00+01:00';
 export const script={
   intro:[
     ['rasa','Tonio','Això és Voltombra. El senyal del Víctor s’ha perdut entre el trànsit i les parets del barri.'],

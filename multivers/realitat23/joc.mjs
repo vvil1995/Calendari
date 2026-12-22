@@ -1,5 +1,5 @@
 import {progressStore} from '../progres.mjs?v=6';
-import {OPENING,script} from './guio.mjs?v=4';
+import {OPENING,script} from './guio.mjs?v=5';
 import {rescue,rooms} from './mapes.mjs?v=3';
 import {city,stealth} from './barri.mjs';
 import {artist,Street,art,prior} from './pantalla.mjs?v=3';
