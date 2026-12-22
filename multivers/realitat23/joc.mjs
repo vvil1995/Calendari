@@ -371,14 +371,14 @@ function pause(message){
     <p>${message??instructions[viewMode]}</p><div class="actions">
     ${message?'':btn('Continua','resume',primary)}
     ${btn(viewMode==='conduccio'?'Torna al punt de control':'Reinicia la prova','retry')}
-    ${restartButton}${btn('So','sound','id="pause-sound23"')}${fullscreenAvailable()?btn('Pantalla completa','fullscreen'):''}
+    ${restartButton}${btn('So','sound','id="pause-sound23"')}${btn('Pantalla completa','fullscreen','id="fullscreen23" aria-controls="full-help23"')}
     <a class="button" href="${calendar}">Torna al calendari</a></div>
     ${viewMode==='ciutat'?'<details><summary>Quadern de pistes</summary>'+
       (chapter.flags.filter(id=>findings[id]).map(id=>'<p>'+findings[id]+'</p>').join('')||'<p>Encara no tens pistes.</p>')+'</details>':''}
-    <details><summary>Controls de teclat</summary><p>Fletxes o WASD, espai per saltar, Majúscules per córrer, E per interactuar, Q per canviar de personatge i X per atacar.</p></details></article>`;
+    <p id="full-help23" role="status" hidden></p><details><summary>Controls de teclat</summary><p>Fletxes o WASD, espai per saltar, Majúscules per córrer, E per interactuar, Q per canviar de personatge i X per atacar.</p></details></article>`;
   view.querySelector('.controls23').inert=true;
   view.querySelector('.gamebar23').inert=true;
-  panel.querySelector('button').focus({preventScroll:true});syncSound();
+  panel.querySelector('button').focus({preventScroll:true});syncSound();syncFullscreen();
 }
 function resume(){
   if(failed)return;
@@ -387,15 +387,32 @@ function resume(){
   $('canvas23').focus({preventScroll:true});
 }
 function fullscreenAvailable(){return document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;}
+const nativeFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const standaloneFull=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+function syncFullscreen(){
+  const button=$('fullscreen23');
+  if(button)button.textContent=nativeFull()?'Surt de pantalla completa':standaloneFull()?'Pantalla completa activa':'Pantalla completa';
+  if(nativeFull()&&$('full-help23'))$('full-help23').hidden=true;
+}
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncFullscreen);
+function fullscreenHelp(text){
+  const help=$('full-help23');
+  if(help){help.textContent=text;help.hidden=false;}
+}
 async function fullscreen(toggle=false){
   if(rotationBlocked())return;
+  fullTried=true;
+  const fallback='Per jugar sense les barres del navegador, obre aquest enllaç amb Safari. Toca Comparteix → Afegeix a la pantalla d’inici, activa «Obre com a app web» si apareix i obre la icona nova.';
   try{
-    if(document.fullscreenElement||document.webkitFullscreenElement){
+    if(nativeFull()){
       if(toggle)await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document);
+    }else if(standaloneFull()){
+      if(toggle)fullscreenHelp('El joc ja està obert sense les barres del navegador.');
     }else if(fullscreenAvailable()){
-      fullTried=true;await fullscreenAvailable().call(document.documentElement);
-    }
-  }catch{ /* El visor del navegador continua disponible. */ }
+      await fullscreenAvailable().call(document.documentElement);
+    }else if(toggle)fullscreenHelp(fallback);
+  }catch{if(toggle)fullscreenHelp(fallback);}
+  syncFullscreen();
 }
 function press(id){
   if(!continuous.has(id)||viewMode==='cursa')edges.add(id);
