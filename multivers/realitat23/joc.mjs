@@ -1,11 +1,11 @@
 import {progressStore} from '../progres.mjs?v=6';
-import {OPENING,script} from './guio.mjs?v=3';
+import {OPENING,script} from './guio.mjs?v=4';
 import {rescue,rooms} from './mapes.mjs?v=3';
 import {city,stealth} from './barri.mjs';
 import {artist,Street,art,prior} from './pantalla.mjs?v=3';
 import {FactoryRun} from './equip.mjs';
 import {Rush,Drive} from './arcade.mjs?v=2';
-import {Targets} from './punteria.mjs';
+import {Targets} from './punteria.mjs?v=2';
 import {mountPuzzle} from './puzles.mjs?v=3';
 
 const $=id=>document.getElementById(id);
@@ -26,7 +26,7 @@ const primary='class="primary"';
 const restartButton=test&&!shortcut?btn('Reinicia el capítol','restart-chapter'):'';
 if(restartButton)header.insertAdjacentHTML('beforeend',restartButton);
 const uniq=(values,more)=>[...new Set([...(values??[]),...more])];
-const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',caixa:'colors',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
+const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',caixa:'colors',alarma:'cursa',canviCotxe:'conduccio',fabrica:'rescat',retrobament:'power',final:'complete'};
 const actors={patri:'Patri',hulk:'Hulk',victor:'Víctor'};
 const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Víctor:'multivers/art/victor.webp',Tonio:'multivers/art/tonio-explicant.webp',Sira:art('informant'),Quim:art('quim'),Remei:art('civil'),Bruc:art('bruc'),Dídac:art('didac'),Mar:art('policia'),'Banda del Moll':art('banda-1')};
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Shift:'run',' ':'jump',e:'interact',x:'attack',q:'swap'};
@@ -70,7 +70,7 @@ function save(){
 }
 function notes(kind,variant=0){
   if(!soundEnabled||audio?.state!=='running')return;
-  const tracks={hit:[430,740],bad:[195,143],win:[330,440,587,784],portal:[210,320,480,740],jump:[365,510],note:[[366,454,532,648,727,820][variant]]};
+  const tracks={hit:[430,740],bad:[195,143],alarm:[680,460,680,460,680],win:[330,440,587,784],portal:[210,320,480,740],jump:[365,510],note:[[366,454,532,648,727,820][variant]]};
   (tracks[kind]??[]).forEach((frequency,i)=>{
     const t=audio.currentTime+i*.07,o=audio.createOscillator(),g=audio.createGain();
     o.type='sine';o.frequency.value=frequency;
@@ -134,15 +134,20 @@ function story(){
     cleanup();
     view.innerHTML=`<article class="panel story23">${btn('<img draggable="false" alt="">','continue','class="scene-image" aria-label="Avança el diàleg"')}<div class="dialogue" aria-live="polite"></div></article>`;
   }
-  const lines=storyLines(),[scene,speaker,text]=lines[chapter.line];
+  const lines=storyLines(),[scene,speaker,text,showRecord]=lines[chapter.line];
   const illustration=view.querySelector('.scene-image img');
   const source=scene==='menjador'?'multivers/menjador/art/menjador.webp':art(scene);
   if(illustration.getAttribute('src')!==source)illustration.src=source;
   view.querySelector('.dialogue').innerHTML=`<div class="speech">${portrait[speaker]?image(portrait[speaker],'portrait'):''}
-    <div><h1>${speaker}</h1><p>${text}</p></div></div><footer><small>${chapter.line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
+    <div><h1>${speaker}</h1><p>${text}</p></div></div>
+    ${showRecord?'<div class="record23"><strong>Ordre de trasllat</strong><dl><dt>Nom</dt><dd>Víctor</dd><dt>Destinació</dt><dd>Fàbrica vella · zona industrial</dd><dt>Entrada</dt><dd>Recepció de mercaderies</dd></dl></div>':''}
+    <footer><small>${chapter.line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
 }
 function nextLine(){
-  if(++chapter.line<storyLines().length){save();story();return;}
+  if(++chapter.line<storyLines().length){
+    if(chapter.scene==='alarma'&&chapter.line===1)notes('alarm');
+    save();story();return;
+  }
   if(chapter.scene==='conversa'){
     const p=conversation();
     if(p.key&&!chapter.flags.includes(p.key))chapter.flags.push(p.key);
@@ -151,6 +156,7 @@ function nextLine(){
   }
   if(chapter.scene==='retrobament'){chapter.power=true;save();}
   if(chapter.scene==='final'){chapter.done=true;save();}
+  if(chapter.scene==='apuntar'){enter('punteria',1);return;}
   if(chapter.scene==='veu'){enter('rescat',1);return;}
   enter(paths[chapter.scene]);
 }
@@ -168,7 +174,7 @@ function advance(){
   notes('win');
   const i=chapter.index,kind=chapter.mode;
   if(kind==='punteria'){
-    if(i<2)enter(kind,i+1);else startStory('entrada');
+    if(i===0)startStory('apuntar');else startStory('entrada');
   }
   if(kind==='sigil'){
     if(i<2)enter(kind,i+1);else startStory('caixa');
@@ -179,7 +185,7 @@ function advance(){
     if(kind==='memory')enter('symbols');
     if(kind==='symbols')startStory('alarma');
   }
-  if(kind==='cursa')enter('conduccio');
+  if(kind==='cursa')startStory('canviCotxe');
   if(kind==='conduccio')startStory('fabrica');
   if(kind==='rescat'){
     if(i===0){startStory('veu');return;}
@@ -232,7 +238,7 @@ function makeGame(){
   }
   if(viewMode==='sigil')game=new Street(stealth[i],new Set(),true);
   if(viewMode==='rescat')game=new Street(rescue[Math.min(i,1)],new Set());
-  if(viewMode==='punteria')game=new Targets(i);
+  if(viewMode==='punteria')game=new Targets(Math.min(i,1));
   if(viewMode==='cursa')game=new Rush();
   if(viewMode==='conduccio')game=new Drive(chapter.drive);
   if(viewMode==='sales')game=new FactoryRun(rooms[i],(event,data)=>{
@@ -260,11 +266,13 @@ function makeGame(){
     <div class="group23">
     ${top||factory?`<span id="party23"></span>${ctl('Interactua','interact','id="interact23"')}`:''}
     ${factory?ctl('Ataca','attack','id="attack23"')+ctl('Salta','jump',primary):''}
+    ${game.config?.aim?ctl('Dispara','attack',primary):''}
     ${car?ctl('Frena','down')+ctl('Accelera','up',primary):''}
     </div></div>
     <p class="tip23">${instructions[viewMode]}</p><div id="modal23" hidden></div></section>`;
   painter=artist($('canvas23'));wire();updateHUD();syncRotation();if(!rotationBlocked())renderGame();
-  if(i===0&&viewMode!=='ciutat')notice(instructions[viewMode],3300);
+  if(game.config?.aim)notice('Arrossega el dit per apuntar i prem Dispara.',3300);
+  else if(i===0&&viewMode!=='ciutat')notice(instructions[viewMode],3300);
 }
 function notice(text,timeout=3200){
   const node=$('notice23');if(!node)return;
@@ -326,7 +334,7 @@ function updateHUD(){
   if(viewMode==='sigil')stat.textContent='Laberint '+(chapter.index+1)+'/3 · '+game.map.goals.filter(id=>game.flags.has(id)).length+'/'+game.map.goals.length+' objectius';
   if(viewMode==='sales')stat.textContent='Sala '+(chapter.index+1)+'/3 · '+game.map.goals.filter(x=>game.fulfilled(x)).length+'/'+game.map.goals.length+' portes';
   if(viewMode==='rescat')stat.textContent=game.map.hint;
-  if(viewMode==='punteria')stat.textContent='Ronda '+(chapter.index+1)+'/3 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
+  if(viewMode==='punteria')stat.textContent='Prova '+(game.config.aim?2:1)+'/2 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
   if(viewMode==='cursa'||viewMode==='conduccio'){
     if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
     const total=viewMode==='cursa'?42:5900;
@@ -412,12 +420,24 @@ function wire(){
     if(!paused&&e.pointerType==='touch'&&!fullTried&&e.target.closest('[data-input],canvas,[data-action^="select-"]'))fullscreen();
   },{signal});
   const canvas=$('canvas23');
-  canvas.addEventListener('pointerdown',e=>{
-    if(paused||rotationBlocked()||viewMode!=='punteria')return;
+  const getAim=e=>{
     const rect=canvas.getBoundingClientRect();
-    game.cursor=null;
-    const result=game.hit((e.clientX-rect.x)*900/rect.width,(e.clientY-rect.y)*500/rect.height);
-    unlock();notes(result);
+    return {x:(e.clientX-rect.x)*900/rect.width,y:(e.clientY-rect.y)*500/rect.height};
+  };
+  canvas.addEventListener('pointerdown',e=>{
+    if(paused||rotationBlocked()||viewMode!=='punteria'||e.button!==0)return;
+    const aim=getAim(e);
+    unlock();
+    if(game.config.aim){
+      game.cursor=aim;
+      canvas.setPointerCapture(e.pointerId);
+    }else{
+      game.cursor=null;
+      notes(game.hit(aim.x,aim.y));
+    }
+  },{signal});
+  canvas.addEventListener('pointermove',e=>{
+    if(!paused&&!rotationBlocked()&&viewMode==='punteria'&&game.config.aim&&canvas.hasPointerCapture(e.pointerId))game.cursor=getAim(e);
   },{signal});
 }
 function select(id){
@@ -483,7 +503,8 @@ function tick(t){
       if(viewMode==='cursa')game.change(Number(edges.delete('right'))-Number(edges.delete('left')));
       if(viewMode==='punteria'){
         const dx=Number(input.right)-Number(input.left),dy=Number(input.down)-Number(input.up);
-        const fire=edges.delete('interact')||edges.delete('jump');
+        const shoot=edges.delete('attack'), interact=edges.delete('interact'), jump=edges.delete('jump');
+        const fire=shoot||interact||jump;
         if(dx||dy||fire){
           game.cursor??={x:450,y:260};
           game.cursor.x=Math.min(865,Math.max(35,game.cursor.x+dx*dt*365));

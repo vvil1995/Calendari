@@ -10,26 +10,34 @@ export const script={
     ['conflicte','Patri','Ens hi pots acompanyar?'],
     ['conflicte','Banda del Moll','Sira! Ja t’havíem dit que els papers de l’arxiu no es comenten a la barra.'],
     ['conflicte','Sira','Patri, deixa’m el Jan al reservat. És darrere la paret interior, lluny del carrer. El Hulk es queda amb nosaltres.'],
-    ['conflicte','Patri','D’acord. Tanco la porta i surto al carrer. Només energia del comunicador. Els veïns no tenen res a veure amb això.']
+    ['conflicte','Patri','D’acord. La banda vol recuperar el resguard abans que arribem al banc. Surto per apartar-los de la porta. Toca de pressa els qui amenacin amb energia violeta i deixa passar els veïns.']
+  ],
+  apuntar:[
+    ['enfrontament','Tonio','Ja has apartat els que han sortit de cop. Encara en queden uns quants darrere els contenidors.'],
+    ['enfrontament','Patri','Faré servir el visor del comunicador. Arrossega el dit per apuntar i, quan tinguis algú de la banda a la mira, prem Dispara.']
   ],
   entrada:[
     ['conflicte','Sira','Gràcies, Patri. Estem bé, tots dos. El Hulk volia sortir però l’he convençut amb una punta de pa.'],
-    ['banc','Sira','El resguard és d’una fitxa de trasllat. Busca-la a l’arxiu de la fortalesa. El passatge de manteniment comunica amb la cambra restringida.'],
-    ['banc','Tonio','Els vigilants segueixen el seu recorregut. Espera al darrere de les parets, recull les peces i surt quan trobis el pas lliure.'],
+    ['banc','Sira','El resguard és d’una fitxa de trasllat. L’antiga sucursal fa de banc i d’arxiu de la banda. A la caixa forta hi ha l’única còpia amb l’adreça on han portat el Víctor.'],
+    ['banc','Tonio','Per arribar a la caixa forta hauràs de passar la seguretat del banc sense que et vegin. Amaga’t darrere les parets, recull les fitxes de pas i espera que el vigilant giri cua.'],
     ['banc','Patri','Tinc el Jan amb mi. Hulk, si hi ha un conducte petit, busca’n l’entrada.']
   ],
   alarma:[
-    ['dades','Patri','Aquí! «Trasllat de Víctor. Destinació: la fàbrica vella.» Tonio, guarda les coordenades.'],
-    ['dades','Tonio','Ja les tinc. I l’arxiu acaba de fer el soroll que fan les coses quan no volen que te les enduguis.'],
-    ['ciutat','Patri','Sortim per la calçada. Després agafarem el vehicle de la Nura a la rambla.']
+    ['caixa','Patri','Ja és oberta. Aquí hi ha un paper amb el nom del Víctor.',true],
+    ['dades','Tonio','Ja tinc l’adreça. Espera… han saltat les alarmes del banc. Ens han localitzat.'],
+    ['rasa','Patri','Hem de sortir abans que ens tanquin el carrer. Primer esquivarem els obstacles de l’avinguda. La Sira ens ha deixat un cotxe a la rambla.']
+  ],
+  canviCotxe:[
+    ['carretera','Patri','Hem passat l’avinguda. Aquí és el cotxe de la Sira. Tothom a dins!'],
+    ['carretera','Tonio','La policia i la banda venen per darrere. Segueix la carretera cap a la zona industrial. Si el vehicle queda malmès, podràs reprendre la cursa des de l’últim punt de control.']
   ],
   caixa:[
     ['caixa','Patri','L’arxiu de trasllats és dins d’aquesta caixa forta. Aquí hi deu haver el nom del lloc on han portat el Víctor.'],
-    ['caixa','Tonio','Té tres panys. El primer reconeix colors, el segon llums i el tercer símbols. Les marques que hi ha al costat són les pistes.'],
+    ['caixa','Tonio','La caixa té tres circuits d’alarma. Desactiva’ls en ordre per obrir-la: primer el codi de colors, després la seqüència de llums i al final les marques gravades.'],
     ['caixa','Patri','Obrim els tres i busquem el registre del Víctor. Hulk, si sents passos, avisa’m fluixet.']
   ],
   fabrica:[
-    ['andana','Patri','El cotxe ja és fora de la vista. Aquesta és l’adreça, però la fàbrica té més portes que finestres.'],
+    ['andana','Patri','Hem despistat la policia i la banda. Aquesta és la fàbrica del paper. Si el registre diu la veritat, el Víctor és aquí dins.'],
     ['andana','Tonio','El senyal surt i entra amb els motors. Comença pel llibre de torns de recepció. Ens dirà a quina sala l’han portat.'],
     ['andana','Patri','El Hulk ha trobat una reixa oberta. Si pot aixecar la persiana des de dins, podré arribar al llibre.']
   ],

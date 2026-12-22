@@ -5,14 +5,13 @@ export const spots=[
   {x:229,y:424,height:149,cover:6},{x:685,y:426,height:149,cover:6}
 ];
 export const rounds=[
-  {name:'La banda del moll',step:2.55,life:2.25,waves:[[0],[3],[1,-5],[2],[4,-4],[0],[5]]},
-  {name:'El carrer s’omple',step:2.42,life:1.9,waves:[[5,-1],[2,0],[1,-6],[3,4,-3],[2,-1],[5,1,-4],[0,3,-6]]},
-  {name:'Últim avís',step:2.1,life:1.55,waves:[[1,3,-6],[0,4,-4],[2,5,-2],[3,1,-5],[0,2,4,-6],[5,3,-1],[1,0,4,-3],[2,5,-4]]}
+  {name:'Reflexos al carrer',step:1.55,life:1.4,waves:[[0],[3,-5],[1],[2,-1],[4,-4],[5]]},
+  {name:'Apunta i dispara',aim:true,step:2.9,life:2.65,waves:[[1],[3,-5],[0,2],[5,-2],[4]]}
 ];
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
 export class Targets{
   constructor(index){
-    this.config=rounds[index];this.time=0;this.next=.75;this.wave=0;this.serial=0;
+    this.config=rounds[index];this.cursor=this.config.aim?{x:450,y:245}:null;this.time=0;this.next=.75;this.wave=0;this.serial=0;
     this.lives=3;this.points=0;this.items=[];this.sparks=[];
     this.total=this.config.waves.flat().filter(n=>n>=0).length;
   }

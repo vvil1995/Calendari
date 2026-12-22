@@ -74,3 +74,8 @@ body.game23{overflow:hidden}
   .objective23 p{font-size:.64rem;line-height:1.16}
   .gamebar23 button{min-height:44px}
 }
+
+.record23{margin:.65rem 0;padding:.65rem .85rem;background:#efdbad;color:#35271f;border-radius:.34rem;border:1px solid #d4ae68;max-width:29rem}
+.record23 dl{margin:.4rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.22rem .7rem}
+.record23 dt{font-weight:700}
+.record23 dd{margin:0}
