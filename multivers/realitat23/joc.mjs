@@ -125,7 +125,9 @@ function startStory(id){
 function conversation(){
   return city[chapter.city].points[chapter.conversation];
 }
+let replayLine=null;
 function storyLines(){
+  if(replayLine!==null)return script.final;
   return chapter.scene==='conversa'?conversation().lines.map(([who,line])=>[city[chapter.city].bg,who,line]):script[chapter.scene];
 }
 function story(){
@@ -134,16 +136,21 @@ function story(){
     cleanup();
     view.innerHTML=`<article class="panel story23">${btn('<img draggable="false" alt="">','continue','class="scene-image" aria-label="Avança el diàleg"')}<div class="dialogue" aria-live="polite"></div></article>`;
   }
-  const lines=storyLines(),[scene,speaker,text,showRecord]=lines[chapter.line];
+  const lines=storyLines(),line=replayLine??chapter.line,[scene,speaker,text,showRecord]=lines[line];
   const illustration=view.querySelector('.scene-image img');
   const source=scene==='menjador'?'multivers/menjador/art/menjador.webp':art(scene);
   if(illustration.getAttribute('src')!==source)illustration.src=source;
   view.querySelector('.dialogue').innerHTML=`<div class="speech">${portrait[speaker]?image(portrait[speaker],'portrait'):''}
     <div><h1>${speaker}</h1><p>${text}</p></div></div>
     ${showRecord?'<div class="record23"><strong>Ordre de trasllat</strong><dl><dt>Nom</dt><dd>Víctor</dd><dt>Destinació</dt><dd>Fàbrica vella · zona industrial</dd><dt>Entrada</dt><dd>Recepció de mercaderies</dd></dl></div>':''}
-    <footer><small>${chapter.line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
+    <footer><small>${line+1} / ${lines.length}</small>${btn('Continua','continue',primary)}</footer>`;
 }
 function nextLine(){
+  if(replayLine!==null){
+    if(++replayLine<script.final.length)story();
+    else finish();
+    return;
+  }
   if(++chapter.line<storyLines().length){
     if(chapter.scene==='alarma'&&chapter.line===1)notes('alarm');
     save();story();return;
@@ -161,10 +168,11 @@ function nextLine(){
   enter(paths[chapter.scene]);
 }
 function finish(){
-  cleanup();viewMode='complete';
+  cleanup();replayLine=null;viewMode='complete';
   view.innerHTML=`<article class="panel last23"><div class="padded"><p class="kicker23">Dia 23 completat</p>
     <h1>Equip recuperat · 4/4</h1><div class="family23">${Object.entries({...portrait,Jan:'multivers/art/jan.webp'}).filter(([id])=>['Patri','Jan','Hulk','Víctor'].includes(id)).map(([id,src])=>`<div>${image(src)}<span>${id} ✓</span></div>`).join('')}</div>
-    <h2>Continuarà…</h2><a href="${calendar}" class="button primary">Torna al calendari</a></div></article>`;
+    <blockquote>«Gràcies per reunir-vos. Ara ja tinc tot el que necessito.» <cite>El Devorador</cite></blockquote>
+    <h2>Continuarà…</h2><div class="actions">${btn('Torna a veure el final','replay-final')}<a href="${calendar}" class="button primary">Torna al calendari</a></div></div></article>`;
 }
 
 function enter(mode,index=0){
@@ -478,6 +486,7 @@ view.addEventListener('click',e=>{
   if(id==='restart-chapter')restartChapter();
   if(id==='start')startStory('intro');
   if(id==='continue')nextLine();
+  if(id==='replay-final'){replayLine=0;story();}
   if(id==='factory')enter('sales');
   if(id==='pause')pause();
   if(id==='resume')resume();
