@@ -16,13 +16,15 @@ const shortcut=test&&stages.includes(params.get('prova'))?params.get('prova'):''
 const opened=test||Date.now()>=Date.parse(OPENING);
 const store=progressStore(test),progress=store.load();
 const fresh=()=>({version:1,mode:'cover',scene:'intro',line:0,index:0,city:0,drive:0,flags:[],fragments:[],victor:false,power:false,done:false});
-const chapter=shortcut?fresh():progress.chapters[23]??fresh();
+let chapter=shortcut?fresh():progress.chapters[23]??fresh();
 const calendar='index.html'+(test?'?test=1':'');
 $('calendar23').href=calendar;
 const btn=(text,action,attrs='')=>`<button type="button" data-action="${action}" ${attrs}>${text}</button>`;
 const ctl=(text,id,extra='')=>`<button type="button" data-input="${id}" ${extra}>${text}</button>`;
 const image=(src,cls='',alt='')=>`<img class="${cls}" src="${src}" alt="${alt}" draggable="false">`;
 const primary='class="primary"';
+const restartButton=test&&!shortcut?btn('Reinicia el capítol','restart-chapter'):'';
+if(restartButton)header.insertAdjacentHTML('beforeend',restartButton);
 const uniq=(values,more)=>[...new Set([...(values??[]),...more])];
 const paths={intro:'ciutat',conflicte:'punteria',entrada:'sigil',caixa:'colors',alarma:'cursa',fabrica:'rescat',retrobament:'power',final:'complete'};
 const actors={patri:'Patri',hulk:'Hulk',victor:'Víctor'};
@@ -361,7 +363,7 @@ function pause(message){
     <p>${message??instructions[viewMode]}</p><div class="actions">
     ${message?'':btn('Continua','resume',primary)}
     ${btn(viewMode==='conduccio'?'Torna al punt de control':'Reinicia la prova','retry')}
-    ${btn('So','sound','id="pause-sound23"')}${fullscreenAvailable()?btn('Pantalla completa','fullscreen'):''}
+    ${restartButton}${btn('So','sound','id="pause-sound23"')}${fullscreenAvailable()?btn('Pantalla completa','fullscreen'):''}
     <a class="button" href="${calendar}">Torna al calendari</a></div>
     ${viewMode==='ciutat'?'<details><summary>Quadern de pistes</summary>'+
       (chapter.flags.filter(id=>findings[id]).map(id=>'<p>'+findings[id]+'</p>').join('')||'<p>Encara no tens pistes.</p>')+'</details>':''}
@@ -424,11 +426,19 @@ function select(id){
   else game.team.select(id);
   updateHUD();
 }
+function restartChapter(){
+  if(!restartButton||!confirm('Vols tornar a començar el capítol? Es reiniciarà la partida de prova.'))return;
+  chapter=fresh();cityEntry=null;save();cover();
+}
+header.addEventListener('click',e=>{
+  if(e.target.closest('[data-action="restart-chapter"]'))restartChapter();
+});
 view.addEventListener('click',e=>{
   const id=e.target.closest('[data-action]')?.dataset.action;
   if(!id)return;
   unlock();
   if(id.startsWith('select-'))select(id.slice(7));
+  if(id==='restart-chapter')restartChapter();
   if(id==='start')startStory('intro');
   if(id==='continue')nextLine();
   if(id==='factory')enter('sales');
