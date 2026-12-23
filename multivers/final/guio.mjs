@@ -43,9 +43,10 @@ export const shield=[
 ];
 export const golden=[
  ['seq1','Devorador','Si trenqueu l’escut, les realitats cauran amb mi!'],
- ['seq2','Patri','Aquesta llum… Com quan el portal es tancava i tornàvem amb el Hulk.'],
- ['seq2','Tonio','És el Jan! La mateixa freqüència que l’arxiu de Neòpolis no podia llegir. Patri, aquesta vegada et busca a tu.'],
- ['seq3','Patri','Et sento, petit. Ara deixa’m fer a mi.'],
+ ['seq2','Patri','Aquesta llum… És la mateixa que va salvar el portal quan tornàvem amb el Hulk!'],
+ ['seq2','Tonio','Patri, mira les teves mans! El Jan t’està passant la seva energia daurada. T’està donant superpoders!'],
+ ['seq3','Patri','Jan… M’has convertit en Supermami! I jo que em pensava que avui em tocava salvar-te a tu.'],
+ ['seq3','Tonio','Ara pots llançar aquesta llum amb el teu atac. Quan el Devorador abaixi l’escut, serà el moment!'],
  ['seq3','Víctor','Hulk, tu pel conducte i jo a la placa. Donem-li una mica de terra ferma a la Supermami!'],
  ['seq3','Tonio','Combina els salts i els desplaçaments. Quan li quedi un fil d’energia, acosta-t’hi i toca Cop final.']
 ];

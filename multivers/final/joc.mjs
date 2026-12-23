@@ -2,11 +2,12 @@ import {arena} from './batalla.mjs?v=2';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs';
 import {mount} from './motor.mjs';
-import {intro,lines,showdown,ending,shield,golden} from './guio.mjs?v=2';
+import {intro,lines,showdown,ending,shield,golden} from './guio.mjs?v=3';
 import {dedication,crystals,unlock} from './config.mjs';
 
 const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const preview=test&&params.get('supermami')==='1';
 const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
 const store=progressStore(test);
 const storageKey=test?'multivers-nadal-test':'multivers-nadal';
@@ -42,11 +43,12 @@ if(test){
   if(scene==='game'||scene==='rift')state.intro=true;
  }
 }
+if(preview)state=fresh('golden',14);
 const gems=test?crystals.map(g=>({...g,code:g.code??'PROVA'+g.id})):crystals;
 const calendar='index.html'+(test?'?test=1':'');
 menu.querySelector('a').href=calendar;
 function save(){
- if(!open)return;
+ if(!open||preview)return;
  const p=readProgress();
  state.phasesCompleted??=Math.max(0,(state.checkpoint??1)-1);
  state.energy=14-state.portals;
@@ -82,7 +84,7 @@ function talk(list){
  main.innerHTML=`<article class="story ${pic}" data-go="next">
  <div class="picture"><img src="${special?art:'multivers/realitat23/art/'}${pic}.webp" alt="">
  ${pic==='arena'?'<img class="enemy" src="'+art+'s6.webp" alt=""><img class="hero" src="multivers/final/art/patri-idle.webp" alt="Patri">':''}</div>
- <div class="caption"><strong>${who}</strong><p></p>${button('Continua ›','next')}</div></article>`;
+ <div class="caption"><strong>${who}</strong><p></p>${button(preview&&state.line===list.length-1?'Torna a la prova':'Continua ›','next')}</div></article>`;
  main.querySelector('p').textContent=line;
 }
 const endLines=dedication?[...ending,['nadal','Per a la Patri',dedication]]:ending;
@@ -97,6 +99,7 @@ function advance(){
  const list=scenes[state.scene];
  if(!list||transition)return;
  if(state.line+1<list.length){state.line++;save();talk(list);return}
+ if(preview){location.replace('?test=1');return}
  if(state.scene==='intro'){state.intro=true;go('rift')}
  else if(['boss','shield','golden'].includes(state.scene)){state.battle='arena';state.checkpoint??=1;go('arena')}
  else if(state.scene==='scattered')go('gems');
@@ -224,7 +227,7 @@ $('full').onclick=async()=>{
  catch{$('ios').hidden=false}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});
-if(test&&open){
+if(test&&open&&!preview){
  save();
  if(params.size>1)history.replaceState(null,'','?test=1');
 }
