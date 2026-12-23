@@ -1,0 +1,43 @@
+# L’últim portal · dia 24
+
+El dia s’obre el 24 de desembre de 2026 a les 00.00 de Barcelona. L’índex i l’entrada directa comproven la data. El progrés del capítol es troba a chapters[24] de multivers-nadal. El mode de prova utilitza multivers-nadal-test i opened-24-test. És una previsualització pública amb dades separades, sense autenticació.
+
+## Proves
+
+- [Comença una prova nova](https://vvil1995.github.io/Calendari/dia24.html?test=1&inici=1)
+- [Reprèn la prova](https://vvil1995.github.io/Calendari/dia24.html?test=1)
+- [Entrada a l’arena](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1)
+- [Màquina](https://vvil1995.github.io/Calendari/dia24.html?test=1&cristalls=1)
+- [Epíleg](https://vvil1995.github.io/Calendari/dia24.html?test=1&final=1)
+- [Etiquetes per imprimir en A4](https://vvil1995.github.io/Calendari/multivers/final/cristalls.pdf)
+
+Cada enllaç directe substitueix el punt de control de prova del dia 24. En recarregar, es reprèn el punt actual. Una partida inacabada torna al principi del portal corresponent. A la màquina, els codis PROVA1 a PROVA10 només funcionen en mode de prova i per a cristalls sense codi definitiu.
+
+| Portal | Joc | Escena prèvia |
+|---|---|---|
+| 1 | [Pluja de Lacasitos](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=1) | [Dia 1](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=1) |
+| 2 | [Memory](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=2) | [Dia 2](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=2) |
+| 3 | [Paraula a paraula](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=3) | [Dia 4](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=3) |
+| 4 | [La batalla de xocolata](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=4) | [Dia 6](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=4) |
+| 5 | [Flower Bubble](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=5) | [Dia 15](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=5) |
+| 6 | [Inspector Hulk](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=6) | [Dia 17](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=6) |
+| 7 | [El penjat](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=7) | [Dia 18](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=7) |
+| 8 | [Royal Casino Nadalenc](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=8) | [Dia 12](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=8) |
+| 9 | [El Grinch](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=9) | [Dia 11](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=9) |
+| 10 | [Patri sota zero](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=10) | [Dia 13](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=10) |
+| 11 | [La torre de xocolata](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=11) | [Dia 19](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=11) |
+| 12 | [El món del Hulk](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=12) | [Dia 21](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=12) |
+| 13 | [Neòpolis 3026](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=13) | [Dia 22](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=13) |
+| 14 | [Voltombra](https://vvil1995.github.io/Calendari/dia24.html?test=1&portal=14) | [Dia 23](https://vvil1995.github.io/Calendari/dia24.html?test=1&transicio=14) |
+
+## Integració
+
+El joc principal carrega una única pàgina original dins d’un iframe srcdoc. Abans dels scripts originals, motor.mjs instal·la un magatzem efímer i un adaptador per a l’àudio, la pausa i el resultat. Els motors consulten window.portal24 únicament dins d’aquest context. La batalla naval funciona en local sense carregar Supabase. Si es canvia l’estructura dels scripts originals, reviseu també mount. El pare comprova la finestra emissora i l’origen abans de registrar un resultat.
+
+Executeu node multivers/final/valida.mjs per verificar els reptes amb els motors originals. Per regenerar el PDF obriu imprimeix.html des del servidor i imprimiu en A4 a escala real sense capçaleres ni peus.
+
+## Pendent
+
+- batalla.mjs reserva els callbacks onSave i onVictory. La partida s’atura aquí fins que es defineixi el combat. La victòria real donarà pas al diàleg sobre els cristalls.
+- config.mjs conté els colors, recursos, missatges, codis, tipus, pistes i requisits previs. Els codis d’un joc estàtic són visibles al navegador. No hi poseu informació privada.
+- La dedicatòria es podrà incorporar a dedication. Només s’escriu la marca de dia completat després de recuperar els deu cristalls i acabar l’epíleg.

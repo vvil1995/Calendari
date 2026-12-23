@@ -3,14 +3,14 @@ import {Team,otherActor} from './equip.mjs';
 import {city,gravityMaps,coopMaps} from './mapes.mjs?v=5';
 import {NeopolisRun,platformRecord} from './plataformes.mjs?v=5';
 import {challengeCount,tasks,validateArchive} from './arxiu.mjs?v=3';
-import {mountPuzzle} from './puzles.mjs?v=3';
+import {mountPuzzle} from './puzles.mjs?v=24';
 import {art,prior,createPainter} from './pantalla.mjs?v=5';
 import {story,picture,portraits,OPENING} from './historia.mjs?v=4';
 import {createSave} from './desament.mjs';
 
 const $=id=>document.getElementById(id);
 const view=$('view'),nav=$('navigation'),soundButton=$('sound');
-const params=new URLSearchParams(location.search);
+const params=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=params.get('test')==='1', route=test?params.get('prova'):null;
 const direct=['ciutat','gravetat','fabrica','arxiu','robot','xarxa','circuit','final'].includes(route);
 const opened=test||Date.now()>=Date.parse(OPENING);
@@ -380,7 +380,7 @@ function puzzleView(kind,index=chapter.puzzles[kind]){
   disposePuzzle=mountPuzzle(view,kind,index,{
     onBack:archiveView,
     onNext:()=>index+1===challengeCount?archiveView():puzzleView(kind,index+1),
-    onSolved:()=>{chapter.puzzles[kind]=Math.max(chapter.puzzles[kind],index+1);save();},
+    onSolved:()=>{if(window.portal24)return window.portal24.end(true);chapter.puzzles[kind]=Math.max(chapter.puzzles[kind],index+1);save();},
     onSound:effect
   });
   syncSound();
@@ -463,7 +463,8 @@ if(!opened){
   view.innerHTML='<article class="panel padded"><h1>Realitat 22</h1><p>El portal s’obre el 22 de desembre a les 00.00 h, hora de Barcelona.</p></article>';
 }else{
   const index=Math.max(0,Math.min((parseInt(params.get('nivell'),10)||1)-1,challengeCount-1));
-  if(route==='ciutat')cityView();
+  if(window.portal24)puzzleView('xarxa',0);
+  else if(route==='ciutat')cityView();
   else if(route==='gravetat'||route==='fabrica'){chapter[route]=index;platformView(route,index);}
   else if(route==='arxiu')archiveView();
   else if(route==='final')showStory('final');

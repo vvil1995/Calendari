@@ -2,15 +2,15 @@ import {progressStore} from '../progres.mjs?v=6';
 import {OPENING,script} from './guio.mjs?v=5';
 import {rescue,rooms} from './mapes.mjs?v=3';
 import {city,stealth} from './barri.mjs';
-import {artist,Street,art,prior} from './pantalla.mjs?v=3';
+import {artist,Street,art,prior} from './pantalla.mjs?v=24';
 import {FactoryRun} from './equip.mjs';
-import {Rush,Drive} from './arcade.mjs?v=2';
+import {Rush,Drive} from './arcade.mjs?v=24';
 import {Targets} from './punteria.mjs?v=2';
 import {mountPuzzle} from './puzles.mjs?v=3';
 
 const $=id=>document.getElementById(id);
 const view=$('chapter23'),header=$('calendar23').parentElement;
-const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const params=new URLSearchParams(window.portal24?'?test=1':location.search),test=params.get('test')==='1';
 const stages=['ciutat','punteria','sigil','caixa','colors','memory','symbols','cursa','conduccio','rescat','sales','final'];
 const shortcut=test&&stages.includes(params.get('prova'))?params.get('prova'):'';
 const opened=test||Date.now()>=Date.parse(OPENING);
@@ -32,7 +32,7 @@ const portrait={Patri:'multivers/art/patri.webp',Hulk:prior('hulk-repos'),Vícto
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Shift:'run',' ':'jump',e:'interact',x:'attack',q:'swap'};
 const continuous=new Set(['left','right','up','down','run']);
 const held=new Set(),pointers=new Map(),edges=new Set();
-let cityEntry,game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=false;
+let cityEntry,game,painter,viewMode='',paused=false,failed=false,disposePuzzle,controls,noticeTimer,last=0,carry=0,lastHUD=0,fullTried=!!window.portal24;
 let audio,music,soundEnabled=progress.sound;
 const coarse=matchMedia('(pointer:coarse)');
 const landscape=matchMedia('(orientation:landscape)');
@@ -345,7 +345,7 @@ function updateHUD(){
   if(viewMode==='punteria')stat.textContent='Prova '+(game.config.aim?2:1)+'/2 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
   if(viewMode==='cursa'||viewMode==='conduccio'){
     if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
-    const total=viewMode==='cursa'?42:5900;
+    const total=viewMode==='cursa'?42:window.portal24?3600:5900;
     stat.firstElementChild.textContent=(game.lives??game.health)+' vides · '+Math.min(100,Math.floor(game.distance/total*100))+'%';
     stat.lastElementChild.value=game.distance/total*100;
   }
@@ -506,7 +506,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>held.delete(keys[e.key.length===1?e.key.toLowerCase():e.key]));
 window.addEventListener('blur',clear);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!paused)pause();});
+document.addEventListener('visibilitychange',()=>{if(!window.portal24&&document.hidden&&game&&!paused)pause();});
 function tick(t){
   const dt=Math.min(.045,(t-(last||t))/1000);last=t;
   if(game&&!paused&&!rotationBlocked()){
@@ -540,6 +540,7 @@ function tick(t){
       }
       const result=game.update(dt,input);
       if(game.flash==='attack'){game.flash=null;notice('T’han tocat amb un pols d’energia.',950);notes('bad');}
+      if(window.portal24&&(result==='pass'||result==='fail'))return window.portal24.end(result==='pass');
       if(result==='pass')advance();
       if(result==='fail')pause(viewMode==='conduccio'?'El vehicle necessita una reparació.':'La prova s’ha acabat. Torna-ho a intentar.');
       if(result==='checkpoint'){chapter.drive=game.checkpoint;save();notice('Punt de control. Vehicle reparat.');notes('hit');}
@@ -555,7 +556,8 @@ if(!opened){
   view.innerHTML='<article class="panel padded"><h1>Realitat 23</h1><p>El portal s’obre el 23 de desembre de 2026 a les 00.00 h, hora de Barcelona.</p></article>';
 }else{
   const index=Math.max(0,Math.min(2,(parseInt(params.get('nivell'),10)||1)-1));
-  if(shortcut==='final'||shortcut==='caixa')startStory(shortcut);
+  if(window.portal24)enter('conduccio',0);
+  else if(shortcut==='final'||shortcut==='caixa')startStory(shortcut);
   else if(shortcut)enter(shortcut,index);
   else render();
   requestAnimationFrame(tick);

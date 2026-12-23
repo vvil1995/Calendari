@@ -2,7 +2,7 @@ import {createTower,move,movingX,place,WIDTH} from './motor.mjs';
 import {OPENING,GIFT_CODE,MILESTONE,landscape} from './config.mjs?v=19';
 
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=query.get('test')==='1';
 const preview=test&&query.get('premi')==='1';
 const seedFloor=test?Number(query.get('planta')):0;
@@ -103,7 +103,7 @@ function hud() {
   $('floor').textContent=run.floor;
   $('best').textContent=state.best;
   $('streak').textContent=run.streak;
-  $('next').textContent=(Math.floor(run.floor/MILESTONE)+1)*MILESTONE;
+  $('next').textContent=window.portal24?25:(Math.floor(run.floor/MILESTONE)+1)*MILESTONE;
   $('play-gift').hidden=!state.gift;
 }
 
@@ -202,6 +202,7 @@ function drop() {
     dog.classList.remove('catch');
     requestAnimationFrame(()=>dog.classList.add('catch'));
   }
+  if(window.portal24&&(result.failed||run.floor>=25))return window.portal24.end(!result.failed);
   if(result.failed){sound('fail');pause(true);return;}
   state.best=Math.max(state.best,run.floor);
   const milestone=run.floor%MILESTONE===0;
@@ -308,14 +309,15 @@ $('home-gift').addEventListener('click',()=>show('gift'));
 $('play-gift').addEventListener('click',()=>{save();show('gift');});
 $('gift-continue').addEventListener('click',()=>enterPlay(!run||run.failed));
 $('gift-exit').addEventListener('click',()=>show('home'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause();});
+document.addEventListener('visibilitychange',()=>{if(!window.portal24&&document.hidden&&running)pause();});
 window.addEventListener('pagehide',save);
 window.addEventListener('resize',size);
 
 if(test)$('back').href='index.html?test=1';
 $('code').textContent=GIFT_CODE;
 setSound();
-if(!opened){
+if(window.portal24)enterPlay(true);
+else if(!opened){
   $('sound').hidden=true;show('locked');
 } else if(preview)show('gift');
 else if(seedFloor>0){

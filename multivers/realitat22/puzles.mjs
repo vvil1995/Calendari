@@ -9,10 +9,10 @@ const button=(text,action,attrs='')=>`<button type="button" data-puzzle="${actio
 const icon=(name)=>`<img alt="" src="${art(name)}" draggable="false">`;
 
 export function mountPuzzle(host,kind,index,{onSolved,onNext,onBack,onSound}){
-  const board={robot:robotBoards,xarxa:flowBoards,circuit:circuitBoards}[kind][index];
+  const board=window.portal24?.network??{robot:robotBoards,xarxa:flowBoards,circuit:circuitBoards}[kind][index];
   const {size}=board, life=new AbortController(), {signal}=life;
   let queue=[],frame,previousCell,paths=[],active=-1,turns=[],done=false,busy=false,timer,drag=null,feedback='';
-  host.innerHTML=`<article class="panel archive-puzzle"><header><div><p class="eyebrow">Arxiu central · Prova ${index+1} de ${challengeCount}</p>
+  host.innerHTML=`<article class="panel archive-puzzle"><header><div><p class="eyebrow">Arxiu central · ${window.portal24?'Enllaç dimensional':'Prova '+(index+1)+' de '+challengeCount}</p>
   <h1>${tasks[kind].title}</h1></div><div class="puzzle-tools"><button type="button" data-action="sound" id="pause-sound" aria-pressed="true">So activat</button>${button('Torna a l’arxiu','back')}</div></header>
   <p>${tasks[kind].subtitle} ${kind==='robot'&&board.chip!=null?'Recull primer el xip.':''}</p>
   <div class="puzzle-layout"><div id="grid22" class="puzzle-grid ${kind}" style="--cells:${size}" aria-label="Tauler de ${size} per ${size}"></div>

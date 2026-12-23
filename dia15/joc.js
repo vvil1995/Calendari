@@ -1,6 +1,6 @@
 import {advance,aim,center,cleared,exchange,flowers,height,launcher,radius,rowStep,shoot,start,trace,width} from './motor.mjs?v=2';
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=query.get('test')==='1';
 const saveKey=test?'flower15-test':'flower15';
 const rewardKey=test?'opened-15-test':'opened-15';
@@ -192,6 +192,7 @@ function fire(){
 function openGift(){screen('gift');}
 function conclude(won){
   saved.active=null;
+  if(window.portal24)return window.portal24.end(won);
   if(won)wins.add(level.id);
   persist();sound(won?'win':'fail');
   if(won&&level.id===10){openGift();return;}
@@ -271,6 +272,7 @@ async function init(){
     }));
     $('status').hidden=true;$('play').hidden=$('home-levels').hidden=$('sound').hidden=false;
     $('home-gift').hidden=!giftOpen();$('sound').setAttribute('aria-pressed',String(saved.sound));
+    if(window.portal24){levels=[window.portal24.garden];return begin(1,true);}
     if(test&&query.get('premi')==='1')openGift();
   }catch{$('status').textContent='No s’ha pogut obrir el jardí. Torna a carregar la pàgina.';}
 }

@@ -1,0 +1,6 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><title>Els deu cristalls · Nadal</title>
+<style>@page{size:A4;margin:11mm}body{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:3mm}figure{height:50mm;margin:0;border:1px dashed #918590;display:flex;align-items:center;justify-content:center;flex-direction:column;font:bold 13pt Georgia;color:#251644}img{height:41mm}</style>
+<body><script type="module">
+import {crystals} from './config.mjs';
+document.body.innerHTML=crystals.map(g=>'<figure><img src="../../'+g.asset+'">'+g.color+'</figure>').join('')
+</script></body></html>

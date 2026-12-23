@@ -1,10 +1,10 @@
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(window.portal24?'?test=1':location.search);
 const test = query.get('test') === '1';
 const previewGift = test && query.get('premi') === '1';
 const key = test ? 'penjat18-test' : 'penjat18';
 const completion = test ? 'opened-18-test' : 'opened-18';
 const opening = Date.parse('2026-12-17T00:00:00+01:00');
-const goal = 10;
+const goal = window.portal24 ? 1 : 10;
 const limit = 7;
 const lengths = [[7], [5], [8], [6], [9], [4], [10], [7, 8], [11], [12, 13, 14]];
 const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ'];
@@ -54,6 +54,7 @@ function guess(letter) {
   } else if (misses() === limit) {
     state.result = 'lost';
   }
+  if(window.portal24&&state.result)return window.portal24.end(state.result==="won");
   save();
   render();
 }
@@ -71,6 +72,7 @@ function render() {
     state.wins + ' de ' + goal + ' paraules encertades';
   $('progress').hidden = Boolean(state.freePlay);
   $('revisit').hidden = !state.freePlay;
+  if(window.portal24){$('score').textContent='Una paraula per obrir el portal';$('progress').hidden=true;}
   $('progress').value = state.wins;
   const word = [...state.word.toUpperCase()];
   const content = word.map(c => c === '·' || state.result || state.guesses.includes(fold(c)) ? c : '');
@@ -161,3 +163,4 @@ document.addEventListener('keydown', event => {
   guess(fold(event.key));
 });
 open();
+if(window.portal24)start();

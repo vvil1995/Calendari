@@ -1,6 +1,6 @@
 import {compile,initial,slide} from './motor.mjs?v=3';
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=query.get('test')==='1';
 const prefix=test?'test-':'';
 const saveKey=prefix+'dia13-nivells';
@@ -86,6 +86,7 @@ function sprite(at,direction) {
   actor.src='dia13/patri-'+direction+'-'+Math.min(4,outfit)+'.webp';
 }
 function inventory() {
+  if(window.portal24){$("inventory").textContent="Cristalls · "+Number(Boolean(state.collected&1)+Boolean(state.collected&2))+" / 2";return;}
   const count=levels.filter(l=>l.id<level.id).reduce((n,l)=>n+l.gearAt.size,0);
   $('inventory').replaceChildren(...gear.map((name,i)=>{
     const found=i<count||level.gearAt.get(i)&&Boolean(state.collected&level.gearAt.get(i));
@@ -234,6 +235,7 @@ async function move(dir) {
     if(state.at===level.exit)$('notice').textContent='Encara et queden objectes per recollir.';
     return;
   }
+  if(window.portal24)return window.portal24.end(true);
   won=true;completed.add(level.id);write(saveKey,[...completed]);
   if(reward())write(rewardKey,1);
   beep('win');
@@ -283,7 +285,7 @@ async function init(){
   try{
     const response=await fetch('dia13/nivells.json?v=3');
     if(!response.ok)throw Error('nivells');
-    levels=(await response.json()).map(l=>({...compile(l),itemAt:new Map(l.items.map(x=>[x.at,x])),gearAt:new Map(l.items.flatMap((x,i)=>x.gear===undefined?[]:[[x.gear,1<<i]])),portalColors:new Map((l.portals??[]).flatMap(({a,b,color})=>[[a,color],[b,color]]))}));
+    levels=(window.portal24?[window.portal24.ice]:await response.json()).map(l=>({...compile(l),itemAt:new Map(l.items.map(x=>[x.at,x])),gearAt:new Map(l.items.flatMap((x,i)=>x.gear===undefined?[]:[[x.gear,1<<i]])),portalColors:new Map((l.portals??[]).flatMap(({a,b,color})=>[[a,color],[b,color]]))}));
     if(read(rewardKey,0)===1){
       for(const {id} of levels.slice(0,10))completed.add(id);
       write(saveKey,[...completed]);
@@ -291,6 +293,7 @@ async function init(){
     $('menu').hidden=$('sound').hidden=false;
     $('locked').hidden=true;
     $('sound').setAttribute('aria-pressed',String(sound));
+    if(window.portal24)return start(0);
     if(test&&query.get('premi')==='1')ending();
   }catch{$('locked').textContent='No s’han pogut carregar els nivells. Recarrega la pàgina.';}
 }

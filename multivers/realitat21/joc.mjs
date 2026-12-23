@@ -6,7 +6,7 @@ import {art,shared,actorArt,createScreen} from './pantalla.mjs?v=4';
 import {opening,intro,transition,crystal,guardian,ending} from './historia.mjs?v=2';
 
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=query.get('test')==='1';
 const numbered=Number(query.get('escenari'));
 const direct=test&&(query.get('boss')==='1'||query.get('final')==='1'||Number.isInteger(numbered)&&numbered>=1&&numbered<=5);
@@ -29,7 +29,7 @@ const inGame=()=>page==='playing'||page==='paused';
 const orientationBlocked=()=>inGame()&&touchDevice.matches&&!landscape.matches;
 const nativeFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const fullRequest=()=>document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
-let triedFullscreen=false;
+let triedFullscreen=!!window.portal24;
 function syncViewport(){
   const blocked=orientationBlocked();
   platform.hidden=!inGame()||blocked;
@@ -193,6 +193,7 @@ function onEvent(kind,data){
     notice('Animal alliberat · fragment recuperat.');save();return;
   }
   if(kind==='exit'){
+    if(window.portal24)return window.portal24.end(true);
     if(replay){displayStory('transition',transition[level],0);return;}
     chapter.view='transition';chapter.line=0;save();displayStory('transition',transition[level],0);return;
   }
@@ -310,8 +311,8 @@ window.addEventListener('keyup',event=>{
   const key=event.key.length===1?event.key.toLowerCase():event.key;
   held.delete(keymap[key]);
 });
-window.addEventListener('blur',()=>{if(page==='playing')pause();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='playing')pause();});
+window.addEventListener('blur',()=>{if(!window.portal24&&page==='playing')pause();});
+document.addEventListener('visibilitychange',()=>{if(!window.portal24&&document.hidden&&page==='playing')pause();});
 window.addEventListener('pagehide',save);
 function frame(t){
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;
@@ -335,7 +336,8 @@ if(!opened){
 }else{
   if(test)$('back').href='index.html?test=1';
   setSound();
-  if(test&&query.get('final')==='1')displayStory('ending',ending,0);
+  if(window.portal24){maps[0]=window.portal24.forest(maps[0]);begin(0,newStage());}
+  else if(test&&query.get('final')==='1')displayStory('ending',ending,0);
   else if(test&&query.get('boss')==='1'){
     const record=newStage();record.boss=true;record.checkpoint='arena';record.missions=[...maps[4].goals];
     begin(4,record);

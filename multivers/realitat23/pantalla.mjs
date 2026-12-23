@@ -1,6 +1,6 @@
 import '../menjador/geometry.js?v=neopolis1';
 import {Family} from './equip.mjs';
-import {laneX,circuit} from './arcade.mjs?v=2';
+import {laneX,circuit} from './arcade.mjs?v=24';
 
 export const art=id=>'multivers/realitat23/art/'+id+'.webp';
 export const prior=id=>'multivers/realitat21/art/'+id+'.webp';

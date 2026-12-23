@@ -33,7 +33,7 @@ export class Rush{
 
 // Distàncies en coordenades del circuit, no en temps. Es reprèn des
 // de l’última marca si s’acaben els tres intents de carrosseria.
-const circuit=[
+const circuit=globalThis.portal24?.route??[
   [480,400],[750,490],[990,340],[1260,545],[1510,460],[1770,560],
   [2030,360],[2310,470],[2560,355],[2810,461],[3110,550],[3360,405],
   [3580,528],[3830,335],[4050,415],[4330,526],[4560,366],[4790,513],
@@ -44,7 +44,7 @@ export class Drive{
     this.checkpoint=checkpoint;this.distance=checkpoint;this.x=this.center(checkpoint);this.speed=0;
     this.health=3;this.guardGap=200;this.flash=0;
   }
-  center(distance){return 450+88*Math.sin(distance/480)+45*Math.sin(distance/236);}
+  center(distance){if(globalThis.portal24)return 450+90*Math.sin(distance/530)+25*Math.sin(distance/173);return 450+88*Math.sin(distance/480)+45*Math.sin(distance/236);}
   update(dt,input){
     this.speed=clamp(this.speed+(input.up?185:input.down?-280:-54)*dt,0,310);
     this.distance+=this.speed*dt;
@@ -61,7 +61,7 @@ export class Drive{
     if(Math.floor(this.distance/1450)*1450>this.checkpoint){
       this.checkpoint=Math.floor(this.distance/1450)*1450;this.health=3;return 'checkpoint';
     }
-    if(this.distance>=5900)return 'pass';
+    if(this.distance>=(globalThis.portal24?3600:5900))return 'pass';
   }
 }
 export {circuit};

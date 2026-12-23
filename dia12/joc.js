@@ -2,7 +2,7 @@ import { apply, initialState, products, names, slots, exhausted, needsHelp, hand
   rouletteNumbers, colorOf, roundLimit, maxBet, extendRounds, fundLimit, canFund } from './regles.js?v=7';
 
 const $ = id => document.getElementById(id);
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(window.portal24?'?test=1':location.search);
 const test = query.get('test') === '1';
 const allow = test || Date.now() >= Date.parse('2026-12-11T00:00:00+01:00');
 const suffix = test ? '-test' : '';
@@ -210,7 +210,7 @@ function blackjackTable(p) {
   if (!p) return '<div class="table-preview"><span class="card face-down">✦</span><span class="card face-down">✦</span></div>';
   const reveal = p.phase === 'result' && !animating(p);
   return `<div class="table">
-    <h2 class="dealer">${symbol('jan')}Jan${reveal ? ' · ' + hand(p.dealer).total : ''}</h2>${cards(reveal ? p.dealer : p.dealer.slice(0,2), !reveal)}
+    <h2 class="dealer">${window.portal24?'<img src="multivers/final/art/s4.webp" width="50" alt=""> Devorador' :symbol('jan')+'Jan'}${reveal ? ' · ' + hand(p.dealer).total : ''}</h2>${cards(reveal ? p.dealer : p.dealer.slice(0,2), !reveal)}
     <h2>Patri · ${hand(p.player).total}</h2>${cards(p.player)}
     </div>`;
 }
@@ -250,7 +250,7 @@ function renderGame(p, moving = false) {
   const visual = { slots:reels, roulette:wheel, blackjack:blackjackTable, raffle:boxes }[kind](p);
   return `<section class="panel game ${kind} ${jackpot ? 'jackpot' : ''}"><div class="body">
     <h1>${names[kind]}</h1>
-    <p class="muted">${p ? 'Aposta de ' + coins(p.bet) + ' monedes' : descriptions[kind]}</p>
+    <p class="muted">${p ? 'Aposta de ' + coins(p.bet) + ' monedes' : window.portal24?'El Devorador es planta a partir de 17.':descriptions[kind]}</p>
     ${visual}
     ${!p ? betForm(kind) : ''}
     ${moving ? '<p role="status">La ronda està en joc…</p>' : ''}
@@ -261,7 +261,7 @@ function renderGame(p, moving = false) {
       <h2>${jackpot ? 'Tres Jans! Premi especial' : resultTitle(p)}</h2>
       ${kind === 'roulette' ? '<p>Ha sortit el ' + p.number + ' · ' + colorOf(p.number) + '</p>' : ''}
       <p>${factorText(p.factor)} · ${coins(p.payout)} monedes de retorn</p>
-      ${exhausted(state) ? button('close', 'Continua', 'primary')
+      ${window.portal24 || exhausted(state) ? button('close', 'Continua', 'primary')
         : '<div class="actions">' + button('close', 'Torna al menú') + button('repeat', 'Torna a jugar', 'primary') + '</div>'}
     </div>` : ''}
   </div></section>`;
@@ -361,6 +361,7 @@ view.addEventListener('click', event => {
   } else if (action === 'reset-prize' && !test && state.prize && !previewPrize) {
     showReset();
   } else if (action === 'repeat' || action === 'close') {
+    if(window.portal24&&state.pending?.phase==='result')return window.portal24.end(state.pending.payout>state.pending.bet);
     play({type:'close',repeat:action === 'repeat'});
   } else if (['box','hit','stand'].includes(action)) {
     play({type:action,index:Number(detail)});
@@ -523,6 +524,7 @@ window.addEventListener('storage', event => {
 });
 
 function initialize() {
+  if(window.portal24){game='blackjack';screen='game';persist(initialState());render();return;}
   $('round-limit').textContent = roundLimit;
   if (test) $('back').href = 'index.html?test=1';
   if (!allow) {

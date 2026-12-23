@@ -1,0 +1,191 @@
+import {arena} from './batalla.mjs';
+import {progressStore} from '../progres.mjs';
+import {portals} from './reptes.mjs';
+import {mount} from './motor.mjs';
+import {intro,lines,showdown,ending} from './guio.mjs';
+import {dedication,crystals,unlock} from './config.mjs';
+
+const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
+const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
+const store=progressStore(test),shared=store.load(),art='multivers/final/art/';
+const fresh=(scene='cover',n=0)=>({scene,line:0,portals:n,energy:14-n,intro:n>0,battle:'pendent',found:[],epilogue:false});
+let state=shared.chapters[24]??fresh(),sound=shared.sound,frame,abort,audio,transition=false;
+if(test){
+ for(const [key,scene] of Object.entries({portal:'game',transicio:'rift',boss:'boss',cristalls:'gems',final:'ending',inici:'cover'})){
+  const n=Number(params.get(key));
+  if(!Number.isInteger(n)||n<1||n>14)continue;
+  state=fresh(scene,['game','rift'].includes(scene)?n-1:key==='inici'?0:14);
+  if(scene==='ending')state.found=crystals.map(g=>g.id);
+  if(scene==='game'||scene==='rift')state.intro=true;
+ }
+}
+const gems=test?crystals.map(g=>({...g,code:g.code??'PROVA'+g.id})):crystals;
+const calendar='index.html'+(test?'?test=1':'');
+menu.querySelector('a').href=calendar;
+function save(){
+ if(!open)return;
+ const p=store.load();
+ state.energy=14-state.portals;
+ p.chapters[24]=state;p.chapter=24;p.sound=sound;
+ p.portals[24]=state.epilogue?'restaurat':'obert';
+ if(state.epilogue){
+  if(!p.completed.includes(24))p.completed.push(24);
+  try{localStorage.setItem(test?'opened-24-test':'opened-24','1')}catch{}
+ }
+ store.save(p);
+}
+function notes(freqs,duration=.13){
+ if(!sound)return;
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+  freqs.forEach((f,i)=>{
+   const at=audio.currentTime+i*duration,o=audio.createOscillator(),gain=audio.createGain();
+   o.type=f<180?'triangle':'sine';o.frequency.value=f;
+   gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.095,at+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,at+duration*2);
+   o.connect(gain);gain.connect(audio.destination);o.start(at);o.stop(at+duration*2);
+  });
+ }catch{}
+}
+const button=(text,action)=>'<button data-go="'+action+'">'+text+'</button>';
+function go(scene){state.scene=scene;state.line=0;save();render()}
+function talk(list){
+ const [pic,who,line]=list[state.line];
+ const special=pic==='nadal'||pic==='arena';
+ main.innerHTML=`<article class="story ${pic}" data-go="next">
+ <div class="picture"><img src="${special?art:'multivers/realitat23/art/'}${pic}.webp" alt="">
+ ${pic==='arena'?'<img class="enemy" src="'+art+'s6.webp" alt=""><img class="hero" src="'+art+'s7.webp" alt="Patri">':''}</div>
+ <div class="caption"><strong>${who}</strong><p></p>${button('Continua ›','next')}</div></article>`;
+ main.querySelector('p').textContent=line;
+}
+const endLines=dedication?[...ending,['nadal','Per a la Patri',dedication]]:ending;
+const scenes={intro,boss:showdown,ending:endLines,scattered:[
+ ['casa','Tonio','Els portals s’han ensorrat! Els regals s’han dispersat i la màquina ha perdut els deu cristalls.'],
+ ['casa','Patri','Hulk, què has trobat? Un tros de paper?'],
+ ['casa','Tonio','El detector marca casa vostra! Busca els fulls, resol les pistes i introdueix els codis a la màquina. Cada color et dirà quin regal pots obrir.']
+]};
+function advance(){
+ const list=scenes[state.scene];
+ if(!list||transition)return;
+ if(state.line+1<list.length){state.line++;save();talk(list);return}
+ if(state.scene==='intro'){state.intro=true;go('rift')}
+ else if(state.scene==='boss'){state.battle='arena';go('arena')}
+ else if(state.scene==='scattered')go('gems');
+ else if(state.found.length===10){state.epilogue=true;go('complete')}
+}
+function rift(){
+ const i=state.portals,phase=i<4?0:i<8?1:i<11?2:3;
+ const [speech,reply]=lines[i],poses=[[0,1,2],[4,3,2],[5,1,3],[6,5,6]][phase];
+ notes([147,98,73,55],.16);
+ main.innerHTML=`<article class="rift phase${phase}">
+ <div class="field"><div class="swirl"></div>
+ <div class="demon">${poses.map((n,k)=>`<img style="--step:${k}" src="${art}s${n}.webp" alt="">`).join('')}</div>
+ <img class="runner" src="multivers/realitat21/art/patri-cursa-1.webp" alt="Patri">
+ <div class="power">Devorador · ${['Poderós','Enfadat','Debilitat','Desesperat'][phase]} · ${state.energy}/14
+ <div><i style="width:${100*Math.min(14,state.energy+1)/14}%"></i></div></div></div>
+ <div class="caption"><strong>«${speech}»</strong>${reply?'<p>Patri · '+reply+'</p>':''}
+ <h2>${i+1} · ${portals[i][1]}</h2><p>${portals[i][2]}</p>${button('Travessa el portal','enter')}</div></article>`;
+ const bar=main.querySelector('.power i');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=state.energy*100/14+'%'));
+}
+async function launch(){
+ const i=state.portals;
+ abort=new AbortController();
+ main.innerHTML='<iframe title="'+portals[i][1]+'" allow="autoplay; fullscreen"></iframe><div class="cracks"></div>';
+ frame=main.querySelector('iframe');
+ try{await mount(frame,i,sound,abort.signal)}
+ catch(e){if(e.name!=='AbortError')main.innerHTML='<p>No s’ha pogut obrir el portal.</p>'+button('Recarrega','retry')}
+}
+window.addEventListener('message',e=>{
+ if(!frame||frame.contentWindow!==e.source||e.origin!==location.origin||typeof e.data?.result24!=='boolean')return;
+ if(!e.data.result24){notes([220,146,98]);go('lost');return}
+ state.portals++;notes([587,440,294,147]);
+ go(state.portals===14?'boss':'rift');
+});
+function machine(message='',last=0){
+ const count=state.found.length,ready=count===10;
+ const hints=gems.filter(g=>!state.found.includes(g.id)&&g.requires.every(id=>state.found.includes(id))&&g.hint);
+ main.innerHTML=`<article class="machine"><h1>La Màquina de Regals · ${count}/10</h1>
+ <img class="device" src="multivers/art/maquina-asset.webp" alt="Màquina de Regals">
+ <div class="gems">${gems.map(g=>`<figure class="${state.found.includes(g.id)?'on':''} ${last===g.id?'lit':''}"><img src="${g.asset}" alt=""><figcaption>${g.color}</figcaption></figure>`).join('')}</div>
+ <div class="voice"><img src="multivers/art/tonio-${last?'alegre':'explicant'}.webp" alt="Tonio"><p role="status">${message||'Els cristalls són a casa! Busca els fulls i introdueix els codis per saber quin regal pots obrir.'}</p></div>
+ ${ready?button('Restaura la màquina','restore'):`<form><input aria-label="Codi" placeholder="Codi del cristall" required autocomplete="off" maxlength="60"><button>Activa</button></form>
+ <details><summary>Pistes</summary>${hints.map(g=>'<p>'+g.hint+'</p>').join('')||'Encara no hi ha pistes disponibles.'}</details>`}</article>`;
+ const form=main.querySelector('form');
+ if(form)form.onsubmit=e=>{
+  e.preventDefault();
+  const g=unlock(gems,state.found,form.querySelector('input').value);
+  if(typeof g==='string'){notes([170,108]);machine(g);return}
+  state.found.push(g.id);save();notes([523,659,784,1046]);machine(g.message,g.id);
+ };
+}
+function render(){
+ abort?.abort();frame?.remove();frame=null;main.replaceChildren();main.scrollTop=0;
+ const scene=state.scene;
+ $('label').textContent=['game','lost'].includes(scene)?(state.portals+1)+'/14 · '+portals[state.portals][1]:'El multivers de Nadal · 24'+(test?' · Prova':'');
+ if(!open){$('pause').hidden=true;main.innerHTML='<section><h2>El portal s’obre el 24 de desembre.</h2><a href="index.html">Torna al calendari</a></section>';return}
+ if(scenes[scene]){
+  talk(scenes[scene]);
+  if(scene==='boss'&&!state.line){
+   const ring=document.createElement('div');
+   ring.className='swirl collapse';
+   main.querySelector('.picture').append(ring);
+   notes([110,146,164,92,55],.22);
+  }
+  return;
+ }
+ switch(scene){
+ case 'cover':main.innerHTML=`<article class="cover"><div><small>EL MULTIVERS DE NADAL</small><p>CAPÍTOL FINAL</p><h1>L’ÚLTIM<br>PORTAL</h1>${button('Jugar','start')}</div></article>`;break;
+ case 'rift':rift();break;
+ case 'game':launch();break;
+ case 'lost':main.innerHTML=`<section><img src="${art}s4.webp" alt=""><h2>El portal encara resisteix</h2><p>${portals[state.portals][2]}</p>${button('Torna-ho a provar','retry')}</section>`;break;
+ case 'arena':
+  arena(main,{calendar,checkpoint:state.checkpoint,
+   onSave:checkpoint=>{state.checkpoint=checkpoint;save()},
+   onVictory:()=>{state.battle='victòria';go('scattered')}
+  });
+  break;
+ case 'gems':machine();break;
+ case 'complete':main.innerHTML='<section class="complete"><h1>Bon Nadal, Patri!</h1><p>24 dies junts · 10 cristalls recuperats</p>'+button('Torna a veure el final','restore')+'<a href="'+calendar+'">Torna al calendari</a></section>';break;
+ }
+}
+main.onclick=async e=>{
+ const action=e.target.closest('[data-go]')?.dataset.go;
+ if(transition||!action)return;
+ if(action==='start'){notes([261,392,523]);go('intro')}
+ if(action==='next')advance();
+ if(action==='retry')go('game');
+ if(action==='restore'){notes([262,330,392,523,659,784,1046],.2);go('ending')}
+ if(action==='enter'){
+  transition=true;notes([130,196,294,440,660,988]);
+  const field=main.querySelector('.field');
+  field.classList.add('transport');
+  await Promise.allSettled(field.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished));
+  transition=false;go('game');
+ }
+};
+function pause(){
+ if(menu.open||transition||!open)return;
+ frame?.contentWindow.portal24?.pause(true);
+ audio?.suspend();
+ $('retry').hidden=!frame;
+ $('objective').textContent=frame?portals[state.portals][2]:'Progrés · '+state.portals+' de 14 portals';
+ $('sound').textContent=sound?'Silencia':'Activa el so';menu.showModal();
+}
+$('pause').onclick=pause;
+$('resume').onclick=()=>menu.close();
+$('retry').onclick=()=>{menu.close();go('game')};
+menu.onclose=()=>{frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus()};
+$('sound').onclick=()=>{sound=!sound;save();if(window.session24)window.session24.sound=sound;frame?.contentWindow.portal24?.sound(sound);$('sound').textContent=sound?'Silencia':'Activa el so'};
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();menu.close()}
+ catch{$('ios').hidden=false}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)pause()});
+if(test&&open){
+ save();
+ if(params.size>1)history.replaceState(null,'','?test=1');
+}
+render();

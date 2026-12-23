@@ -2,11 +2,11 @@ import {cells,distinctLines,clueText,culprits,placedCorrectly} from './motor.mjs
 import {OPENING,GIFT_CODE} from './config.mjs?v=5';
 const $=id=>document.getElementById(id);
 const view=$('view');
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams(window.portal24?'?test=1':location.search);
 const test=query.get('test')==='1';
 const key=test?'inspector17-test':'inspector17';
 const rewardKey=test?'opened-17-test':'opened-17';
-const base='dia17/art/';
+const base=window.portal24?new URL('dia17/art/',document.baseURI).href:'dia17/art/';
 const escape=value=>String(value??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
 const image=(name,alt='',cls='')=>`<img class="${cls}" src="${base}${name}.webp" alt="${escape(alt)}">`;
 const button=(name,action,style='',disabled=false)=>`<button data-action="${action}" class="${style}" ${disabled?'disabled':''}>${name}</button>`;
@@ -312,6 +312,7 @@ $('accusation').addEventListener('close',()=>{
   if(!placedCorrectly(current,positions)||guilty.length!==1||guilty[0]!==accused){
     notice='El mapa i l’acusació encara no encaixen amb totes les pistes.';updateBoard();return;
   }
+  if(window.portal24)return window.portal24.end(true);
   const earned=reward();
   solved.add(current.id);delete progress.drafts[current.id];save();
   go(!earned&&reward()?'gift':'result');
@@ -326,6 +327,7 @@ async function init(){
     if(!response.ok)throw Error('Casos');
     data=await response.json();
     if(data.length!==50)throw Error('Casos');
+    if(window.portal24){data=[window.portal24.mystery];return openCase(1);}
     if(test&&query.get('premi')==='1')go('gift');
     else if(test&&query.has('cas')&&data[Number(query.get('cas'))-1])openCase(Number(query.get('cas')));
     else render();

@@ -11,6 +11,7 @@ export const levelCount = 100;
 export const rewardLevel = 3;
 
 function levelSettings(level) {
+  if (level===0 && globalThis.portal24) return {...settings[0],seed:241224,braid:21};
   if (level < settings.length) return settings[level];
   const rooms = level < 25 ? 7 : level < 70 ? 8 : 9;
   return {

@@ -1,9 +1,9 @@
-import { Round, directions, specials, levelCount, rewardLevel } from './laberint.js?v=6';
+import { Round, directions, specials, levelCount, rewardLevel } from './laberint.js?v=24';
 import { drawMaze, drawTree, loadSprites } from './art.js?v=6';
 import { AudioGame } from './so.js';
 
 const $ = id => document.getElementById(id);
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(window.portal24?'?test=1':location.search);
 const test = query.get('test') === '1';
 const suffix = test ? '-test' : '';
 const opened = 'opened-11' + suffix;
@@ -67,7 +67,7 @@ function resizeBoard() {
 new ResizeObserver(resizeBoard).observe($('arena'));
 
 function updateHud() {
-  $('level').textContent = 'Nivell ' + (level + 1) + '/' + levelCount;
+  $('level').textContent = window.portal24?'El laberint violeta':'Nivell ' + (level + 1) + '/' + levelCount;
   $('count').textContent = 'Boles ' + (round.total - round.balls.size) + '/' + round.total;
   $('lives').textContent = '♥'.repeat(round.lives) + '♡'.repeat(3 - round.lives);
   $('lives').setAttribute('aria-label', round.lives + ' vides');
@@ -202,9 +202,11 @@ function processEvents(events) {
       round.resetActors();
       countdown(2, 'El Grinch t’ha atrapat. Torna-hi!');
     } else if (event === 'lost') {
+      if(window.portal24)return window.portal24.end(false);
       mode = 'lost';
       show('lost', 'lost-title');
     } else if (event === 'level') {
+      if(window.portal24)return window.portal24.end(true);
       syncProgress();
       cleared = Math.max(cleared, level + 1);
       write(levelKey, String(cleared));
@@ -309,7 +311,7 @@ for (const button of dirButtons) {
   });
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && (mode === 'active' || mode === 'countdown')) togglePause();
+  if (!window.portal24 && document.hidden && (mode === 'active' || mode === 'countdown')) togglePause();
 });
 $('sound').addEventListener('click', () => {
   audio.enabled = !audio.enabled;
@@ -348,7 +350,7 @@ async function initialize() {
   $('load').hidden = true;
   // Preserve victories recorded before the in-game keypad was removed.
   if (read(ending) === '1' && read(opened) !== '1') write(opened, '1');
-  showMenu();
+  if(window.portal24){document.addEventListener('pointerdown',()=>audio.unlock(),{once:true});beginLevel(0,3);}else showMenu();
   if (test && query.get('premi') === '1') showEnding();
   requestAnimationFrame(frame);
 }
