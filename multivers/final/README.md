@@ -36,8 +36,19 @@ El joc principal carrega una única pàgina original dins d’un iframe srcdoc. 
 
 Executeu node multivers/final/valida.mjs per verificar els reptes amb els motors originals. Per regenerar el PDF obriu imprimeix.html des del servidor i imprimiu en A4 a escala real sense capçaleres ni peus.
 
+## Combat
+
+- [Fúria](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1&fase=1)
+- [Fortalesa](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1&fase=2)
+- [Última esperança](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1&fase=3)
+
+Els accessos directes substitueixen el punt de control de prova. Cada fase es reconstrueix amb tres vides. En tocar Cop final i encertar, el joc desa la victòria abans de la celebració. No es marca el dia fins al final de l’epíleg.
+
+Fletxes per caminar, Majúscules per córrer, espai per saltar, X per atacar, E per interactuar, 1/2/3 per triar personatge. En mòbil juga en horitzontal.
+
+Executeu `node multivers/final/valida-combat.mjs` per simular els tres recorreguts complets i les derrotes.
+
 ## Pendent
 
-- batalla.mjs reserva els callbacks onSave i onVictory. La partida s’atura aquí fins que es defineixi el combat. La victòria real donarà pas al diàleg sobre els cristalls.
 - config.mjs conté els colors, recursos, missatges, codis, tipus, pistes i requisits previs. Els codis d’un joc estàtic són visibles al navegador. No hi poseu informació privada.
 - La dedicatòria es podrà incorporar a dedication. Només s’escriu la marca de dia completat després de recuperar els deu cristalls i acabar l’epíleg.

@@ -25,12 +25,27 @@ export const lines=[
 export const showdown=[
  ['arena','Devorador','Un més… Només necessito obrir-ne un més.'],
  ['arena','Tonio','La lectura és zero! Patri, ja no et pot enviar enlloc.'],
- ['arena','Devorador','Doncs aquesta vegada em quedaré aquí. Tu i jo, cara a cara.'],
- ['arena','Patri','Encara comptes malament. Som quatre.']
+ ['seq0','Devorador','Doncs aquesta vegada em quedaré aquí. Tu i jo, cara a cara.'],
+ ['seq0','Patri','Encara comptes malament. Som quatre.'],
+ ['seq0','Tonio','Esquiva les marques violetes. Quan caigui l’escut, acosta’t, mira cap a la dreta i dispara. Toca Salta dues vegades per fer un supersalt.']
 ];
 export const ending=[
  ['nadal','Tonio','Deu llums encesos. Escolteu… Feia dies que no sentia la màquina roncar així.'],
  ['nadal','Víctor','Tonio, això és el Hulk. S’ha adormit damunt dels papers de regal.'],
  ['nadal','Patri','Vint-i-quatre finestretes. He viatjat per mig multivers i el lloc on més ganes tenia de ser era aquest sofà.'],
  ['nadal','Tonio','Tothom a casa, cada món al seu lloc i el Nadal salvat. Bona nit, equip.']
+];
+export const shield=[
+ ['seq1','Devorador','Prou! Cada nucli alimenta el meu escut. A veure com arribes als tres alhora.'],
+ ['seq1','Víctor','Jo veig dos blocs, un cable i un gos que ja ha marxat a investigar.'],
+ ['seq1','Tonio','Tria el retrat del Hulk. A l’esquerra hi ha un polsador dins del conducte. Salta-hi i toca Activa.'],
+ ['seq1','Patri','Víctor, empeny el bloc quan s’encengui la placa. Jo pujaré a activar el relé.']
+];
+export const golden=[
+ ['seq1','Devorador','Si trenqueu l’escut, les realitats cauran amb mi!'],
+ ['seq2','Patri','Aquesta llum… Com quan el portal es tancava i tornàvem amb el Hulk.'],
+ ['seq2','Tonio','És el Jan! La mateixa freqüència que l’arxiu de Neòpolis no podia llegir. Patri, aquesta vegada et busca a tu.'],
+ ['seq3','Patri','Et sento, petit. Ara deixa’m fer a mi.'],
+ ['seq3','Víctor','Hulk, tu pel conducte i jo a la placa. Donem-li una mica de terra ferma a la Supermami!'],
+ ['seq3','Tonio','Combina els salts i els desplaçaments. Quan li quedi un fil d’energia, acosta-t’hi i toca Cop final.']
 ];

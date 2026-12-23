@@ -1,21 +1,43 @@
-import {arena} from './batalla.mjs';
+import {arena} from './batalla.mjs?v=2';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs';
 import {mount} from './motor.mjs';
-import {intro,lines,showdown,ending} from './guio.mjs';
+import {intro,lines,showdown,ending,shield,golden} from './guio.mjs?v=2';
 import {dedication,crystals,unlock} from './config.mjs';
 
 const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
 const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
-const store=progressStore(test),shared=store.load(),art='multivers/final/art/';
+const store=progressStore(test);
+const storageKey=test?'multivers-nadal-test':'multivers-nadal';
+const backupKey=storageKey+'-copia24';
+function readProgress(){
+ const current=store.load();
+ if(current.chapters[24])return current;
+ try{
+  // Recover a malformed save, but respect an intentional reset.
+  if(localStorage.getItem(storageKey)!==null){
+   const copy=JSON.parse(localStorage.getItem(backupKey));
+   if(copy?.version===1&&copy.chapters?.[24]){
+    try{if(JSON.parse(localStorage.getItem(storageKey))?.chapters?.[20])return current}catch{}
+    return copy;
+   }
+  }
+ }catch{}
+ return current;
+}
+const shared=readProgress(),art='multivers/final/art/';
 const fresh=(scene='cover',n=0)=>({scene,line:0,portals:n,energy:14-n,intro:n>0,battle:'pendent',found:[],epilogue:false});
+let fight;
 let state=shared.chapters[24]??fresh(),sound=shared.sound,frame,abort,audio,transition=false;
 if(test){
  for(const [key,scene] of Object.entries({portal:'game',transicio:'rift',boss:'boss',cristalls:'gems',final:'ending',inici:'cover'})){
   const n=Number(params.get(key));
   if(!Number.isInteger(n)||n<1||n>14)continue;
   state=fresh(scene,['game','rift'].includes(scene)?n-1:key==='inici'?0:14);
+  if(scene==='boss'&&['1','2','3'].includes(params.get('fase'))){
+   state.scene='arena';state.checkpoint=Number(params.get('fase'));state.battle='arena';
+  }
   if(scene==='ending')state.found=crystals.map(g=>g.id);
   if(scene==='game'||scene==='rift')state.intro=true;
  }
@@ -25,7 +47,8 @@ const calendar='index.html'+(test?'?test=1':'');
 menu.querySelector('a').href=calendar;
 function save(){
  if(!open)return;
- const p=store.load();
+ const p=readProgress();
+ state.phasesCompleted??=Math.max(0,(state.checkpoint??1)-1);
  state.energy=14-state.portals;
  p.chapters[24]=state;p.chapter=24;p.sound=sound;
  p.portals[24]=state.epilogue?'restaurat':'obert';
@@ -34,6 +57,7 @@ function save(){
   try{localStorage.setItem(test?'opened-24-test':'opened-24','1')}catch{}
  }
  store.save(p);
+ try{localStorage.setItem(backupKey,JSON.stringify(p))}catch{}
 }
 function notes(freqs,duration=.13){
  if(!sound)return;
@@ -53,15 +77,18 @@ const button=(text,action)=>'<button data-go="'+action+'">'+text+'</button>';
 function go(scene){state.scene=scene;state.line=0;save();render()}
 function talk(list){
  const [pic,who,line]=list[state.line];
- const special=pic==='nadal'||pic==='arena';
+ const special=pic==='nadal'||pic==='arena'||pic.startsWith('seq');
+ if(pic==='seq3'&&state.line===3)notes([262,330,392,523,659,784,1047,1319],.19);
  main.innerHTML=`<article class="story ${pic}" data-go="next">
  <div class="picture"><img src="${special?art:'multivers/realitat23/art/'}${pic}.webp" alt="">
- ${pic==='arena'?'<img class="enemy" src="'+art+'s6.webp" alt=""><img class="hero" src="'+art+'s7.webp" alt="Patri">':''}</div>
+ ${pic==='arena'?'<img class="enemy" src="'+art+'s6.webp" alt=""><img class="hero" src="multivers/final/art/patri-idle.webp" alt="Patri">':''}</div>
  <div class="caption"><strong>${who}</strong><p></p>${button('Continua ›','next')}</div></article>`;
  main.querySelector('p').textContent=line;
 }
 const endLines=dedication?[...ending,['nadal','Per a la Patri',dedication]]:ending;
-const scenes={intro,boss:showdown,ending:endLines,scattered:[
+const scenes={intro,boss:showdown,shield,golden,ending:endLines,scattered:[
+ ['retorn','Patri','Víctor? Hulk? Jan? Tots aquí?'],
+ ['casa','Víctor','Quatre de quatre. I aquest cop em penso treure la jaqueta.'],
  ['casa','Tonio','Els portals s’han ensorrat! Els regals s’han dispersat i la màquina ha perdut els deu cristalls.'],
  ['casa','Patri','Hulk, què has trobat? Un tros de paper?'],
  ['casa','Tonio','El detector marca casa vostra! Busca els fulls, resol les pistes i introdueix els codis a la màquina. Cada color et dirà quin regal pots obrir.']
@@ -71,7 +98,7 @@ function advance(){
  if(!list||transition)return;
  if(state.line+1<list.length){state.line++;save();talk(list);return}
  if(state.scene==='intro'){state.intro=true;go('rift')}
- else if(state.scene==='boss'){state.battle='arena';go('arena')}
+ else if(['boss','shield','golden'].includes(state.scene)){state.battle='arena';state.checkpoint??=1;go('arena')}
  else if(state.scene==='scattered')go('gems');
  else if(state.found.length===10){state.epilogue=true;go('complete')}
 }
@@ -122,6 +149,7 @@ function machine(message='',last=0){
  };
 }
 function render(){
+ fight?.dispose();fight=null;
  abort?.abort();frame?.remove();frame=null;main.replaceChildren();main.scrollTop=0;
  const scene=state.scene;
  $('label').textContent=['game','lost'].includes(scene)?(state.portals+1)+'/14 · '+portals[state.portals][1]:'El multivers de Nadal · 24'+(test?' · Prova':'');
@@ -142,9 +170,18 @@ function render(){
  case 'game':launch();break;
  case 'lost':main.innerHTML=`<section><img src="${art}s4.webp" alt=""><h2>El portal encara resisteix</h2><p>${portals[state.portals][2]}</p>${button('Torna-ho a provar','retry')}</section>`;break;
  case 'arena':
-  arena(main,{calendar,checkpoint:state.checkpoint,
-   onSave:checkpoint=>{state.checkpoint=checkpoint;save()},
-   onVictory:()=>{state.battle='victòria';go('scattered')}
+  state.checkpoint??=1;
+  fight=arena(main,{phase:state.checkpoint,notes,pause,restart:()=>go('arena'),
+   onStrike:()=>{
+    state.battle='victòria';state.phasesCompleted=3;
+    state.scene='scattered';state.line=0;save();
+   },
+   onClear:()=>{
+    if(state.battle==='victòria'){go('scattered');return}
+    state.phasesCompleted=state.checkpoint++;
+    notes([392,494,587,784]);
+    go(state.checkpoint===2?'shield':'golden');
+   }
   });
   break;
  case 'gems':machine();break;
@@ -167,23 +204,26 @@ main.onclick=async e=>{
  }
 };
 function pause(){
+ if(fight&&state.battle==='victòria')return;
  if(menu.open||transition||!open)return;
  frame?.contentWindow.portal24?.pause(true);
  audio?.suspend();
- $('retry').hidden=!frame;
- $('objective').textContent=frame?portals[state.portals][2]:'Progrés · '+state.portals+' de 14 portals';
+ fight?.pause(true);
+ $('retry').hidden=!frame&&!fight;
+ $('retry').textContent=fight?'Reinicia la fase '+state.checkpoint:'Reinicia aquest portal';
+ $('objective').textContent=fight?fight.tip()+' · Fletxes, Maj per córrer, espai per saltar, X per atacar, E per activar, 1–3 per canviar.':frame?portals[state.portals][2]:'Progrés · '+state.portals+' de 14 portals';
  $('sound').textContent=sound?'Silencia':'Activa el so';menu.showModal();
 }
 $('pause').onclick=pause;
 $('resume').onclick=()=>menu.close();
-$('retry').onclick=()=>{menu.close();go('game')};
-menu.onclose=()=>{frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus()};
+$('retry').onclick=()=>{menu.close();go(fight?'arena':'game')};
+menu.onclose=()=>{fight?.pause(false);frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus()};
 $('sound').onclick=()=>{sound=!sound;save();if(window.session24)window.session24.sound=sound;frame?.contentWindow.portal24?.sound(sound);$('sound').textContent=sound?'Silencia':'Activa el so'};
 $('full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();menu.close()}
  catch{$('ios').hidden=false}
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});
 if(test&&open){
  save();
  if(params.size>1)history.replaceState(null,'','?test=1');
