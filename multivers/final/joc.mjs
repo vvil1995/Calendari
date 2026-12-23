@@ -1,7 +1,7 @@
 import {arena} from './batalla.mjs?v=2';
 import {progressStore} from '../progres.mjs';
-import {portals} from './reptes.mjs';
-import {mount} from './motor.mjs';
+import {portals} from './reptes.mjs?v=4';
+import {mount} from './motor.mjs?v=4';
 import {intro,lines,showdown,ending,shield,golden} from './guio.mjs?v=3';
 import {dedication,crystals,unlock} from './config.mjs';
 
@@ -123,8 +123,16 @@ function rift(){
 async function launch(){
  const i=state.portals;
  abort=new AbortController();
- main.innerHTML='<iframe title="'+portals[i][1]+'" allow="autoplay; fullscreen"></iframe><div class="cracks"></div>';
+ main.classList.add('portal');
+ main.innerHTML='<iframe title="'+portals[i][1]+'" allow="autoplay"></iframe><div class="cracks"></div>';
  frame=main.querySelector('iframe');
+ const current=frame;
+ current.addEventListener('load',()=>{
+  if(current!==frame||!current.contentWindow.portal24)return;
+  if(menu.open)current.contentWindow.portal24.pause(true);
+  else current.focus({preventScroll:true});
+  fitScreen();
+ });
  try{await mount(frame,i,sound,abort.signal)}
  catch(e){if(e.name!=='AbortError')main.innerHTML='<p>No s’ha pogut obrir el portal.</p>'+button('Recarrega','retry')}
 }
@@ -153,7 +161,7 @@ function machine(message='',last=0){
 }
 function render(){
  fight?.dispose();fight=null;
- abort?.abort();frame?.remove();frame=null;main.replaceChildren();main.scrollTop=0;
+ abort?.abort();frame?.remove();frame=null;main.classList.remove('portal');main.replaceChildren();main.scrollTop=main.scrollLeft=0;
  const scene=state.scene;
  $('label').textContent=['game','lost'].includes(scene)?(state.portals+1)+'/14 · '+portals[state.portals][1]:'El multivers de Nadal · 24'+(test?' · Prova':'');
  if(!open){$('pause').hidden=true;main.innerHTML='<section><h2>El portal s’obre el 24 de desembre.</h2><a href="index.html">Torna al calendari</a></section>';return}
@@ -202,10 +210,32 @@ main.onclick=async e=>{
   transition=true;notes([130,196,294,440,660,988]);
   const field=main.querySelector('.field');
   field.classList.add('transport');
-  await Promise.allSettled(field.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished));
+  // Some mobile browsers leave animation.finished pending across a rotation.
+  const once=field.getAnimations?.({subtree:true}).filter(a=>a.effect?.getTiming().iterations===1)??[];
+  await Promise.race([Promise.allSettled(once.map(a=>a.finished)),new Promise(done=>setTimeout(done,1200))]);
   transition=false;go('game');
  }
 };
+// The top document owns fullscreen. A replacement game must measure the
+// visible frame again after rotation, Safari chrome changes or restoration.
+let resizeId;
+function fitScreen(){
+ cancelAnimationFrame(resizeId);
+ resizeId=requestAnimationFrame(()=>{
+  const v=window.visualViewport;
+  const height=v&&v.scale===1?v.height:window.innerHeight;
+  document.body.style.height=Math.round(height)+'px';
+  $('full').textContent=document.fullscreenElement||document.webkitFullscreenElement?'Surt de pantalla completa':'Pantalla completa';
+  const w=frame?.contentWindow;
+  if(w?.portal24)requestAnimationFrame(()=>{
+   if(w===frame?.contentWindow)w.dispatchEvent(new w.Event('resize'));
+  });
+ });
+}
+for(const event of ['resize','orientationchange','pageshow'])window.addEventListener(event,fitScreen);
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,fitScreen);
+window.visualViewport?.addEventListener('resize',fitScreen);
+fitScreen();
 function pause(){
  if(fight&&state.battle==='victòria')return;
  if(menu.open||transition||!open)return;
@@ -220,10 +250,15 @@ function pause(){
 $('pause').onclick=pause;
 $('resume').onclick=()=>menu.close();
 $('retry').onclick=()=>{menu.close();go(fight?'arena':'game')};
-menu.onclose=()=>{fight?.pause(false);frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus()};
+menu.onclose=()=>{fight?.pause(false);frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus({preventScroll:true});fitScreen()};
 $('sound').onclick=()=>{sound=!sound;save();if(window.session24)window.session24.sound=sound;frame?.contentWindow.portal24?.sound(sound);$('sound').textContent=sound?'Silencia':'Activa el so'};
 $('full').onclick=async()=>{
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();menu.close()}
+ try{
+  const root=document.documentElement;
+  if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+  menu.close();fitScreen();
+ }
  catch{$('ios').hidden=false}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});

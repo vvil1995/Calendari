@@ -1,18 +1,18 @@
 export const portals=[
- [1,'Pluja de Lacasitos','Arriba a 50 punts. Esquiva els bolquers i els taronges.'],
- [2,'Memory','Retroba les vuit parelles de records.'],
+ [1,'Pluja de Lacasitos','Arriba a 150 punts. Esquiva els bolquers i els taronges.'],
+ [2,'Memory','Guanya el Devorador. Hi ha vuit parelles. Si encertes, tornes a jugar. En cas d’empat, repetiu.'],
  [4,'Paraula a paraula','Endevina una paraula de cinc lletres en sis intents.'],
- [6,'La batalla de xocolata','Enfonsa dues peces abans que el Devorador. Ja tens la flota desplegada.'],
+ [6,'La batalla de xocolata','Col·loca la teva flota i enfonsa dues peces rivals abans que el Devorador. Totes compten, també la de dues caselles.'],
  [15,'Flower Bubble','Apunta, deixa anar i buida el jardí violeta.'],
  [17,'Inspector Hulk','Situa tothom, un per fila i columna, i acusa el culpable.'],
  [18,'El penjat','Descobreix la paraula abans d’esgotar els intents.'],
  [12,'Royal Casino Nadalenc','Guanya una mà de blackjack contra el Devorador. Acosta’t a 21 sense passar-te.'],
  [11,'El Grinch','Recupera els ornaments del laberint. Evita el Grinch.'],
  [13,'Patri sota zero','Llisca fins als dos cristalls i arriba a la sortida.'],
- [19,'La torre de xocolata','Apila 25 rajoles sense perdre tota l’amplada.'],
+ [19,'La torre de xocolata','Apila 100 rajoles sense perdre tota l’amplada.'],
  [21,'El món del Hulk','Recull les tres peces del bosc i activa la sortida.'],
  [22,'Neòpolis 3026','Connecta les parelles sense creuar línies. Omple tot el tauler.'],
- [23,'Voltombra','Condueix fins al portal dels 3.600 metres. Esquiva els cotxes.']
+ [23,'Voltombra','Condueix fins al portal dels 12 quilòmetres. Esquiva els cotxes.']
 ];
 export const garden={id:1,name:'La corona violeta',scene:2,seed:24024,shots:18,
  rows:['0011223300','011.22.33','00..11..33','0.......3']};
@@ -26,6 +26,11 @@ export const mystery={id:1,title:'El crim de la mitjanit',story:'Algú ha deixat
 export const paths=[[0,1,6,5,10,15],[20,21,16,11,12,7,2,3],[4,9,8,13,14,19],[24,23,22,17,18]];
 export const network={size:5,endpoints:paths.map(p=>[p[0],p.at(-1)])};
 export const route=[[410,540],[690,435],[945,570],[1200,410],[1460,535],[1740,340],[1970,438],[2210,310],[2420,405],[2670,300],[2910,465],[3140,405],[3400,575]];
+export const finishLine=12000;
+for(let i=0,d=3650;d<finishLine-150;i++,d+=[260,230,245,275,225][i%5]){
+ const middle=450+90*Math.sin(d/530)+25*Math.sin(d/173);
+ route.push([d,Math.round(middle+[58,-49,17,-68,43,0,-40,70,-24][i%9])]);
+}
 export function forest(base){
  const ground=(x,w)=>({x,w,y:430,h:130,kind:'solid'});
  const perch=(x,y,w)=>({x,y,w,h:24,kind:'one'});

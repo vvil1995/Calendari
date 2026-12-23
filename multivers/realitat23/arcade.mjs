@@ -61,7 +61,7 @@ export class Drive{
     if(Math.floor(this.distance/1450)*1450>this.checkpoint){
       this.checkpoint=Math.floor(this.distance/1450)*1450;this.health=3;return 'checkpoint';
     }
-    if(this.distance>=(globalThis.portal24?3600:5900))return 'pass';
+    if(this.distance>=(globalThis.portal24?.finishLine??5900))return 'pass';
   }
 }
 export {circuit};

@@ -1,4 +1,4 @@
-import {portals,ice,garden,mystery,forest,network,route} from './reptes.mjs';
+import {portals,ice,garden,mystery,forest,network,route,finishLine} from './reptes.mjs?v=4';
 
 // Each challenge owns one short-lived browsing context. Install isolation
 // before the original game's first script, including its module imports.
@@ -41,6 +41,13 @@ function setup(){
  addEventListener('pointerdown',sync,{once:true});
  addEventListener('pagehide',()=>{ended=true;for(const c of contexts)if(c.state!=='closed')c.close().catch(()=>{})});
 }
+const fit={
+ 1:'main{padding:3px}#board{display:block;width:min(100%,calc(72vh - 38px));margin:auto}',
+ 2:'main{padding:4px}#status{margin:4px;font-size:clamp(12px,4vw,16px)}#grid{width:min(100%,calc(100vh - 60px));margin:auto;grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-width:0;width:100%}',
+ 6:`h1{display:none}.cell.sunk:after{content:"";position:absolute;inset:0;border:3px solid #fff4ad;background:#5e241b44;z-index:4}
+ .cell.sunk{background:#562616}#err{margin:4px;font-size:15px}.panel,.board{margin:5px auto}.panel p{margin:4px}
+ @media(orientation:landscape){main{max-width:none;padding:4px}#app{padding-right:49%;position:relative}#app .board{position:absolute;left:52%;top:0;width:min(47vw,96vh);margin:0}#err{width:48%}button{padding:7px;margin:2px}p{margin:4px}}`
+};
 const hidden={
  6:'[onclick="home()"]',11:'#pause-levels',12:'#loan,.hud,[data-do="hub"],[data-do="back"]',
  13:'#return',15:'#levels',17:'[data-action="selector"]',19:'#play-gift',
@@ -49,16 +56,16 @@ const hidden={
 };
 export async function mount(frame,index,sound,signal){
  const day=portals[index][0];
- const res=await fetch('dia'+day+'.html?marato=24',{signal});
+ const res=await fetch('dia'+day+'.html?marato=24b',{signal});
  if(!res.ok)throw Error('Portal '+day);
  let doc=await res.text();
  if(signal.aborted)return;
- window.session24={garden,ice,mystery,forest,network,route,sound};
+ window.session24={garden,ice,mystery,forest,network,route,finishLine,sound};
  doc=doc.replace(/<script src="https:[^"]+"><\/script>/g,'')
   .replaceAll('location.search',"'?test=1'")
-  .replace(/(<script type="module" src="[^"?]+)(?:\?[^"]*)?"/g,'$1?marato=24"');
+  .replace(/(<script type="module" src="[^"?]+)(?:\?[^"]*)?"/g,'$1?marato=24b"');
  const bootstrap='<script>('+setup.toString()+')()</script>';
- const css='<style>a[href*="index.html"],#sound,#sound23,#test-tools,#pause,[data-action="pause"],header>span:first-of-type,#fullscreen21,#fullscreen23,'+(hidden[day]||'#unused')+'{display:none!important}body{overscroll-behavior:none}'+(day===2?'#grid{grid-template-columns:repeat(4,1fr)}':'')+'</style>';
+ const css='<style>a[href*="index.html"],#sound,#sound23,#test-tools,#pause,[data-action="pause"],header>span:first-of-type,#fullscreen21,#fullscreen23,'+(hidden[day]||'#unused')+'{display:none!important}body{overscroll-behavior:none}'+(fit[day]||'')+'</style>';
  const at=doc.indexOf('<script');
  frame.srcdoc=doc.slice(0,at)+css+bootstrap+doc.slice(at);
 }

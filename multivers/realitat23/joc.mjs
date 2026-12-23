@@ -2,9 +2,9 @@ import {progressStore} from '../progres.mjs?v=6';
 import {OPENING,script} from './guio.mjs?v=5';
 import {rescue,rooms} from './mapes.mjs?v=3';
 import {city,stealth} from './barri.mjs';
-import {artist,Street,art,prior} from './pantalla.mjs?v=24';
+import {artist,Street,art,prior} from './pantalla.mjs?v=24b';
 import {FactoryRun} from './equip.mjs';
-import {Rush,Drive} from './arcade.mjs?v=24';
+import {Rush,Drive} from './arcade.mjs?v=24b';
 import {Targets} from './punteria.mjs?v=2';
 import {mountPuzzle} from './puzles.mjs?v=3';
 
@@ -345,8 +345,8 @@ function updateHUD(){
   if(viewMode==='punteria')stat.textContent='Prova '+(game.config.aim?2:1)+'/2 · '+game.points+'/'+game.total+' neutralitzats · '+Math.max(0,game.lives)+' vides';
   if(viewMode==='cursa'||viewMode==='conduccio'){
     if(!stat.firstElementChild)stat.innerHTML='<span></span><progress max="100" value="0" aria-label="Distància"></progress>';
-    const total=viewMode==='cursa'?42:window.portal24?3600:5900;
-    stat.firstElementChild.textContent=(game.lives??game.health)+' vides · '+Math.min(100,Math.floor(game.distance/total*100))+'%';
+    const total=viewMode==='cursa'?42:window.portal24?.finishLine??5900;
+    stat.firstElementChild.textContent=(window.portal24?(game.distance/1000).toFixed(1).replace('.',',')+' / 12 km · ':'')+(game.lives??game.health)+' vides · '+Math.min(100,Math.floor(game.distance/total*100))+'%';
     stat.lastElementChild.value=game.distance/total*100;
   }
   if(game.team){

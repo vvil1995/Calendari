@@ -119,3 +119,7 @@ article.story{grid-template-rows:auto auto;align-content:center;gap:12px}
 .story.seq3 .picture img{animation:ascend 2s ease-out}
 @keyframes ascend{from{transform:translateY(25%);filter:brightness(1.7)}}
 @media(prefers-reduced-motion:reduce){.story.seq3 .picture:after,.story.seq2 .picture:after{display:none}}
+html,body{overflow:hidden}
+body{grid-template-columns:minmax(0,1fr)}
+main.portal{overflow:hidden;min-height:0;min-width:0}
+main.portal iframe{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0}

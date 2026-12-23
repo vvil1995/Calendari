@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {garden,forest,paths,network,ice,mystery,route} from './reptes.mjs';
+import {garden,forest,paths,network,ice,mystery,route,finishLine} from './reptes.mjs';
 import {solve} from '../../dia17/motor.mjs';
 import {compile,solve as glide} from '../../dia13/motor.mjs';
 import {flowSolved} from '../realitat22/arxiu.mjs';
@@ -16,7 +16,7 @@ assert.equal(solutions[0].culprits.length,1);
 assert(glide(compile(ice))?.length>0);
 assert(flowSolved(network,paths));
 assert.equal(typeof unlock(crystals,[],''),'string');
-globalThis.portal24={route};
+globalThis.portal24={route,finishLine};
 const maze=createMaze(0);
 assert.equal(distances(maze,maze.start).size,maze.open.size);
 // Pilot de prova determinista. Deixa trepitjar les boles dels atzucacs abans de girar.
@@ -37,11 +37,11 @@ for(let t=0;t<6000&&round.balls.size&&round.lives;t++){
 }
 assert.equal(round.balls.size,0);
 const tower=createTower();
-for(let i=0;i<50000&&tower.floor<25;i++){
+for(let i=0;i<50000&&tower.floor<100;i++){
  move(tower,1/60);
  if(Math.abs(movingX(tower)-tower.blocks.at(-1).x)<3)place(tower);
 }
-assert.equal(tower.floor,25);
+assert.equal(tower.floor,100);
 let flowers=start(garden);
 while(flowers.shots&&!cleared(flowers.grid)){
  const moves=[];
@@ -55,13 +55,13 @@ console.log('Florals',flowers.shots,flowers.grid.size);
 const {Drive}=await import('../realitat23/arcade.mjs');
 const car=new Drive();
 let result;
-for(let t=0;t<2000&&result!=='pass'&&result!=='fail';t++){
+for(let t=0;t<6000&&result!=='pass'&&result!=='fail';t++){
  const x=car.center(car.distance+50);
  const hit=route.find(([d])=>d>car.distance-40&&d<car.distance+145);
  const dest=hit?x+(hit[1]>x?-64:64):x;
  result=car.update(1/60,{up:true,left:dest<car.x,right:dest>car.x});
 }
-assert.equal(result,'pass');
+assert.equal(result,'pass');assert(car.distance>=12000);
 let won=false;
 const run=new Expedition(forest(maps[0]),newStage(),k=>{if(k==='exit')won=true});
 const jumps=[220,540,925,1000,1250,1900,1990];

@@ -1,6 +1,6 @@
 import '../menjador/geometry.js?v=neopolis1';
 import {Family} from './equip.mjs';
-import {laneX,circuit} from './arcade.mjs?v=24';
+import {laneX,circuit} from './arcade.mjs?v=24b';
 
 export const art=id=>'multivers/realitat23/art/'+id+'.webp';
 export const prior=id=>'multivers/realitat21/art/'+id+'.webp';
@@ -213,7 +213,7 @@ export function artist(canvas){
       box(x+150,y,6,25,'#d7ad8a85');
       box(x-156,y,6,25,'#d7ad8a85');
     }
-    for(let d=1450;d<5900;d+=1450){
+    for(let d=1450;d<(globalThis.portal24?.finishLine??5900);d+=1450){
       const y=390-(d-run.distance);
       if(y<-25||y>525)continue;
       c.strokeStyle='#84f1e7';c.lineWidth=2;c.setLineDash([12,6]);

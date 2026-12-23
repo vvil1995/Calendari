@@ -103,7 +103,7 @@ function hud() {
   $('floor').textContent=run.floor;
   $('best').textContent=state.best;
   $('streak').textContent=run.streak;
-  $('next').textContent=window.portal24?25:(Math.floor(run.floor/MILESTONE)+1)*MILESTONE;
+  $('next').textContent=window.portal24?100:(Math.floor(run.floor/MILESTONE)+1)*MILESTONE;
   $('play-gift').hidden=!state.gift;
 }
 
@@ -202,7 +202,7 @@ function drop() {
     dog.classList.remove('catch');
     requestAnimationFrame(()=>dog.classList.add('catch'));
   }
-  if(window.portal24&&(result.failed||run.floor>=25))return window.portal24.end(!result.failed);
+  if(window.portal24&&(result.failed||run.floor>=100))return window.portal24.end(!result.failed);
   if(result.failed){sound('fail');pause(true);return;}
   state.best=Math.max(state.best,run.floor);
   const milestone=run.floor%MILESTONE===0;
@@ -219,7 +219,7 @@ function drop() {
   } else sound('place');
   if(result.perfect&&typeof navigator.vibrate==='function')navigator.vibrate(24);
   hud();
-  if(run.floor===MILESTONE&&!state.gift){
+  if(!window.portal24&&run.floor===MILESTONE&&!state.gift){
     state.gift=true;
     save();
     show('gift');
