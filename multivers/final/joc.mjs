@@ -1,3 +1,4 @@
+import {challenge,proves} from './proves.mjs?v=6';
 import {arena} from './batalla.mjs?v=2';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs?v=4';
@@ -45,8 +46,10 @@ if(test){
  }
 }
 if(preview)state=fresh('golden',14);
-const gems=crystals;
+// Mostra les proves en l’ordre de la festa sense canviar els identificadors impresos.
+const gems=Object.keys(proves).map(color=>crystals.find(g=>g.color===color));
 state.found=gems.filter(g=>state.found?.includes(g.id)).map(g=>g.id);
+state.trials=gems.filter(g=>state.found.includes(g.id)||state.trials?.includes(g.id)).map(g=>g.id);
 const restored=()=>state.found.length===gems.length;
 if(['ending','letter','movie','complete'].includes(state.scene)&&!restored())state.scene='gems';
 const calendar='index.html'+(test?'?test=1':'');
@@ -96,7 +99,7 @@ const scenes={intro,boss:showdown,shield,golden,scattered:[
  ['casa','Víctor','Quatre de quatre. I aquest cop em penso treure la jaqueta.'],
  ['casa','Tonio','Els portals s’han ensorrat! Els regals s’han dispersat i la màquina ha perdut els deu cristalls.'],
  ['casa','Patri','Hulk, què has trobat? Un tros de paper?'],
- ['casa','Tonio','Els deu regals són per casa! Tria un cristall, segueix la pista i escriu les quatre xifres que hi trobaràs. Quan brilli, obre el regal del mateix color.']
+ ['casa','Tonio','Els deu regals són per casa! Tria un cristall i feu la prova. Quan el Víctor la validi, segueix la pista i escriu les quatre xifres que hi trobaràs.']
 ]};
 function advance(){
  const list=scenes[state.scene];
@@ -145,17 +148,27 @@ window.addEventListener('message',e=>{
  state.portals++;notes([587,440,294,147]);
  go(state.portals===14?'boss':'rift');
 });
+let stopTrial;
 function machine(last=0){
+ stopTrial?.();stopTrial=null;
  const count=state.found.length,ready=count===10;
  const chosen=gems.find(g=>g.id===state.selected)??gems.find(g=>!state.found.includes(g.id))??gems[0];
  const lit=state.found.includes(chosen.id);
+ const passed=state.trials.includes(chosen.id);
  main.innerHTML=`<article class="machine">
  <h1>La Màquina de Regals · ${count}/10</h1>
  <img class="device" src="multivers/art/maquina-asset.webp" alt="Màquina de Regals">
- <div class="gems">${gems.map(g=>`<button data-gem="${g.id}" aria-pressed="${g===chosen}" class="${state.found.includes(g.id)?'on':''} ${last===g.id?'lit':''}"><img src="${g.asset}" alt=""><span>${g.color}</span>${state.found.includes(g.id)?'<b aria-label="recuperat">✓</b>':''}</button>`).join('')}</div>
- <div class="voice"><img src="multivers/art/tonio-${lit?'alegre':'explicant'}.webp" alt="Tonio"><div><strong>${chosen.color}</strong><p role="status">${lit?chosen.message:chosen.hint}</p></div></div>
- ${ready?button('Restaura la màquina','restore'):lit?button('Pista següent','another'):`<form><input inputmode="numeric" pattern="[0-9]{4}" aria-label="Codi de quatre dígits" placeholder="4 dígits" required autocomplete="off" maxlength="4"><button>Activa</button></form><p role="alert"></p>`}
+ <div class="gems">${gems.map(g=>`<button data-gem="${g.id}" aria-pressed="${g===chosen}" class="${state.found.includes(g.id)?'on':state.trials.includes(g.id)?'clue':''} ${last===g.id?'lit':''}"><img src="${g.asset}" alt=""><span>${g.color}</span>${state.found.includes(g.id)?'<b aria-label="recuperat">✓</b>':state.trials.includes(g.id)?'<b aria-label="pista disponible">?</b>':''}</button>`).join('')}</div>
+ ${!passed?'<div class="trial"></div>':`<div class="voice"><img src="multivers/art/tonio-${lit?'alegre':'explicant'}.webp" alt="Tonio"><div><strong>${chosen.color}</strong><p role="status">${lit?chosen.message:chosen.hint}</p></div></div>
+ ${ready?button('Restaura la màquina','restore'):lit?button('Cristall següent','another'):`<form><input inputmode="numeric" pattern="[0-9]{4}" aria-label="Codi de quatre dígits" placeholder="4 dígits" required autocomplete="off" maxlength="4"><button>Activa</button></form><p role="alert"></p>`}`}${!ready?'<small class="trial-count">Proves superades · '+state.trials.length+'/10</small>':''}
  </article>`;
+ if(!passed){
+  stopTrial=challenge(main.querySelector('.trial'),chosen.color,()=>{
+   if(state.trials.includes(chosen.id))return;
+   state.trials.push(chosen.id);state.selected=chosen.id;save();machine();
+  });
+  return;
+ }
  const form=main.querySelector('form');
  if(form)form.onsubmit=e=>{
   e.preventDefault();
@@ -166,10 +179,10 @@ function machine(last=0){
 }
 function reunion(){
  main.innerHTML=`<article class="reunion"><img src="${art}nadal.webp" alt="La família reunida al costat de la màquina restaurada">
- <div class="lights">${gems.map((g,i)=>`<img style="--angle:${36*i}deg" src="${g.asset}" alt="">`).join('')}</div>
+ <div class="lights">${crystals.map((g,i)=>`<img style="--angle:${36*i}deg" src="${g.asset}" alt="">`).join('')}</div>
  <div><h1>ENCARA QUEDA UN ÚLTIM REGAL...</h1>${button('Obre el regal','letter')}</div></article>`;
 }
-const film='multivers/final/De_dos_a_quatre.mp4';
+const film='De_dos_a_quatre_comprimit.mp4';
 async function letter(){
  main.innerHTML=`<article class="letter">${dedication.split('\n\n').map((p,i)=>`<p style="--delay:${i*1.35}s">${p}</p>`).join('')}
  <div><a href="${calendar}">Torna al calendari</a></div></article>`;
@@ -203,6 +216,7 @@ function movie(){
  };
 }
 function render(){
+ stopTrial?.();stopTrial=null;
  fight?.dispose();fight=null;
  abort?.abort();frame?.remove();frame=null;main.classList.remove('portal');main.replaceChildren();main.scrollTop=main.scrollLeft=0;
  const scene=state.scene;

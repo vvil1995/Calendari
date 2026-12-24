@@ -50,4 +50,10 @@ Executeu `node multivers/final/valida-combat.mjs` per simular els tres recorregu
 
 ## El darrer regal
 
-La màquina conserva els identificadors de les etiquetes impreses. Les contrasenyes són part del joc i es poden consultar al codi font. El reproductor i la descàrrega només s’ofereixen després dels deu cristalls i la carta, quan el servidor té el fitxer original `multivers/final/De_dos_a_quatre.mp4`. Els fitxers allotjats a GitHub Pages són públics.
+La màquina conserva els identificadors de les etiquetes impreses. Les contrasenyes són part del joc i es poden consultar al codi font. El reproductor i la descàrrega només s’ofereixen després dels deu cristalls i la carta, quan el servidor té el fitxer original `De_dos_a_quatre_comprimit.mp4`. Els fitxers allotjats a GitHub Pages són públics.
+
+## Proves presencials
+
+Cada color de `proves.mjs` correspon a un cristall de `config.mjs`. La validació del Víctor es desa a `chapters[24].trials` i el codi encertat a `chapters[24].found`. Els cristalls ja recuperats conserven la validació. Els temporitzadors són orientatius. Per evitar revelar la resposta, els secrets es tornen a amagar en sortir de la pantalla.
+
+El cristall vermell mostra les dues fotografies confirmades del Memory, la 07 de Tailàndia i la 08 d’Indonèsia.
