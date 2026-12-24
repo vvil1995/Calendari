@@ -1,10 +1,18 @@
 export const intro=[
- ['casa','Tonio','No tenim gaire temps. Mireu els tubs de la màquina. L’energia corre al revés!'],
- ['casa','Víctor','Fa un minut que torno a ser a casa. Em puc treure la jaqueta o què?'],
- ['ombra','Devorador','Ja us tinc tots junts. Ara controlo cada portal que heu obert. I tu, Patri, els tornaràs a travessar. Un rere l’altre.'],
- ['ombra','Patri','Si el que vols és que em cansi, vas tard. El Jan s’ha despertat quatre cops aquesta nit.'],
- ['ombra','Tonio','Patri, escolta! Ell gasta energia per obrir-los. Si en surts pel teu compte, no la pot recuperar.'],
- ['ombra','Patri','Víctor, queda’t amb el Jan. Hulk, vigila la màquina. Jo tinc una cita amb una pluja de xocolata.']
+ ['casa','Patri','Tonio, què volia dir el Devorador amb allò de «totes les peces reunides»?'],
+ ['casa','Tonio','Les peces sou vosaltres, Patri. Cadascun porta un rastre dels mons que ha travessat.'],
+ ['maquina','Tonio','Mira els tubs! Quan us heu acostat tots quatre a la màquina, els rastres s’han unit. Ara l’energia corre al revés!'],
+ ['maquina','Víctor','Espera… Si l’energia surt de la màquina, on va a parar?'],
+ ['ombra','Devorador','A mi. Gràcies per portar-me les últimes peces, Patri. Ara controlo tots els portals.'],
+ ['ombra','Devorador','Ja m’he endut els vostres regals. Ara arruïnaré el Nadal a tots els mons!'],
+ ['mapa','Devorador','Uniré tots els portals fins que només quedi una realitat. La meva. I no em quedarà cap rival.'],
+ ['mapa','Tonio','Patri, si vols recuperar els regals i salvar el Nadal, has d’arribar al seu món i vèncer el Devorador.'],
+ ['ombra','Patri','Tonio, com hi arribo? Només veig portals per tot arreu!'],
+ ['ombra','Devorador','Quin dels catorze vols, Patri? Cada vegada que en travessis un, t’enviaré a un altre món. Et quedaràs sense forces abans de trobar-me.'],
+ ['mapa','Tonio','Així és com lluita! Cada portal que obre el debilita. Travessa’ls un a un i supera cada repte. Després del catorzè arribaràs al seu món.'],
+ ['mapa','Patri','Un moment… El casino, la torre de xocolata… Però si ja conec aquests mons!'],
+ ['casa','Víctor','Ves-hi, Patri. Ens quedem amb el Tonio. Quan trobis la manera d’arribar al seu món, et seguirem.'],
+ ['casa','Patri','Hulk, vigila la màquina. I tu, Jan, guarda’m una mica d’aquella llum. La mare té una cita amb una pluja de xocolata.']
 ];
 export const lines=[
  ['Un sol món i ja em demanaràs que et torni a casa.'],
@@ -24,8 +32,9 @@ export const lines=[
 ];
 export const showdown=[
  ['arena','Devorador','Un més… Només necessito obrir-ne un més.'],
- ['arena','Tonio','La lectura és zero! Patri, ja no et pot enviar enlloc.'],
+ ['arena','Tonio','Ho has fet, Patri! Ets al món del Devorador. Ja no li queda energia per obrir cap més portal.'],
  ['seq0','Devorador','Doncs aquesta vegada em quedaré aquí. Tu i jo, cara a cara.'],
+ ['seq0','Víctor','Patri! Hem seguit el teu rastre. Som aquí!'],
  ['seq0','Patri','Encara comptes malament. Som quatre.'],
  ['seq0','Tonio','Esquiva les marques violetes. Quan caigui l’escut, acosta’t, mira cap a la dreta i dispara. Toca Salta dues vegades per fer un supersalt.']
 ];

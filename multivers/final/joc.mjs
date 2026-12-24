@@ -3,13 +3,14 @@ import {arena} from './batalla.mjs?v=7';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs?v=4';
 import {mount} from './motor.mjs?v=4';
-import {intro,lines,showdown,shield,golden} from './guio.mjs?v=3';
+import {intro,lines,showdown,shield,golden} from './guio.mjs?v=9';
 import {dedication,crystals,unlock} from './config.mjs?v=5';
 
 const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
 const victoryPreview=test&&params.get('victoria')==='1';
 const finalPreview=test&&params.get('final')==='1';
+const introPreview=test&&params.get('historia')==='1';
 const preview=test&&params.get('supermami')==='1';
 const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
 const store=progressStore(test);
@@ -46,6 +47,7 @@ if(test){
   if(scene==='game'||scene==='rift')state.intro=true;
  }
 }
+if(introPreview)state=fresh('intro');
 if(preview)state=fresh('golden',14);
 if(victoryPreview)state={...fresh('arena',14),checkpoint:3,battle:'arena'};
 // Mostra les proves en l’ordre de la festa sense canviar els identificadors impresos.
@@ -57,7 +59,7 @@ if(['ending','letter','movie','complete'].includes(state.scene)&&!restored())sta
 const calendar='index.html'+(test?'?test=1':'');
 menu.querySelector('a').href=calendar;
 function save(){
- if(!open||preview||finalPreview||victoryPreview)return;
+ if(!open||preview||finalPreview||victoryPreview||introPreview)return;
  const p=readProgress();
  state.phasesCompleted??=Math.max(0,(state.checkpoint??1)-1);
  state.energy=14-state.portals;
@@ -88,10 +90,11 @@ const button=(text,action)=>'<button data-go="'+action+'">'+text+'</button>';
 function go(scene){state.scene=scene;state.line=0;save();render()}
 function talk(list){
  const [pic,who,line]=list[state.line];
+ const sharedArt=pic==='mapa'||pic==='maquina';
  const special=pic==='nadal'||pic==='arena'||pic.startsWith('seq');
  if(pic==='seq3'&&state.line===3)notes([262,330,392,523,659,784,1047,1319],.19);
  main.innerHTML=`<article class="story ${pic}" data-go="next">
- <div class="picture"><img src="${special?art:'multivers/realitat23/art/'}${pic}.webp" alt="">
+ <div class="picture"><img src="${sharedArt?'multivers/art/':special?art:'multivers/realitat23/art/'}${pic}.webp" alt="">
  ${pic==='arena'?'<img class="enemy" src="'+art+'s6.webp" alt=""><img class="hero" src="multivers/final/art/patri-idle.webp" alt="Patri">':''}</div>
  <div class="caption"><strong>${who}</strong><p></p>${button(preview&&state.line===list.length-1?'Torna a la prova':'Continua ›','next')}</div></article>`;
  main.querySelector('p').textContent=line;
@@ -333,7 +336,7 @@ $('full').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});
 if(open&&restored()&&!test)save();
-if(test&&open&&!preview&&!finalPreview&&!victoryPreview){
+if(test&&open&&!preview&&!finalPreview&&!victoryPreview&&!introPreview){
  save();
  if(params.size>1)history.replaceState(null,'','?test=1');
 }
