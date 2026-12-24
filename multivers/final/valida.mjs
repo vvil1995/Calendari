@@ -73,3 +73,17 @@ for(let i=0;i<1900&&!won;i++){
 assert(won);
 assert(cleared(flowers.grid));
 console.log('Reptes verificats');
+
+// Cada contrasenya només pot encendre el seu color una vegada.
+assert.equal(new Set(crystals.map(g=>g.code)).size,10);
+const recovered=[];
+for(const gem of [...crystals].reverse()){
+ assert.match(gem.code,/^[0-9]{4}$/);
+ assert(gem.hint.length>0);
+ const other=crystals.find(g=>g.id!==gem.id);
+ assert.equal(typeof unlock([gem],recovered,other.code),'string');
+ assert.equal(unlock([gem],recovered,gem.code).id,gem.id);
+ recovered.push(gem.id);
+ assert.equal(typeof unlock([gem],recovered,gem.code),'string');
+}
+assert.equal(recovered.length,10);

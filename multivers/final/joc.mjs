@@ -2,11 +2,12 @@ import {arena} from './batalla.mjs?v=2';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs?v=4';
 import {mount} from './motor.mjs?v=4';
-import {intro,lines,showdown,ending,shield,golden} from './guio.mjs?v=3';
-import {dedication,crystals,unlock} from './config.mjs';
+import {intro,lines,showdown,shield,golden} from './guio.mjs?v=3';
+import {dedication,crystals,unlock} from './config.mjs?v=5';
 
 const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const finalPreview=test&&params.get('final')==='1';
 const preview=test&&params.get('supermami')==='1';
 const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
 const store=progressStore(test);
@@ -44,17 +45,20 @@ if(test){
  }
 }
 if(preview)state=fresh('golden',14);
-const gems=test?crystals.map(g=>({...g,code:g.code??'PROVA'+g.id})):crystals;
+const gems=crystals;
+state.found=gems.filter(g=>state.found?.includes(g.id)).map(g=>g.id);
+const restored=()=>state.found.length===gems.length;
+if(['ending','letter','movie','complete'].includes(state.scene)&&!restored())state.scene='gems';
 const calendar='index.html'+(test?'?test=1':'');
 menu.querySelector('a').href=calendar;
 function save(){
- if(!open||preview)return;
+ if(!open||preview||finalPreview)return;
  const p=readProgress();
  state.phasesCompleted??=Math.max(0,(state.checkpoint??1)-1);
  state.energy=14-state.portals;
  p.chapters[24]=state;p.chapter=24;p.sound=sound;
- p.portals[24]=state.epilogue?'restaurat':'obert';
- if(state.epilogue){
+ p.portals[24]=restored()?'restaurat':'obert';
+ if(restored()){
   if(!p.completed.includes(24))p.completed.push(24);
   try{localStorage.setItem(test?'opened-24-test':'opened-24','1')}catch{}
  }
@@ -87,13 +91,12 @@ function talk(list){
  <div class="caption"><strong>${who}</strong><p></p>${button(preview&&state.line===list.length-1?'Torna a la prova':'Continua ›','next')}</div></article>`;
  main.querySelector('p').textContent=line;
 }
-const endLines=dedication?[...ending,['nadal','Per a la Patri',dedication]]:ending;
-const scenes={intro,boss:showdown,shield,golden,ending:endLines,scattered:[
+const scenes={intro,boss:showdown,shield,golden,scattered:[
  ['retorn','Patri','Víctor? Hulk? Jan? Tots aquí?'],
  ['casa','Víctor','Quatre de quatre. I aquest cop em penso treure la jaqueta.'],
  ['casa','Tonio','Els portals s’han ensorrat! Els regals s’han dispersat i la màquina ha perdut els deu cristalls.'],
  ['casa','Patri','Hulk, què has trobat? Un tros de paper?'],
- ['casa','Tonio','El detector marca casa vostra! Busca els fulls, resol les pistes i introdueix els codis a la màquina. Cada color et dirà quin regal pots obrir.']
+ ['casa','Tonio','Els deu regals són per casa! Tria un cristall, segueix la pista i escriu les quatre xifres que hi trobaràs. Quan brilli, obre el regal del mateix color.']
 ]};
 function advance(){
  const list=scenes[state.scene];
@@ -103,7 +106,7 @@ function advance(){
  if(state.scene==='intro'){state.intro=true;go('rift')}
  else if(['boss','shield','golden'].includes(state.scene)){state.battle='arena';state.checkpoint??=1;go('arena')}
  else if(state.scene==='scattered')go('gems');
- else if(state.found.length===10){state.epilogue=true;go('complete')}
+
 }
 function rift(){
  const i=state.portals,phase=i<4?0:i<8?1:i<11?2:3;
@@ -142,21 +145,61 @@ window.addEventListener('message',e=>{
  state.portals++;notes([587,440,294,147]);
  go(state.portals===14?'boss':'rift');
 });
-function machine(message='',last=0){
+function machine(last=0){
  const count=state.found.length,ready=count===10;
- const hints=gems.filter(g=>!state.found.includes(g.id)&&g.requires.every(id=>state.found.includes(id))&&g.hint);
- main.innerHTML=`<article class="machine"><h1>La Màquina de Regals · ${count}/10</h1>
+ const chosen=gems.find(g=>g.id===state.selected)??gems.find(g=>!state.found.includes(g.id))??gems[0];
+ const lit=state.found.includes(chosen.id);
+ main.innerHTML=`<article class="machine">
+ <h1>La Màquina de Regals · ${count}/10</h1>
  <img class="device" src="multivers/art/maquina-asset.webp" alt="Màquina de Regals">
- <div class="gems">${gems.map(g=>`<figure class="${state.found.includes(g.id)?'on':''} ${last===g.id?'lit':''}"><img src="${g.asset}" alt=""><figcaption>${g.color}</figcaption></figure>`).join('')}</div>
- <div class="voice"><img src="multivers/art/tonio-${last?'alegre':'explicant'}.webp" alt="Tonio"><p role="status">${message||'Els cristalls són a casa! Busca els fulls i introdueix els codis per saber quin regal pots obrir.'}</p></div>
- ${ready?button('Restaura la màquina','restore'):`<form><input aria-label="Codi" placeholder="Codi del cristall" required autocomplete="off" maxlength="60"><button>Activa</button></form>
- <details><summary>Pistes</summary>${hints.map(g=>'<p>'+g.hint+'</p>').join('')||'Encara no hi ha pistes disponibles.'}</details>`}</article>`;
+ <div class="gems">${gems.map(g=>`<button data-gem="${g.id}" aria-pressed="${g===chosen}" class="${state.found.includes(g.id)?'on':''} ${last===g.id?'lit':''}"><img src="${g.asset}" alt=""><span>${g.color}</span>${state.found.includes(g.id)?'<b aria-label="recuperat">✓</b>':''}</button>`).join('')}</div>
+ <div class="voice"><img src="multivers/art/tonio-${lit?'alegre':'explicant'}.webp" alt="Tonio"><div><strong>${chosen.color}</strong><p role="status">${lit?chosen.message:chosen.hint}</p></div></div>
+ ${ready?button('Restaura la màquina','restore'):lit?button('Pista següent','another'):`<form><input inputmode="numeric" pattern="[0-9]{4}" aria-label="Codi de quatre dígits" placeholder="4 dígits" required autocomplete="off" maxlength="4"><button>Activa</button></form><p role="alert"></p>`}
+ </article>`;
  const form=main.querySelector('form');
  if(form)form.onsubmit=e=>{
   e.preventDefault();
-  const g=unlock(gems,state.found,form.querySelector('input').value);
-  if(typeof g==='string'){notes([170,108]);machine(g);return}
-  state.found.push(g.id);save();notes([523,659,784,1046]);machine(g.message,g.id);
+  const g=unlock([chosen],state.found,form.querySelector('input').value);
+  if(typeof g==='string'){main.querySelector('[role=alert]').textContent=g;form.querySelector('input').select();return}
+  state.found.push(g.id);state.selected=g.id;save();notes([523,659,784,1046]);machine(g.id);
+ };
+}
+function reunion(){
+ main.innerHTML=`<article class="reunion"><img src="${art}nadal.webp" alt="La família reunida al costat de la màquina restaurada">
+ <div class="lights">${gems.map((g,i)=>`<img style="--angle:${36*i}deg" src="${g.asset}" alt="">`).join('')}</div>
+ <div><h1>ENCARA QUEDA UN ÚLTIM REGAL...</h1>${button('Obre el regal','letter')}</div></article>`;
+}
+const film='multivers/final/De_dos_a_quatre.mp4';
+async function letter(){
+ main.innerHTML=`<article class="letter">${dedication.split('\n\n').map((p,i)=>`<p style="--delay:${i*1.35}s">${p}</p>`).join('')}
+ <div><a href="${calendar}">Torna al calendari</a></div></article>`;
+ const footer=main.querySelector('.letter div');
+ try{
+  const response=await fetch(film,{method:'HEAD',cache:'no-store'});
+  if(response.ok&&footer.isConnected)footer.insertAdjacentHTML('afterbegin',button('De dos a quatre','movie'));
+ }catch{ /* La carta també es pot llegir si el vídeo no està disponible. */ }
+}
+function movie(){
+ audio?.suspend();
+ main.innerHTML=`<article class="movie"><h1>De dos a quatre</h1>
+ <video playsinline controls preload="metadata" poster="${art}nadal.webp" src="${film}"></video>
+ <div class="watch"><button id="watch">Reprodueix el vídeo</button><button id="expand">Pantalla completa</button></div>
+ <a class="download" href="${film}" download="De_dos_a_quatre.mp4">Descarrega el vídeo</a>
+ <p role="status"></p>${button('Torna a llegir la dedicatòria','letter')}<a href="${calendar}">Torna al calendari</a></article>`;
+ const video=main.querySelector('video'),msg=main.querySelector('[role=status]');
+ video.onplay=()=>{audio?.suspend();$('watch').textContent='Pausa el vídeo'};
+ video.onpause=()=>{$('watch').textContent=video.ended?'Torna a veure el vídeo':'Reprodueix el vídeo'};
+ $('watch').onclick=()=>video.paused?video.play().catch(()=>msg.textContent='Prova de reproduir-lo amb els controls del vídeo.'):video.pause();
+ $('expand').onclick=async()=>{
+  try{
+   if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+   else await video.requestFullscreen();
+  }catch{msg.textContent='Inicia el vídeo i toca la icona de pantalla completa.'}
+ };
+ video.onerror=()=>{
+  msg.textContent='El vídeo no està disponible ara mateix. Torna-ho a provar més tard.';
+  main.querySelector('.watch').hidden=true;
+  main.querySelector('.download').hidden=true;
  };
 }
 function render(){
@@ -196,16 +239,23 @@ function render(){
   });
   break;
  case 'gems':machine();break;
- case 'complete':main.innerHTML='<section class="complete"><h1>Bon Nadal, Patri!</h1><p>24 dies junts · 10 cristalls recuperats</p>'+button('Torna a veure el final','restore')+'<a href="'+calendar+'">Torna al calendari</a></section>';break;
+ case 'ending':case 'complete':reunion();break;
+ case 'letter':letter();break;
+ case 'movie':movie();break;
  }
 }
 main.onclick=async e=>{
+ const pick=e.target.closest('[data-gem]');
+ if(pick&&state.scene==='gems'){state.selected=Number(pick.dataset.gem);save();machine();return}
  const action=e.target.closest('[data-go]')?.dataset.go;
  if(transition||!action)return;
  if(action==='start'){notes([261,392,523]);go('intro')}
  if(action==='next')advance();
  if(action==='retry')go('game');
- if(action==='restore'){notes([262,330,392,523,659,784,1046],.2);go('ending')}
+ if(action==='another'){state.selected=gems.find(g=>!state.found.includes(g.id))?.id;save();machine();return}
+ if(action==='letter'&&restored()){state.epilogue=true;go('letter')}
+ if(action==='movie'&&restored())go('movie');
+ if(action==='restore'&&restored()){notes([262,330,392,523,659,784,1046],.2);go('ending')}
  if(action==='enter'){
   transition=true;notes([130,196,294,440,660,988]);
   const field=main.querySelector('.field');
@@ -239,6 +289,7 @@ fitScreen();
 function pause(){
  if(fight&&state.battle==='victòria')return;
  if(menu.open||transition||!open)return;
+ main.querySelector('video')?.pause();
  frame?.contentWindow.portal24?.pause(true);
  audio?.suspend();
  fight?.pause(true);
@@ -250,7 +301,7 @@ function pause(){
 $('pause').onclick=pause;
 $('resume').onclick=()=>menu.close();
 $('retry').onclick=()=>{menu.close();go(fight?'arena':'game')};
-menu.onclose=()=>{fight?.pause(false);frame?.contentWindow.portal24?.pause(false);if(sound)audio?.resume();frame?.focus({preventScroll:true});fitScreen()};
+menu.onclose=()=>{fight?.pause(false);frame?.contentWindow.portal24?.pause(false);if(sound&&state.scene!=='movie')audio?.resume();frame?.focus({preventScroll:true});fitScreen()};
 $('sound').onclick=()=>{sound=!sound;save();if(window.session24)window.session24.sound=sound;frame?.contentWindow.portal24?.sound(sound);$('sound').textContent=sound?'Silencia':'Activa el so'};
 $('full').onclick=async()=>{
  try{
@@ -262,7 +313,8 @@ $('full').onclick=async()=>{
  catch{$('ios').hidden=false}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});
-if(test&&open&&!preview){
+if(open&&restored()&&!test)save();
+if(test&&open&&!preview&&!finalPreview){
  save();
  if(params.size>1)history.replaceState(null,'','?test=1');
 }

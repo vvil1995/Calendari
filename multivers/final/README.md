@@ -11,7 +11,7 @@ El dia s’obre el 24 de desembre de 2026 a les 00.00 de Barcelona. L’índex i
 - [Epíleg](https://vvil1995.github.io/Calendari/dia24.html?test=1&final=1)
 - [Etiquetes per imprimir en A4](https://vvil1995.github.io/Calendari/multivers/final/cristalls.pdf)
 
-Cada enllaç directe substitueix el punt de control de prova del dia 24. En recarregar, es reprèn el punt actual. Una partida inacabada torna al principi del portal corresponent. A la màquina, els codis PROVA1 a PROVA10 només funcionen en mode de prova i per a cristalls sense codi definitiu.
+Cada enllaç directe substitueix el punt de control de prova del dia 24. En recarregar, es reprèn el punt actual. Una partida inacabada torna al principi del portal corresponent. La màquina fa servir les mateixes pistes i contrasenyes en els dos modes. La previsualització del final no escriu cap desament.
 
 | Portal | Joc | Escena prèvia |
 |---|---|---|
@@ -42,13 +42,12 @@ Executeu node multivers/final/valida.mjs per verificar els reptes amb els motors
 - [Fortalesa](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1&fase=2)
 - [Última esperança](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1&fase=3)
 
-Els accessos directes substitueixen el punt de control de prova. Cada fase es reconstrueix amb tres vides. En tocar Cop final i encertar, el joc desa la victòria abans de la celebració. No es marca el dia fins al final de l’epíleg.
+Els accessos directes substitueixen el punt de control de prova. Cada fase es reconstrueix amb tres vides. En tocar Cop final i encertar, el joc desa la victòria abans de la celebració. El desè cristall marca el dia com a completat.
 
 Fletxes per caminar, Majúscules per córrer, espai per saltar, X per atacar, E per interactuar, 1/2/3 per triar personatge. En mòbil juga en horitzontal.
 
 Executeu `node multivers/final/valida-combat.mjs` per simular els tres recorreguts complets i les derrotes.
 
-## Pendent
+## El darrer regal
 
-- config.mjs conté els colors, recursos, missatges, codis, tipus, pistes i requisits previs. Els codis d’un joc estàtic són visibles al navegador. No hi poseu informació privada.
-- La dedicatòria es podrà incorporar a dedication. Només s’escriu la marca de dia completat després de recuperar els deu cristalls i acabar l’epíleg.
+La màquina conserva els identificadors de les etiquetes impreses. Les contrasenyes són part del joc i es poden consultar al codi font. El reproductor i la descàrrega només s’ofereixen després dels deu cristalls i la carta, quan el servidor té el fitxer original `multivers/final/De_dos_a_quatre.mp4`. Els fitxers allotjats a GitHub Pages són públics.
