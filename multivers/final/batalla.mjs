@@ -5,7 +5,7 @@ const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Shift
 const sounds={jump:[315],double:[459,590],swap:[380,520],pulse:[100,64],open:[490,622,740],warning:[113,130],attack:[740,340],hurt:[170,90],core:[390,520,660,780],jan:[440,660,880,1320],strike:[294,370,440],final:[220,330,440,554,660,880,1108,1320]};
 const portrait={patri:'final/art/patri-idle',hulk:'realitat21/art/hulk-repos',victor:'realitat23/art/victor'};
 const controls=(key,label)=>'<button data-control="'+key+'">'+label+'</button>';
-export function arena(host,{phase,onClear,onStrike,notes,pause,restart}){
+export function arena(host,{phase,victoryPreview=false,onClear,onStrike,notes,pause,restart}){
  const controller=new AbortController(),signal=controller.signal;
  const el=document.createElement('div');el.className='fight';
  el.innerHTML=`<canvas aria-label="Arena del Devorador"></canvas>
@@ -25,6 +25,16 @@ export function arena(host,{phase,onClear,onStrike,notes,pause,restart}){
   if(event==='final')onStrike();
   if(event==='core'||event==='jan'||event==='strike')highlight=b.time+1.15;
  });
+ // Use the real projectile, finishing blow and victory callbacks in the preview.
+ if(victoryPreview){
+  b.select('patri');
+  Object.assign(b,{mode:'duel',bossX:1423,hp:1,next:Infinity,window:Infinity});
+  Object.assign(b.player,{x:1150,y:430,dir:1,ground:b.platforms[0],hurt:0});
+  b.map.gates=[];
+  b.platforms=b.platforms.filter(s=>!s.requires);
+  cam=650;
+  for(const [key,btn] of Object.entries(buttons))btn.hidden=key!=='attack';
+ }
  function resetKeys(){held.clear();edges.clear()}
  function press(k,key){
   if(b.mode==='finish'||paused||stopped||!draw||!k||buttons[k].hidden||held.has(key))return;
@@ -88,7 +98,7 @@ export function arena(host,{phase,onClear,onStrike,notes,pause,restart}){
  }
  loadArt().then(images=>{
   if(signal.aborted)return;
-  draw=painter(get('canvas'),images);banner.hidden=true;hud();draw(b,0);raf=requestAnimationFrame(loop);
+  draw=painter(get('canvas'),images);banner.hidden=true;hud();draw(b,cam);raf=requestAnimationFrame(loop);
  }).catch(()=>{banner.textContent='No s’ha carregat l’arena. Reintenta-ho des de Pausa.'});
  return {pause(v){paused=v;resetKeys();last=0},tip:()=>titles[phase-1]+' · '+b.hint,
   dispose(){controller.abort();cancelAnimationFrame(raf);resetKeys()}};

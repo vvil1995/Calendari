@@ -1,5 +1,5 @@
 import {challenge,proves} from './proves.mjs?v=6';
-import {arena} from './batalla.mjs?v=2';
+import {arena} from './batalla.mjs?v=7';
 import {progressStore} from '../progres.mjs';
 import {portals} from './reptes.mjs?v=4';
 import {mount} from './motor.mjs?v=4';
@@ -8,6 +8,7 @@ import {dedication,crystals,unlock} from './config.mjs?v=5';
 
 const $=id=>document.getElementById(id),main=document.querySelector('main'),menu=$('menu');
 const params=new URLSearchParams(location.search),test=params.get('test')==='1';
+const victoryPreview=test&&params.get('victoria')==='1';
 const finalPreview=test&&params.get('final')==='1';
 const preview=test&&params.get('supermami')==='1';
 const open=test||Date.now()>=Date.parse('2026-12-24T00:00:00+01:00');
@@ -46,6 +47,7 @@ if(test){
  }
 }
 if(preview)state=fresh('golden',14);
+if(victoryPreview)state={...fresh('arena',14),checkpoint:3,battle:'arena'};
 // Mostra les proves en l’ordre de la festa sense canviar els identificadors impresos.
 const gems=Object.keys(proves).map(color=>crystals.find(g=>g.color===color));
 state.found=gems.filter(g=>state.found?.includes(g.id)).map(g=>g.id);
@@ -55,7 +57,7 @@ if(['ending','letter','movie','complete'].includes(state.scene)&&!restored())sta
 const calendar='index.html'+(test?'?test=1':'');
 menu.querySelector('a').href=calendar;
 function save(){
- if(!open||preview||finalPreview)return;
+ if(!open||preview||finalPreview||victoryPreview)return;
  const p=readProgress();
  state.phasesCompleted??=Math.max(0,(state.checkpoint??1)-1);
  state.energy=14-state.portals;
@@ -239,7 +241,7 @@ function render(){
  case 'lost':main.innerHTML=`<section><img src="${art}s4.webp" alt=""><h2>El portal encara resisteix</h2><p>${portals[state.portals][2]}</p>${button('Torna-ho a provar','retry')}</section>`;break;
  case 'arena':
   state.checkpoint??=1;
-  fight=arena(main,{phase:state.checkpoint,notes,pause,restart:()=>go('arena'),
+  fight=arena(main,{victoryPreview,phase:state.checkpoint,notes,pause,restart:()=>go('arena'),
    onStrike:()=>{
     state.battle='victòria';state.phasesCompleted=3;
     state.scene='scattered';state.line=0;save();
@@ -328,7 +330,7 @@ $('full').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(frame||fight))pause()});
 if(open&&restored()&&!test)save();
-if(test&&open&&!preview&&!finalPreview){
+if(test&&open&&!preview&&!finalPreview&&!victoryPreview){
  save();
  if(params.size>1)history.replaceState(null,'','?test=1');
 }

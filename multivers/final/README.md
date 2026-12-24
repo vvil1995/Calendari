@@ -7,6 +7,7 @@ El dia s’obre el 24 de desembre de 2026 a les 00.00 de Barcelona. L’índex i
 - [Comença una prova nova](https://vvil1995.github.io/Calendari/dia24.html?test=1&inici=1)
 - [Reprèn la prova](https://vvil1995.github.io/Calendari/dia24.html?test=1)
 - [Entrada a l’arena](https://vvil1995.github.io/Calendari/dia24.html?test=1&boss=1)
+- [Cop final i retorn a la màquina, sense desar](https://vvil1995.github.io/Calendari/dia24.html?test=1&victoria=1)
 - [Màquina](https://vvil1995.github.io/Calendari/dia24.html?test=1&cristalls=1)
 - [Epíleg](https://vvil1995.github.io/Calendari/dia24.html?test=1&final=1)
 - [Etiquetes per imprimir en A4](https://vvil1995.github.io/Calendari/multivers/final/cristalls.pdf)
