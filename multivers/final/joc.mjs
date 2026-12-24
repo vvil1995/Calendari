@@ -99,9 +99,12 @@ function talk(list){
 const scenes={intro,boss:showdown,shield,golden,scattered:[
  ['retorn','Patri','Víctor? Hulk? Jan? Tots aquí?'],
  ['casa','Víctor','Quatre de quatre. I aquest cop em penso treure la jaqueta.'],
- ['casa','Tonio','Els portals s’han ensorrat! Els regals s’han dispersat i la màquina ha perdut els deu cristalls.'],
- ['casa','Patri','Hulk, què has trobat? Un tros de paper?'],
- ['casa','Tonio','Els deu regals són per casa! Tria un cristall i feu la prova. Quan el Víctor la validi, segueix la pista i escriu les quatre xifres que hi trobaràs.']
+ ['casa','Patri','Ostres, Víctor, mira els regals! Cadascun porta mig cristall. On és l’altra meitat?'],
+ ['casa','Tonio','Quan s’han tancat els portals, els deu cristalls s’han partit per la meitat. Les altres meitats han anat a parar a diferents racons de casa!'],
+ ['casa','Patri','I com les trobem? Hulk, et necessito amb el nas ben despert!'],
+ ['casa','Tonio','Tria un color a la màquina i feu la prova. Quan el Víctor la doni per bona, et revelaré una pista.'],
+ ['casa','Tonio','Segueix la pista per casa. Trobaràs l’altra meitat del cristall i un codi de quatre xifres.'],
+ ['casa','Tonio','Escriu el codi a la màquina. Quan s’il·lumini el cristall, ja podràs obrir el regal del mateix color!']
 ]};
 function advance(){
  const list=scenes[state.scene];
